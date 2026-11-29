@@ -1,146 +1,816 @@
-.llm-suggestion-container {
-  font-size: 14px;
+/* ==========================================================================
+   Chitan On-Page Suggestion Overlay — Editorial Ink & Paper
+   Strict style isolation, Light + Dark tokens, high z-index
+   ========================================================================== */
+
+.llm-suggestion-container,
+.llm-textarea-indicator,
+.chitan-light.llm-suggestion-container,
+.chitan-light.llm-textarea-indicator,
+.chitan-light .llm-suggestion-container,
+.chitan-light .llm-textarea-indicator {
+  --chitan-canvas: #FAF9F6;
+  --chitan-surface: #FFFFFF;
+  --chitan-subtle: #F3F1EC;
+  --chitan-border: #E6E2D8;
+  --chitan-border-strong: #C9C2B2;
+  --chitan-ink-primary: #1C1B18;
+  --chitan-ink-secondary: #5C584F;
+  --chitan-ink-muted: #8C867A;
+  --chitan-accent: #1F6F54;
+  --chitan-accent-hover: #185943;
+  --chitan-accent-ink: #FFFFFF;
+  --chitan-accent-tint: #EBF5F0;
+  --chitan-accent-border: #B9DEC9;
+  --chitan-first-quote-bg: #F6FBF8;
+  --chitan-warn: #B45309;
+  --chitan-warn-tint: #FEF7EC;
+  --chitan-warn-border: #F2D3A2;
+  --chitan-error: #B91C1C;
+  --chitan-error-tint: #FEF2F2;
+  --chitan-error-border: #F3C4C4;
+  --chitan-tooltip-bg: #1C1B18;
+  --chitan-tooltip-ink: #FAF9F6;
+  --chitan-shimmer-base: #F3F1EC;
+  --chitan-shimmer-shine: #E6E2D8;
+  --chitan-shadow: 0 12px 32px -4px rgba(28, 27, 24, 0.14), 0 2px 6px rgba(28, 27, 24, 0.06);
+  --chitan-badge-shadow: 0 2px 8px rgba(28, 27, 24, 0.12), 0 1px 2px rgba(28, 27, 24, 0.08);
+  --chitan-font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --chitan-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  .llm-suggestion-container:not(.chitan-light),
+  .llm-textarea-indicator:not(.chitan-light) {
+    --chitan-canvas: #141413;
+    --chitan-surface: #1C1B19;
+    --chitan-subtle: #252420;
+    --chitan-border: #2E2C27;
+    --chitan-border-strong: #423F38;
+    --chitan-ink-primary: #F3F1EC;
+    --chitan-ink-secondary: #ABA69B;
+    --chitan-ink-muted: #757066;
+    --chitan-accent: #34A87F;
+    --chitan-accent-hover: #2A926D;
+    --chitan-accent-ink: #0E1714;
+    --chitan-accent-tint: #162E25;
+    --chitan-accent-border: #244F3E;
+    --chitan-first-quote-bg: #17241E;
+    --chitan-warn: #F59E0B;
+    --chitan-warn-tint: #2B2112;
+    --chitan-warn-border: #59411A;
+    --chitan-error: #F87171;
+    --chitan-error-tint: #2D1616;
+    --chitan-error-border: #5C2828;
+    --chitan-tooltip-bg: #252420;
+    --chitan-tooltip-ink: #F3F1EC;
+    --chitan-shimmer-base: #252420;
+    --chitan-shimmer-shine: #32302B;
+    --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --chitan-badge-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+  }
+}
+
+.chitan-dark.llm-suggestion-container,
+.chitan-dark.llm-textarea-indicator,
+.chitan-dark .llm-suggestion-container,
+.chitan-dark .llm-textarea-indicator {
+  --chitan-canvas: #141413;
+  --chitan-surface: #1C1B19;
+  --chitan-subtle: #252420;
+  --chitan-border: #2E2C27;
+  --chitan-border-strong: #423F38;
+  --chitan-ink-primary: #F3F1EC;
+  --chitan-ink-secondary: #ABA69B;
+  --chitan-ink-muted: #757066;
+  --chitan-accent: #34A87F;
+  --chitan-accent-hover: #2A926D;
+  --chitan-accent-ink: #0E1714;
+  --chitan-accent-tint: #162E25;
+  --chitan-accent-border: #244F3E;
+  --chitan-first-quote-bg: #17241E;
+  --chitan-warn: #F59E0B;
+  --chitan-warn-tint: #2B2112;
+  --chitan-warn-border: #59411A;
+  --chitan-error: #F87171;
+  --chitan-error-tint: #2D1616;
+  --chitan-error-border: #5C2828;
+  --chitan-tooltip-bg: #252420;
+  --chitan-tooltip-ink: #F3F1EC;
+  --chitan-shimmer-base: #252420;
+  --chitan-shimmer-shine: #32302B;
+  --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --chitan-badge-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+}
+
+/* ==========================================================================
+   Strict Host-Page Style Isolation
+   ========================================================================== */
+
+.llm-suggestion-container,
+.llm-textarea-indicator {
+  font-family: var(--chitan-font-sans);
+  box-sizing: border-box;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  font-style: normal;
+  font-weight: 400;
   line-height: 1.4;
-  color: #333;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  max-width: 300px;
-  width: 100%;
-  z-index: 10000;
-  position: absolute;
-  animation: fadeIn 0.2s ease-in-out;
+  color: var(--chitan-ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.llm-suggestion-container::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 20px;
-  width: 12px;
-  height: 12px;
-  background: white;
-  border-left: 1px solid #ddd;
-  border-top: 1px solid #ddd;
-  transform: rotate(45deg);
+.llm-suggestion-container *,
+.llm-suggestion-container *::before,
+.llm-suggestion-container *::after,
+.llm-textarea-indicator *,
+.llm-textarea-indicator *::before,
+.llm-textarea-indicator *::after {
+  box-sizing: border-box;
 }
 
-.llm-char-count {
-  position: absolute;
-  bottom: -20px;
-  right: 0;
-  font-size: 12px;
-  color: #666;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: color 0.3s ease;
-  cursor: help;
+.llm-suggestion-container button,
+.llm-suggestion-container ul,
+.llm-suggestion-container li,
+.llm-suggestion-container div,
+.llm-suggestion-container span,
+.llm-suggestion-container p {
+  font-family: var(--chitan-font-sans);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
+  min-width: 0;
 }
 
-.llm-state-icon {
+.llm-suggestion-container button {
+  appearance: none;
+  -webkit-appearance: none;
+  font-style: normal;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.llm-suggestion-container svg,
+.llm-textarea-indicator svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Floating Field Indicator (.llm-textarea-indicator)
+   ========================================================================== */
+
+.llm-textarea-indicator {
   position: absolute;
-  right: 8px;
-  top: 8px;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  border-radius: 9999px;
+  background: var(--chitan-surface);
+  border: 1.5px solid var(--chitan-border-strong);
+  color: var(--chitan-ink-secondary);
+  box-shadow: var(--chitan-badge-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.8;
-  cursor: help;
+  cursor: pointer;
+  z-index: 2147483640;
+  overflow: visible;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
-/* Make scrollbar less obtrusive */
-.llm-suggestion-container::-webkit-scrollbar {
-  width: 8px;
+.llm-textarea-indicator:hover {
+  transform: scale(1.07);
 }
 
-.llm-suggestion-container::-webkit-scrollbar-track {
+.llm-textarea-indicator:active {
+  transform: scale(0.96);
+}
+
+.llm-textarea-indicator:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 2px;
+}
+
+.llm-textarea-indicator svg {
+  width: 14px;
+  height: 14px;
+}
+
+.llm-textarea-indicator .chitan-indicator-count {
+  font-family: var(--chitan-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chitan-accent-ink);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Waiting (under threshold) */
+.llm-textarea-indicator.waiting {
+  background: var(--chitan-warn-tint);
+  border-color: var(--chitan-warn-border);
+  color: var(--chitan-warn);
+}
+
+/* Loading (analyzing) */
+.llm-textarea-indicator.loading {
+  background: var(--chitan-surface);
+  border-color: var(--chitan-accent-border);
+  color: var(--chitan-accent);
+}
+
+.llm-textarea-indicator.loading .chitan-indicator-spinner {
+  animation: chitan-spin 0.9s linear infinite;
+}
+
+/* Success (ready with count or clean checkmark) */
+.llm-textarea-indicator.success {
+  background: var(--chitan-accent);
+  border-color: var(--chitan-accent);
+  color: var(--chitan-accent-ink);
+  box-shadow: 0 0 0 3px var(--chitan-accent-tint), var(--chitan-badge-shadow);
+}
+
+.llm-textarea-indicator.success:hover {
+  background: var(--chitan-accent-hover);
+  border-color: var(--chitan-accent-hover);
+}
+
+/* Error */
+.llm-textarea-indicator.error {
+  background: var(--chitan-error-tint);
+  border-color: var(--chitan-error);
+  color: var(--chitan-error);
+}
+
+/* Disabled */
+.llm-textarea-indicator.disabled {
+  background: var(--chitan-subtle);
+  border-color: var(--chitan-border-strong);
+  color: var(--chitan-ink-muted);
+}
+
+/* Indicator Tooltip (scoped so host pages are never affected) */
+.llm-textarea-indicator[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 6px 10px;
+  width: max-content;
+  max-width: 230px;
+  border-radius: 7px;
+  background: var(--chitan-tooltip-bg);
+  color: var(--chitan-tooltip-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  font-family: var(--chitan-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  z-index: 2147483641;
+}
+
+.llm-textarea-indicator[data-tooltip]::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 3px);
+  right: 8px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--chitan-tooltip-bg);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  z-index: 2147483641;
+}
+
+.llm-textarea-indicator[data-tooltip]:hover::before,
+.llm-textarea-indicator[data-tooltip]:hover::after,
+.llm-textarea-indicator[data-tooltip]:focus-visible::before,
+.llm-textarea-indicator[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Editorial Suggestion Popover (.llm-suggestion-container)
+   ========================================================================== */
+
+.llm-suggestion-container {
+  position: absolute;
+  width: min(380px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(460px, calc(100vh - 32px));
+  display: flex;
+  flex-direction: column;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-border);
+  border-radius: 12px;
+  box-shadow: var(--chitan-shadow);
+  overflow: hidden;
+  z-index: 2147483640;
+  animation: chitan-popover-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Compact Popover Header */
+.llm-suggestion-container .chitan-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--chitan-surface);
+  border-bottom: 1px solid var(--chitan-border);
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.llm-suggestion-container .chitan-brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--chitan-accent);
+  color: var(--chitan-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-brand-mark svg {
+  width: 11px;
+  height: 11px;
+}
+
+.llm-suggestion-container .chitan-brand-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--chitan-ink-primary);
+  line-height: 1;
+}
+
+.llm-suggestion-container .chitan-model-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.llm-suggestion-container .chitan-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-status-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.llm-suggestion-container .chitan-header-spinner {
+  width: 13px;
+  height: 13px;
+  color: var(--chitan-accent);
+  animation: chitan-spin 0.9s linear infinite;
+}
+
+.llm-suggestion-container .chitan-status-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--chitan-ink-muted);
+  white-space: nowrap;
+}
+
+.llm-suggestion-container .chitan-status-text--error {
+  color: var(--chitan-error);
+}
+
+.llm-suggestion-container .chitan-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chitan-ink-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-close-btn:hover {
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-close-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-close-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Scrollable Popover Body */
+.llm-suggestion-container .chitan-popover-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+
+.llm-suggestion-container .chitan-popover-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.llm-suggestion-container .chitan-popover-body::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.llm-suggestion-container::-webkit-scrollbar-thumb {
-  background: #ddd;
-  border-radius: 4px;
-  border: 2px solid white;
+.llm-suggestion-container .chitan-popover-body::-webkit-scrollbar-thumb {
+  background: var(--chitan-border-strong);
+  border-radius: 9999px;
 }
 
-/* Tooltip styles */
-[data-tooltip] {
-  position: relative;
+/* ==========================================================================
+   Suggestion Cards (.suggestion-item)
+   ========================================================================== */
+
+.llm-suggestion-container .suggestion-item {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-bottom: 1px solid var(--chitan-border);
+  background: var(--chitan-surface);
 }
 
-[data-tooltip]:before {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 100%;
-  right: -10px;
-  margin-bottom: 5px;
-  padding: 7px 12px;
-  width: max-content;
-  max-width: 200px;
-  border-radius: 4px;
-  background: #333;
-  color: white;
+.llm-suggestion-container .suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.llm-suggestion-container .suggestion-text {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.llm-suggestion-container .improved-text {
+  background: var(--chitan-canvas);
+  border: 1px solid var(--chitan-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--chitan-ink-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.llm-suggestion-container .suggestion-item:first-child .improved-text {
+  background: var(--chitan-first-quote-bg);
+  border-color: var(--chitan-accent-border);
+}
+
+.llm-suggestion-container .explanation-list {
+  margin: 10px 0 0;
+  padding: 0 0 0 16px;
+  list-style-type: disc;
   font-size: 12px;
+  line-height: 1.45;
+  color: var(--chitan-ink-secondary);
+}
+
+.llm-suggestion-container .explanation-list li {
+  display: list-item;
+  margin: 3px 0;
+  color: var(--chitan-ink-secondary);
+}
+
+.llm-suggestion-container .explanation-list li::marker {
+  color: var(--chitan-ink-muted);
+}
+
+/* Suggestion Action Bar */
+.llm-suggestion-container .chitan-suggestion-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.llm-suggestion-container .chitan-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Primary Apply Button (.paste-button preserved for compatibility) */
+.llm-suggestion-container .paste-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--chitan-accent);
+  border: 1px solid transparent;
+  color: var(--chitan-accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.llm-suggestion-container .paste-button:hover {
+  background: var(--chitan-accent-hover);
+}
+
+.llm-suggestion-container .paste-button:active {
+  transform: scale(0.98);
+}
+
+.llm-suggestion-container .paste-button:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 2px;
+}
+
+.llm-suggestion-container .paste-button svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Secondary Copy Button */
+.llm-suggestion-container .chitan-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: var(--chitan-subtle);
+  border: 1px solid var(--chitan-border);
+  color: var(--chitan-ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-copy-btn:hover {
+  background: var(--chitan-border);
+}
+
+.llm-suggestion-container .chitan-copy-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 2px;
+}
+
+.llm-suggestion-container .chitan-copy-btn.is-copied {
+  background: var(--chitan-accent-tint);
+  border-color: var(--chitan-accent-border);
+  color: var(--chitan-accent);
+}
+
+.llm-suggestion-container .chitan-copy-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Subtle Dismiss Button */
+.llm-suggestion-container .chitan-dismiss-btn {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--chitan-ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-dismiss-btn:hover {
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-dismiss-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   Loading, Error, Empty, and Waiting Popover States
+   ========================================================================== */
+
+.llm-suggestion-container .chitan-loading-state {
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.llm-suggestion-container .chitan-skeleton-bar {
+  height: 11px;
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--chitan-shimmer-base) 25%,
+    var(--chitan-shimmer-shine) 50%,
+    var(--chitan-shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: chitan-shimmer 1.4s ease-in-out infinite;
+}
+
+.llm-suggestion-container .chitan-skeleton-bar--short {
+  width: 66%;
+}
+
+.llm-suggestion-container .chitan-loading-caption {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--chitan-ink-muted);
   line-height: 1.4;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-  z-index: 10001;
 }
 
-[data-tooltip]:after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  margin-bottom: 0;
-  width: 0;
-  border: 5px solid transparent;
-  border-top-color: #333;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-  z-index: 10001;
+/* Error / Missing API Key State */
+.llm-suggestion-container .chitan-error-state {
+  padding: 14px;
 }
 
-[data-tooltip]:hover:before,
-[data-tooltip]:hover:after {
-  opacity: 1;
-  visibility: visible;
+.llm-suggestion-container .chitan-error-box {
+  background: var(--chitan-error-tint);
+  border: 1px solid var(--chitan-error-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Spinner animation for loading state */
-.llm-state-icon.loading {
-  animation: spin 1s linear infinite;
+.llm-suggestion-container .chitan-error-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
 }
 
-.llm-state-icon svg {
+.llm-suggestion-container .chitan-error-icon {
+  color: var(--chitan-error);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-error-icon svg {
   width: 16px;
   height: 16px;
 }
 
-.llm-state-icon.success svg {
-  fill: #4CAF50;
+.llm-suggestion-container .chitan-error-message {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--chitan-ink-primary);
 }
 
-.llm-state-icon.error svg {
-  fill: #d32f2f;
+.llm-suggestion-container .chitan-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-border-strong);
+  color: var(--chitan-ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.llm-state-icon.loading svg {
-  fill: #2196F3;
+.llm-suggestion-container .chitan-settings-btn:hover {
+  background: var(--chitan-subtle);
+  border-color: var(--chitan-ink-muted);
 }
 
-@keyframes fadeIn {
+.llm-suggestion-container .chitan-settings-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 2px;
+}
+
+.llm-suggestion-container .chitan-settings-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Empty (0 suggestions) State */
+.llm-suggestion-container .chitan-empty-state {
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.llm-suggestion-container .chitan-empty-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--chitan-accent-tint);
+  border: 1px solid var(--chitan-accent-border);
+  color: var(--chitan-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-empty-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.llm-suggestion-container .chitan-empty-message {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--chitan-ink-secondary);
+  line-height: 1.4;
+}
+
+/* Waiting (under threshold) State */
+.llm-suggestion-container .chitan-waiting-state {
+  padding: 15px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.llm-suggestion-container .chitan-waiting-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--chitan-warn-tint);
+  border: 1px solid var(--chitan-warn-border);
+  color: var(--chitan-warn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-waiting-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.llm-suggestion-container .chitan-waiting-message {
+  font-size: 12.5px;
+  color: var(--chitan-ink-secondary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Keyframes & Reduced Motion
+   ========================================================================== */
+
+@keyframes chitan-popover-in {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -148,7 +818,7 @@
   }
 }
 
-@keyframes spin {
+@keyframes chitan-spin {
   from {
     transform: rotate(0deg);
   }
@@ -157,165 +827,22 @@
   }
 }
 
-/* In-textarea indicator */
-.llm-textarea-indicator {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10000;
-  transition: all 0.2s ease;
-  border: 2px solid transparent;
-  overflow: hidden;
-}
-
-.llm-textarea-indicator:hover {
-  transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-.llm-textarea-indicator svg {
-  width: 16px;
-  height: 16px;
-  transition: all 0.2s ease;
-}
-
-.llm-textarea-indicator.loading {
-  animation: spin 1s linear infinite;
-  border-color: #2196F3;
-  background: #E3F2FD;
-}
-
-.llm-textarea-indicator.success {
-  border-color: #4CAF50;
-  background: #E8F5E9;
-}
-
-.llm-textarea-indicator.success svg {
-  fill: #4CAF50;
-}
-
-.llm-textarea-indicator.error {
-  border-color: #d32f2f;
-  background: #FFEBEE;
-}
-
-.llm-textarea-indicator.error svg {
-  fill: #d32f2f;
-}
-
-.llm-textarea-indicator.loading svg {
-  fill: #2196F3;
-}
-
-.llm-textarea-indicator.disabled {
-  border-color: #9e9e9e;
-  background: #F5F5F5;
-}
-
-.llm-textarea-indicator.disabled svg {
-  fill: #9e9e9e;
-}
-
-.llm-textarea-indicator.waiting {
-  border-color: #FFA726;
-  background: #FFF3E0;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.llm-textarea-indicator.waiting svg {
-  fill: #FFA726;
-}
-
-@keyframes pulse {
+@keyframes chitan-shimmer {
   0% {
-    transform: scale(1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-position: 200% 0;
   }
   100% {
-    transform: scale(1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    background-position: -200% 0;
   }
 }
 
-.suggestion-item {
-  display: flex;
-  align-items: flex-start;
-  padding: 8px;
-  border-bottom: 1px solid #eee;
-  gap: 12px;
-  margin: 0 4px;
+@media (prefers-reduced-motion: reduce) {
+  .llm-suggestion-container,
+  .llm-textarea-indicator,
+  .llm-textarea-indicator[data-tooltip]::before,
+  .llm-textarea-indicator[data-tooltip]::after,
+  .llm-suggestion-container .chitan-skeleton-bar {
+    animation: none;
+    transition: none;
+  }
 }
-
-.suggestion-item:first-child {
-  padding-top: 0;
-}
-
-.suggestion-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.suggestion-text {
-  flex: 1;
-  font-size: 14px;
-  line-height: 1.4;
-  color: #333;
-}
-
-.improved-text {
-  font-weight: 500;
-  color: #1a73e8;
-  margin-bottom: 8px;
-}
-
-.explanation-list {
-  margin: 0;
-  padding-left: 20px;
-  font-size: 13px;
-  color: #666;
-}
-
-.explanation-list li {
-  margin: 4px 0;
-}
-
-.paste-button {
-  background: none;
-  border: none;
-  padding: 8px;
-  cursor: pointer;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.6;
-  transition: all 0.2s ease;
-  margin-top: 4px;
-  width: 32px;
-  height: 32px;
-}
-
-.paste-button:hover {
-  opacity: 1;
-  background-color: #f0f0f0;
-  transform: scale(1.1);
-}
-
-.paste-button svg {
-  fill: #666;
-}
-
-.paste-button:hover svg {
-  fill: #1a73e8;
-} 

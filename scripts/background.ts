@@ -3,9 +3,10 @@ import type {
   ExtensionMessage,
   ModelId,
   Suggestion,
-  SuggestionsResponse
+  SuggestionsResponse,
+  SuggestionTypes
 } from './types';
-import { errorMessage } from './types';
+import { errorMessage, getStored, MODEL_LABELS } from './types';
 
 interface ApiConfig {
   url: string;
@@ -25,6 +26,12 @@ interface ApiErrorBody {
   error?: { message?: string };
 }
 
+const DEFAULT_FOCUS_AREAS: SuggestionTypes = {
+  grammar: true,
+  style: true,
+  structure: true
+};
+
 // Get API key for a specific model
 async function getApiKey(model: ModelId): Promise<string> {
   try {
@@ -37,6 +44,66 @@ async function getApiKey(model: ModelId): Promise<string> {
     console.error('Error getting API key:', error);
     return '';
   }
+}
+
+// Read enabled focus areas from storage
+async function getFocusAreas(): Promise<SuggestionTypes> {
+  try {
+    const stored = await getStored({ suggestions: DEFAULT_FOCUS_AREAS });
+    const raw = stored.suggestions;
+    if (!raw || typeof raw !== 'object') {
+      return DEFAULT_FOCUS_AREAS;
+    }
+    return {
+      grammar: typeof raw.grammar === 'boolean' ? raw.grammar : true,
+      style: typeof raw.style === 'boolean' ? raw.style : true,
+      structure: typeof raw.structure === 'boolean' ? raw.structure : true
+    };
+  } catch (error) {
+    console.error('Error getting focus areas:', error);
+    return DEFAULT_FOCUS_AREAS;
+  }
+}
+
+// Build system prompt dynamically from enabled focus areas
+function buildSystemPrompt(focusAreas: SuggestionTypes): string {
+  const criteria: string[] = [];
+
+  if (focusAreas.grammar) {
+    criteria.push('Grammar, spelling, and punctuation accuracy');
+  }
+  if (focusAreas.style) {
+    criteria.push('Style consistency, clarity, tone appropriateness, and word choice precision');
+  }
+  if (focusAreas.structure) {
+    criteria.push('Paragraph structure, sentence flow, and logical organization');
+  }
+
+  // Fallback if all toggles were unchecked so the model still returns valid suggestions
+  if (criteria.length === 0) {
+    criteria.push(
+      'Grammar, spelling, and punctuation accuracy',
+      'Style consistency, clarity, and word choice precision',
+      'Paragraph structure and logical flow'
+    );
+  }
+
+  const numberedCriteria = criteria.map((item, index) => `${index + 1}. ${item}`).join('\n');
+
+  return `You are an expert writing assistant specializing in improving text quality. Analyze the text focusing specifically on:
+${numberedCriteria}
+
+Format your response as a valid JSON object with the following format:
+{ "results": [
+  {
+    "improvedText": "string",
+    "explanation": ["string"]
+  }
+] }
+
+improvedText is the revised version of the text that improves quality.
+explanation is an array of concise bullet strings explaining the changes made.
+If the text already reads well with no needed changes, return { "results": [] }.`;
 }
 
 // Global error handler for background script
@@ -57,11 +124,7 @@ browser.runtime.onInstalled.addListener(async () => {
       .get({
         model: 'gpt',
         enabled: true,
-        suggestions: {
-          grammar: true,
-          style: true,
-          structure: true
-        },
+        suggestions: { ...DEFAULT_FOCUS_AREAS },
         apiKeys: {
           gpt: '',
           claude: '',
@@ -83,35 +146,14 @@ browser.runtime.onInstalled.addListener(async () => {
   }
 });
 
-// Unified system prompt for all models
-const SYSTEM_PROMPT = `You are an expert writing assistant specializing in improving text quality. Analyze the text for:
-1. Grammar, spelling, and punctuation accuracy
-2. Clarity and readability of expression
-3. Paragraph structure and logical flow
-4. Word choice precision and effectiveness
-5. Style consistency and tone appropriateness
+const USER_PROMPT = (text: string): string => text;
 
-Format your response as a valid JSON object with the following format:
-{ "results": [
-  {
-    "improvedText": "string",
-    "explanation": [ "string"]
-  },
-  {
-    "improvedText": "string",
-    "explanation": [ "string"]
-  },
-  ...
-]
-}
-
-improvedText is the text that has been changed to improve the text quality.
-explanation is an array of strings, each representing an explanation for the suggestion
-`;
-
-const USER_PROMPT = (text: string): string => `${text}"`;
-
-function getApiConfig(model: ModelId, apiKey: string, text: string): ApiConfig | undefined {
+function getApiConfig(
+  model: ModelId,
+  apiKey: string,
+  text: string,
+  systemPrompt: string
+): ApiConfig | undefined {
   const configs: Partial<Record<ModelId, ApiConfig>> = {
     gpt: {
       url: 'https://api.openai.com/v1/chat/completions',
@@ -122,7 +164,7 @@ function getApiConfig(model: ModelId, apiKey: string, text: string): ApiConfig |
       body: {
         model: 'gpt-3.5-turbo',
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: systemPrompt },
           { role: 'user', content: USER_PROMPT(text) }
         ]
       }
@@ -136,7 +178,7 @@ function getApiConfig(model: ModelId, apiKey: string, text: string): ApiConfig |
       },
       body: {
         model: 'claude-2',
-        messages: [{ role: 'user', content: `${SYSTEM_PROMPT}\n\n${USER_PROMPT(text)}` }]
+        messages: [{ role: 'user', content: `${systemPrompt}\n\n${USER_PROMPT(text)}` }]
       }
     },
     deepseek: {
@@ -149,7 +191,7 @@ function getApiConfig(model: ModelId, apiKey: string, text: string): ApiConfig |
         model: 'deepseek-chat',
         response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: systemPrompt },
           { role: 'user', content: USER_PROMPT(text) }
         ]
       }
@@ -158,19 +200,18 @@ function getApiConfig(model: ModelId, apiKey: string, text: string): ApiConfig |
   return configs[model];
 }
 
-const MODEL_LABELS: Record<ModelId, string> = {
-  gpt: 'GPT',
-  claude: 'Claude',
-  llama: 'LLaMA',
-  deepseek: 'DeepSeek'
-};
-
 // Extract the raw JSON text produced by the model from the provider response
 function extractContent(model: ModelId, data: unknown): string | undefined {
   if (model === 'claude') {
     return (data as ClaudeResponse).content?.[0]?.text;
   }
   return (data as ChatCompletionResponse).choices?.[0]?.message?.content;
+}
+
+function stripMarkdownFence(raw: string): string {
+  const trimmed = raw.trim();
+  const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
+  return fenced ? fenced[1].trim() : trimmed;
 }
 
 function parseSuggestions(model: ModelId, data: unknown): Suggestion[] {
@@ -181,7 +222,7 @@ function parseSuggestions(model: ModelId, data: unknown): Suggestion[] {
   }
 
   try {
-    const jsonContent = JSON.parse(content) as { results?: unknown };
+    const jsonContent = JSON.parse(stripMarkdownFence(content)) as { results?: unknown };
     if (Array.isArray(jsonContent.results)) {
       return jsonContent.results as Suggestion[];
     }
@@ -198,7 +239,10 @@ async function requestSuggestions(model: ModelId, text: string): Promise<Suggest
     return { error: 'Please set up your API key in the extension settings.' };
   }
 
-  const config = getApiConfig(model, apiKey, text);
+  const focusAreas = await getFocusAreas();
+  const systemPrompt = buildSystemPrompt(focusAreas);
+
+  const config = getApiConfig(model, apiKey, text, systemPrompt);
   if (!config) {
     return { error: 'Selected model is not yet supported.' };
   }
@@ -232,6 +276,10 @@ browser.runtime.onMessage.addListener(async (rawMessage: unknown) => {
 
       case 'requestSuggestions':
         return await requestSuggestions(message.model, message.text);
+
+      case 'openSettings':
+        await browser.runtime.openOptionsPage();
+        return { ok: true };
 
       case 'settingsUpdated': {
         // Broadcast settings update to all tabs

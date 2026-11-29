@@ -35,10 +35,15 @@ export interface SettingsUpdatedMessage {
   settings: Settings;
 }
 
+export interface OpenSettingsMessage {
+  type: 'openSettings';
+}
+
 export type ExtensionMessage =
   | GetApiKeyMessage
   | RequestSuggestionsMessage
-  | SettingsUpdatedMessage;
+  | SettingsUpdatedMessage
+  | OpenSettingsMessage;
 
 export interface SuggestionsResponse {
   suggestions?: Suggestion[];
@@ -46,6 +51,13 @@ export interface SuggestionsResponse {
 }
 
 export const MODEL_IDS: readonly ModelId[] = ['gpt', 'claude', 'llama', 'deepseek'];
+
+export const MODEL_LABELS: Record<ModelId, string> = {
+  gpt: 'GPT',
+  claude: 'Claude',
+  llama: 'LLaMA',
+  deepseek: 'DeepSeek'
+};
 
 export function isModelId(value: unknown): value is ModelId {
   return typeof value === 'string' && (MODEL_IDS as readonly string[]).includes(value);

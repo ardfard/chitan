@@ -1,43 +1,261 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitan Settings</title>
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
-  <div class="container">
-    <h2>API Key Settings</h2>
-    
-    <div class="api-keys">
-      <div class="api-key-item">
-        <label for="gpt">OpenAI GPT API Key:</label>
-        <input type="password" id="gpt" class="api-key-input" data-model="gpt">
-        <button class="show-hide-btn">Show</button>
+  <main class="settings-shell">
+    <header class="settings-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="34" height="34" rx="9" fill="#1F6F54"/>
+          <path d="M23.75 10.25C20.9 10.25 17.6 11.45 14.95 14.1C12.3 16.75 11.35 19.7 11.1 22.15L9.75 23.5C9.42 23.83 9.42 24.37 9.75 24.7C10.08 25.03 10.62 25.03 10.95 24.7L12.3 23.35C14.75 23.1 17.7 22.15 20.35 19.5C23 16.85 24.2 13.55 24.2 10.7C24.2 10.45 24 10.25 23.75 10.25Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.1 22.35L19.45 15" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round"/>
+          <path d="M16.2 18.25H20.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
       </div>
 
-      <div class="api-key-item">
-        <label for="claude">Anthropic Claude API Key:</label>
-        <input type="password" id="claude" class="api-key-input" data-model="claude">
-        <button class="show-hide-btn">Show</button>
+      <div class="header-content">
+        <div class="header-title-row">
+          <h1 class="settings-title">Chitan Settings</h1>
+          <span class="privacy-pill">
+            <svg class="pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Local storage only</span>
+          </span>
+        </div>
+        <p class="settings-subtitle">API keys stay in your browser and are sent only to your selected provider.</p>
+      </div>
+    </header>
+
+    <section class="api-keys" aria-label="LLM Provider API Keys">
+      <!-- OpenAI GPT -->
+      <article class="provider-card" data-provider="gpt">
+        <div class="provider-header">
+          <div class="provider-meta">
+            <label for="gpt" class="provider-name">OpenAI GPT</label>
+            <span class="provider-model">gpt-3.5-turbo / gpt-4o-mini</span>
+          </div>
+          <span class="status-pill status-pill--empty" data-status-for="gpt">Not set</span>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            id="gpt"
+            class="api-key-input"
+            data-model="gpt"
+            placeholder="sk-proj-..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="gpt-error"
+          >
+          <div class="input-actions">
+            <button
+              type="button"
+              class="icon-btn show-hide-btn"
+              aria-label="Show API key"
+              aria-pressed="false"
+              title="Show API key"
+            >
+              <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn clear-key-btn"
+              aria-label="Clear OpenAI GPT API key"
+              title="Clear API key"
+              hidden
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="gpt-error" role="alert" hidden></p>
+      </article>
+
+      <!-- Anthropic Claude -->
+      <article class="provider-card" data-provider="claude">
+        <div class="provider-header">
+          <div class="provider-meta">
+            <label for="claude" class="provider-name">Anthropic Claude</label>
+            <span class="provider-model">claude-3-5-sonnet</span>
+          </div>
+          <span class="status-pill status-pill--empty" data-status-for="claude">Not set</span>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            id="claude"
+            class="api-key-input"
+            data-model="claude"
+            placeholder="sk-ant-api03-..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="claude-error"
+          >
+          <div class="input-actions">
+            <button
+              type="button"
+              class="icon-btn show-hide-btn"
+              aria-label="Show API key"
+              aria-pressed="false"
+              title="Show API key"
+            >
+              <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn clear-key-btn"
+              aria-label="Clear Anthropic Claude API key"
+              title="Clear API key"
+              hidden
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="claude-error" role="alert" hidden></p>
+      </article>
+
+      <!-- DeepSeek -->
+      <article class="provider-card" data-provider="deepseek">
+        <div class="provider-header">
+          <div class="provider-meta">
+            <label for="deepseek" class="provider-name">DeepSeek</label>
+            <span class="provider-model">deepseek-chat</span>
+          </div>
+          <span class="status-pill status-pill--empty" data-status-for="deepseek">Not set</span>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            id="deepseek"
+            class="api-key-input"
+            data-model="deepseek"
+            placeholder="sk-..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="deepseek-error"
+          >
+          <div class="input-actions">
+            <button
+              type="button"
+              class="icon-btn show-hide-btn"
+              aria-label="Show API key"
+              aria-pressed="false"
+              title="Show API key"
+            >
+              <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn clear-key-btn"
+              aria-label="Clear DeepSeek API key"
+              title="Clear API key"
+              hidden
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="field-error" id="deepseek-error" role="alert" hidden></p>
+      </article>
+
+      <!-- LLaMA (Coming soon) -->
+      <article class="provider-card provider-card--disabled" data-provider="llama">
+        <div class="provider-header">
+          <div class="provider-meta">
+            <label for="llama" class="provider-name">LLaMA</label>
+            <span class="provider-model">Endpoint integration planned</span>
+          </div>
+          <span class="status-pill status-pill--soon" data-status-for="llama">Coming soon</span>
+        </div>
+
+        <div class="input-group input-group--disabled">
+          <input
+            type="password"
+            id="llama"
+            class="api-key-input"
+            data-model="llama"
+            placeholder="Not yet supported by background worker"
+            autocomplete="off"
+            spellcheck="false"
+            disabled
+            aria-describedby="llama-error"
+          >
+          <span class="input-lock-icon" aria-hidden="true" title="Coming soon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+        </div>
+        <p class="field-error" id="llama-error" role="alert" hidden></p>
+      </article>
+    </section>
+
+    <footer class="actions">
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite" data-state="idle">
+        <svg class="toast-icon toast-icon--success" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <svg class="toast-icon toast-icon--error" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="status-toast-text" class="status-toast-text"></span>
       </div>
 
-      <div class="api-key-item">
-        <label for="llama">LLaMA API Key:</label>
-        <input type="password" id="llama" class="api-key-input" data-model="llama">
-        <button class="show-hide-btn">Show</button>
-      </div>
+      <button type="button" id="save" class="primary-button">Save API Keys</button>
+    </footer>
+  </main>
 
-      <div class="api-key-item">
-        <label for="deepseek">DeepSeek API Key:</label>
-        <input type="password" id="deepseek" class="api-key-input" data-model="deepseek">
-        <button class="show-hide-btn">Show</button>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button id="save" class="primary-button">Save API Keys</button>
-    </div>
-  </div>
   <script src="settings.js"></script>
 </body>
-</html> 
+</html>

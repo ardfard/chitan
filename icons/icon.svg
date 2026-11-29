@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background circle -->
-  <circle cx="48" cy="48" r="44" fill="#4CAF50"/>
-  
-  <!-- Text lines and cursor symbol -->
-  <rect x="28" y="32" width="40" height="4" rx="2" fill="white"/>
-  <rect x="28" y="46" width="30" height="4" rx="2" fill="white"/>
-  <rect x="28" y="60" width="35" height="4" rx="2" fill="white"/>
-  
-  <!-- Cursor/pen symbol -->
-  <path d="M62 42L68 48L54 62L48 56L62 42Z" fill="white"/>
-  <path d="M46 58L48 56L54 62L52 64L46 58Z" fill="#E0E0E0"/>
-</svg> 
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#1F6F54"/>
+  <g transform="translate(21 21) scale(2.25)" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+    <path d="M16 8L2 22"/>
+    <path d="M17.5 15H9"/>
+  </g>
+</svg>

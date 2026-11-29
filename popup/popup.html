@@ -1,45 +1,184 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitan — Writing Assistant</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="container">
-    <h2>LLM Writing Assistant</h2>
-    
-    <div class="model-selection">
-      <label for="model">Select Model:</label>
-      <select id="model">
-        <option value="gpt">OpenAI GPT</option>
-        <option value="claude">Anthropic Claude</option>
-        <option value="llama">LLaMA</option>
-        <option value="deepseek">DeepSeek</option>
-      </select>
-    </div>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="currentColor" />
+          <path
+            d="M19.8 8.2C16.2 8.2 12.8 10.1 10.9 13.1C9.8 14.9 9.5 16.9 9.5 18.5L7.8 20.2M9.5 18.5C11.1 18.5 13.1 18.2 14.9 17.1C17.9 15.2 19.8 11.8 19.8 8.2ZM19.8 8.2L9.5 18.5M12.6 15.4L15.4 15.4"
+            stroke="#FFFFFF"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="brand-text">
+          <h1 class="brand-name">Chitan</h1>
+          <p class="brand-subtitle">Writing Assistant</p>
+        </div>
+      </div>
 
-    <div class="settings">
-      <h3>Suggestion Types</h3>
-      <label>
-        <input type="checkbox" id="grammar" checked>
-        Grammar
-      </label>
-      <label>
-        <input type="checkbox" id="style" checked>
-        Style
-      </label>
-      <label>
-        <input type="checkbox" id="structure" checked>
-        Structure
-      </label>
-    </div>
+      <div class="header-controls">
+        <span id="status-badge" class="status-badge is-active" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-badge-text">Active</span>
+        </span>
+        <button
+          type="button"
+          id="enable"
+          class="toggle-switch"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle Chitan writing assistant"
+        >
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
 
-    <div class="actions">
-      <button id="settings" class="secondary-button">API Settings</button>
-      <button id="save">Save Settings</button>
-      <button id="enable" class="active">Enable Assistant</button>
-    </div>
+    <main class="popup-body">
+      <div id="missing-key-banner" class="missing-key-banner" role="alert" hidden>
+        <svg class="banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="banner-copy">
+          <p id="missing-key-title" class="banner-title">No OpenAI key configured</p>
+          <p id="missing-key-subtitle" class="banner-subtitle">Add your key in Settings to start</p>
+        </div>
+        <button type="button" id="banner-add-key" class="banner-action">Add &rarr;</button>
+      </div>
+
+      <section class="section" aria-labelledby="model-section-label">
+        <div class="section-header">
+          <label id="model-section-label" class="section-label" for="model">Model</label>
+          <span id="key-status-badge" class="key-badge is-ready">
+            <span class="key-badge-dot" aria-hidden="true"></span>
+            <span id="key-status-text">Key ready</span>
+          </span>
+        </div>
+        <div class="select-wrapper">
+          <select id="model" class="model-select">
+            <option value="gpt">OpenAI GPT</option>
+            <option value="claude">Anthropic Claude</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="llama">LLaMA (Coming soon)</option>
+          </select>
+          <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 9l6 6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="focus-section-label">
+        <div class="section-header">
+          <h2 id="focus-section-label" class="section-label">Focus Areas</h2>
+        </div>
+        <div class="focus-list" role="group" aria-labelledby="focus-section-label">
+          <label class="focus-row" for="grammar">
+            <span class="focus-info">
+              <span class="focus-title">Grammar</span>
+              <span class="focus-desc">Spelling, tense &amp; punctuation</span>
+            </span>
+            <span class="checkbox-control">
+              <input type="checkbox" id="grammar" class="focus-checkbox" checked>
+              <span class="checkbox-box" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 6.2L5 8.7L9.5 3.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </label>
+
+          <label class="focus-row" for="style">
+            <span class="focus-info">
+              <span class="focus-title">Style</span>
+              <span class="focus-desc">Clarity, tone &amp; conciseness</span>
+            </span>
+            <span class="checkbox-control">
+              <input type="checkbox" id="style" class="focus-checkbox" checked>
+              <span class="checkbox-box" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 6.2L5 8.7L9.5 3.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </label>
+
+          <label class="focus-row" for="structure">
+            <span class="focus-info">
+              <span class="focus-title">Structure</span>
+              <span class="focus-desc">Flow, transitions &amp; phrasing</span>
+            </span>
+            <span class="checkbox-control">
+              <input type="checkbox" id="structure" class="focus-checkbox" checked>
+              <span class="checkbox-box" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 6.2L5 8.7L9.5 3.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      <button type="button" id="settings" class="settings-link">
+        <svg class="settings-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>API Keys &amp; Settings</span>
+      </button>
+      <span id="save-status" class="save-status" role="status" aria-live="polite">Auto-save on</span>
+    </footer>
   </div>
+
   <script src="popup.js"></script>
 </body>
-</html> 
+</html>
