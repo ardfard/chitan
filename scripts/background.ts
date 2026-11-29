@@ -116,21 +116,39 @@ async function getParaphraseCount(): Promise<number> {
   }
 }
 
-function buildParaphrasePrompt(count: number): string {
-  const ask =
-    count === 1
-      ? 'Write one paraphrase of the text.'
-      : `Write ${count} distinct paraphrases of the text, each worded noticeably differently from the others.`;
-  return `You are an expert writing assistant. ${ask} Preserve the original meaning, language, and approximate length. Do not add new information.
-
-Format your response as a valid JSON object with the following format:
+const RESULT_FORMAT = `Format your response as a valid JSON object with the following format:
 { "results": [
   {
-    "improvedText": "string"
+    "improvedText": "string",
+    "explanation": ["string"]
   }
 ] }
 
-improvedText is one complete paraphrase of the text.`;
+improvedText is one complete rewritten version of the ORIGINAL TEXT.
+explanation is an array of concise bullet strings describing how this version differs.`;
+
+function buildAlternativesPrompt(count: number): string {
+  const ask =
+    count === 1
+      ? 'Write one alternative version'
+      : `Write ${count} alternative versions`;
+  return `You are an expert writing assistant. The user has their ORIGINAL TEXT and a CURRENT SUGGESTION (an improved version of it). ${ask} of the ORIGINAL TEXT that improve it with clearly different wording from the CURRENT SUGGESTION${count === 1 ? '' : ' and from each other'}. Preserve the original meaning and language, and do not add new information.
+
+${RESULT_FORMAT}`;
+}
+
+function buildRewritePrompt(): string {
+  return `You are an expert writing assistant. The user has their ORIGINAL TEXT, a CURRENT SUGGESTION (the latest rewritten version), and an INSTRUCTION describing how they want the text changed. Rewrite the ORIGINAL TEXT following the INSTRUCTION. Treat relative instructions (for example "less formal", "shorter", "more confident") as relative to the CURRENT SUGGESTION. Preserve the original meaning unless the INSTRUCTION asks otherwise. Return exactly one result.
+
+${RESULT_FORMAT}`;
+}
+
+function buildContextMessage(text: string, current: string, instruction?: string): string {
+  const parts = [`ORIGINAL TEXT:\n"""\n${text}\n"""`, `CURRENT SUGGESTION:\n"""\n${current}\n"""`];
+  if (instruction !== undefined) {
+    parts.push(`INSTRUCTION:\n"""\n${instruction}\n"""`);
+  }
+  return parts.join('\n\n');
 }
 
 // Global error handler for background script
@@ -275,28 +293,18 @@ function parseSuggestions(model: ModelId, data: unknown, limit = Infinity): Sugg
   }
 }
 
-type RequestMode = 'suggest' | 'paraphrase';
-
 async function requestSuggestions(
   model: ModelId,
-  text: string,
-  mode: RequestMode = 'suggest'
+  userContent: string,
+  systemPrompt: string,
+  limit = Infinity
 ): Promise<SuggestionsResponse> {
   const apiKey = await getApiKey(model);
   if (!apiKey) {
     return { error: 'Please set up your API key in the extension settings.' };
   }
 
-  let systemPrompt: string;
-  let limit = Infinity;
-  if (mode === 'paraphrase') {
-    limit = await getParaphraseCount();
-    systemPrompt = buildParaphrasePrompt(limit);
-  } else {
-    systemPrompt = buildSystemPrompt(await getFocusAreas());
-  }
-
-  const config = getApiConfig(model, apiKey, text, systemPrompt);
+  const config = getApiConfig(model, apiKey, userContent, systemPrompt);
   if (!config) {
     return { error: 'Selected model is not yet supported.' };
   }
@@ -329,10 +337,34 @@ browser.runtime.onMessage.addListener(async (rawMessage: unknown) => {
         return { apiKey: await getApiKey(message.model) };
 
       case 'requestSuggestions':
-        return await requestSuggestions(message.model, message.text);
+        return await requestSuggestions(
+          message.model,
+          message.text,
+          buildSystemPrompt(await getFocusAreas())
+        );
 
-      case 'requestParaphrases':
-        return await requestSuggestions(message.model, message.text, 'paraphrase');
+      case 'requestAlternatives': {
+        const count = await getParaphraseCount();
+        return await requestSuggestions(
+          message.model,
+          buildContextMessage(message.text, message.current),
+          buildAlternativesPrompt(count),
+          count
+        );
+      }
+
+      case 'requestRewrite': {
+        const instruction = message.instruction.trim();
+        if (!instruction) {
+          return { error: 'Please enter an instruction.' };
+        }
+        return await requestSuggestions(
+          message.model,
+          buildContextMessage(message.text, message.current, instruction),
+          buildRewritePrompt(),
+          1
+        );
+      }
 
       case 'openSettings':
         await browser.runtime.openOptionsPage();

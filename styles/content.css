@@ -31,7 +31,6 @@
   --chitan-error-border: #F3C4C4;
   --chitan-tooltip-bg: #1C1B18;
   --chitan-tooltip-ink: #FAF9F6;
-  --chitan-tooltip-sub: #ABA69B;
   --chitan-shimmer-base: #F3F1EC;
   --chitan-shimmer-shine: #E6E2D8;
   --chitan-shadow: 0 12px 32px -4px rgba(28, 27, 24, 0.14), 0 2px 6px rgba(28, 27, 24, 0.06);
@@ -65,7 +64,6 @@
     --chitan-error-border: #5C2828;
     --chitan-tooltip-bg: #252420;
     --chitan-tooltip-ink: #F3F1EC;
-    --chitan-tooltip-sub: #ABA69B;
     --chitan-shimmer-base: #252420;
     --chitan-shimmer-shine: #32302B;
     --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -99,7 +97,6 @@
   --chitan-error-border: #5C2828;
   --chitan-tooltip-bg: #252420;
   --chitan-tooltip-ink: #F3F1EC;
-  --chitan-tooltip-sub: #ABA69B;
   --chitan-shimmer-base: #252420;
   --chitan-shimmer-shine: #32302B;
   --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -135,6 +132,7 @@
 }
 
 .llm-suggestion-container button,
+.llm-suggestion-container input,
 .llm-suggestion-container ul,
 .llm-suggestion-container li,
 .llm-suggestion-container div,
@@ -151,6 +149,18 @@
   box-shadow: none;
   min-height: 0;
   min-width: 0;
+}
+
+.llm-suggestion-container input {
+  appearance: none;
+  -webkit-appearance: none;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container [hidden] {
+  display: none !important;
 }
 
 .llm-suggestion-container button {
@@ -327,160 +337,18 @@
 
 .llm-suggestion-container {
   position: absolute;
-  width: min(420px, calc(100vw - 24px));
+  width: min(380px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
   max-height: min(460px, calc(100vh - 32px));
   display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  background: var(--chitan-canvas);
+  flex-direction: column;
+  background: var(--chitan-surface);
   border: 1px solid var(--chitan-border);
   border-radius: 12px;
   box-shadow: var(--chitan-shadow);
-  overflow: visible;
+  overflow: hidden;
   z-index: 2147483640;
   animation: chitan-popover-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Left Vertical Mode Rail */
-.llm-suggestion-container .chitan-mode-rail {
-  position: relative;
-  width: 44px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 6px;
-  background: var(--chitan-canvas);
-  border-radius: 11px 0 0 11px;
-  overflow: visible;
-  z-index: 2;
-}
-
-.llm-suggestion-container .chitan-rail-tab {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--chitan-ink-muted);
-  overflow: visible;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.llm-suggestion-container .chitan-rail-tab:hover {
-  background: var(--chitan-subtle);
-  border-color: var(--chitan-border);
-  color: var(--chitan-ink-primary);
-}
-
-.llm-suggestion-container .chitan-rail-tab:focus-visible {
-  outline: 2px solid var(--chitan-accent);
-  outline-offset: 1px;
-}
-
-.llm-suggestion-container .chitan-rail-tab[aria-selected='true'] {
-  background: var(--chitan-accent-tint);
-  border-color: var(--chitan-accent-border);
-  color: var(--chitan-accent);
-}
-
-.llm-suggestion-container .chitan-rail-tab[aria-selected='true']::before {
-  content: '';
-  position: absolute;
-  left: -7px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 18px;
-  border-radius: 0 3px 3px 0;
-  background: var(--chitan-accent);
-}
-
-.llm-suggestion-container .chitan-rail-tab svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* Hover / Focus Tooltip on Rail Icons */
-.llm-suggestion-container .chitan-rail-tooltip {
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%) translateX(-3px);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: max-content;
-  max-width: 240px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: var(--chitan-tooltip-bg);
-  color: var(--chitan-tooltip-ink);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.14s ease, visibility 0.14s ease, transform 0.14s ease;
-  z-index: 2147483642;
-}
-
-.llm-suggestion-container .chitan-rail-tooltip::before {
-  content: '';
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-right: 5px solid var(--chitan-tooltip-bg);
-}
-
-.llm-suggestion-container .chitan-rail-tooltip-title {
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--chitan-tooltip-ink);
-  white-space: nowrap;
-}
-
-.llm-suggestion-container .chitan-rail-tooltip-desc {
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--chitan-tooltip-sub);
-  white-space: normal;
-}
-
-.llm-suggestion-container .chitan-rail-tab:hover .chitan-rail-tooltip,
-.llm-suggestion-container .chitan-rail-tab:focus-visible .chitan-rail-tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0);
-}
-
-/* Right Main Pane (Header + Scrollable Body + Optional Footer) */
-.llm-suggestion-container .chitan-popover-main {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  max-height: calc(min(460px, 100vh - 32px) - 2px);
-  display: flex;
-  flex-direction: column;
-  background: var(--chitan-surface);
-  border-left: 1px solid var(--chitan-border);
-  border-radius: 0 11px 11px 0;
-  overflow: hidden;
-  z-index: 1;
 }
 
 /* Compact Popover Header */
@@ -631,6 +499,76 @@
   border-bottom: none;
 }
 
+.llm-suggestion-container .chitan-history-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.llm-suggestion-container .suggestion-item.is-loading .chitan-history-bar {
+  opacity: 0.5;
+}
+
+.llm-suggestion-container .chitan-version-origin {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--chitan-ink-muted);
+  line-height: 1.2;
+}
+
+.llm-suggestion-container .chitan-history-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 3px;
+  border-radius: 6px;
+  background: var(--chitan-subtle);
+  border: 1px solid var(--chitan-border);
+}
+
+.llm-suggestion-container .chitan-history-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chitan-ink-secondary);
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-history-btn:hover:not(:disabled) {
+  background: var(--chitan-border);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-history-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-history-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.llm-suggestion-container .chitan-history-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.llm-suggestion-container .chitan-history-counter {
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--chitan-ink-secondary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
 .llm-suggestion-container .suggestion-text {
   display: flex;
   flex-direction: column;
@@ -650,77 +588,37 @@
   word-break: break-word;
 }
 
+.llm-suggestion-container .improved-text.is-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  white-space: normal;
+}
+
+.llm-suggestion-container .chitan-card-loading-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.llm-suggestion-container .chitan-card-spinner {
+  width: 13px;
+  height: 13px;
+  color: var(--chitan-accent);
+  animation: chitan-spin 0.9s linear infinite;
+}
+
+.llm-suggestion-container .chitan-card-loading-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--chitan-accent);
+  line-height: 1.2;
+}
+
 .llm-suggestion-container .suggestion-item:first-child .improved-text {
   background: var(--chitan-first-quote-bg);
   border-color: var(--chitan-accent-border);
-}
-
-/* Paraphrase Cards & Pinned Footer */
-.llm-suggestion-container .chitan-paraphrase-item {
-  padding: 12px 14px;
-}
-
-.llm-suggestion-container .chitan-paraphrase-item:first-child .improved-text {
-  background: var(--chitan-canvas);
-  border-color: var(--chitan-border);
-}
-
-.llm-suggestion-container .chitan-paraphrase-item .improved-text {
-  padding: 9px 12px;
-}
-
-.llm-suggestion-container .chitan-paraphrase-item .chitan-suggestion-actions {
-  margin-top: 10px;
-}
-
-.llm-suggestion-container .chitan-paraphrase-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 14px;
-  background: var(--chitan-canvas);
-  border-top: 1px solid var(--chitan-border);
-  flex-shrink: 0;
-}
-
-.llm-suggestion-container .chitan-paraphrase-hint {
-  font-size: 11.5px;
-  font-weight: 400;
-  color: var(--chitan-ink-muted);
-  line-height: 1.3;
-}
-
-.llm-suggestion-container .chitan-regenerate-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: 6px;
-  background: var(--chitan-surface);
-  border: 1px solid var(--chitan-border);
-  color: var(--chitan-ink-primary);
-  font-size: 11.5px;
-  font-weight: 500;
-  flex-shrink: 0;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.llm-suggestion-container .chitan-regenerate-btn:hover {
-  background: var(--chitan-subtle);
-  border-color: var(--chitan-border-strong);
-}
-
-.llm-suggestion-container .chitan-regenerate-btn:focus-visible {
-  outline: 2px solid var(--chitan-accent);
-  outline-offset: 1px;
-}
-
-.llm-suggestion-container .chitan-regenerate-btn svg {
-  width: 12px;
-  height: 12px;
-  color: var(--chitan-ink-secondary);
 }
 
 .llm-suggestion-container .explanation-list {
@@ -742,6 +640,99 @@
   color: var(--chitan-ink-muted);
 }
 
+/* Per-Card Inline Error Banner */
+.llm-suggestion-container .chitan-card-error {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--chitan-error-tint);
+  border: 1px solid var(--chitan-error-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.llm-suggestion-container .chitan-card-error-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.llm-suggestion-container .chitan-card-error-icon {
+  color: var(--chitan-error);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-card-error-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.llm-suggestion-container .chitan-card-error-message {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--chitan-ink-primary);
+  word-break: break-word;
+}
+
+.llm-suggestion-container .chitan-card-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-card-retry-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-error-border);
+  color: var(--chitan-error);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-card-retry-btn:hover {
+  background: var(--chitan-error-tint);
+  border-color: var(--chitan-error);
+}
+
+.llm-suggestion-container .chitan-card-retry-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-card-error-dismiss {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chitan-ink-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-card-error-dismiss:hover {
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-card-error-dismiss:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-card-error-dismiss svg {
+  width: 12px;
+  height: 12px;
+}
+
 /* Suggestion Action Bar */
 .llm-suggestion-container .chitan-suggestion-actions {
   display: flex;
@@ -754,7 +745,7 @@
 .llm-suggestion-container .chitan-action-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Primary Apply Button (.paste-button preserved for compatibility) */
@@ -762,28 +753,33 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 6px 11px;
   border-radius: 7px;
   background: var(--chitan-accent);
   border: 1px solid transparent;
   color: var(--chitan-accent-ink);
   font-size: 12.5px;
   font-weight: 600;
-  transition: background-color 0.14s ease, transform 0.1s ease;
+  transition: background-color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
 }
 
-.llm-suggestion-container .paste-button:hover {
+.llm-suggestion-container .paste-button:hover:not(:disabled) {
   background: var(--chitan-accent-hover);
 }
 
-.llm-suggestion-container .paste-button:active {
+.llm-suggestion-container .paste-button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .llm-suggestion-container .paste-button:focus-visible {
   outline: 2px solid var(--chitan-accent);
   outline-offset: 2px;
+}
+
+.llm-suggestion-container .paste-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .llm-suggestion-container .paste-button svg {
@@ -796,24 +792,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 7px;
   background: var(--chitan-subtle);
   border: 1px solid var(--chitan-border);
   color: var(--chitan-ink-primary);
   font-size: 12.5px;
   font-weight: 500;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
 }
 
-.llm-suggestion-container .chitan-copy-btn:hover {
+.llm-suggestion-container .chitan-copy-btn:hover:not(:disabled) {
   background: var(--chitan-border);
 }
 
 .llm-suggestion-container .chitan-copy-btn:focus-visible {
   outline: 2px solid var(--chitan-accent);
   outline-offset: 2px;
+}
+
+.llm-suggestion-container .chitan-copy-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .llm-suggestion-container .chitan-copy-btn.is-copied {
@@ -827,6 +828,99 @@
   height: 13px;
 }
 
+/* Card Icon Action Buttons (Suggest alternatives / Custom instruction) */
+.llm-suggestion-container .chitan-icon-action-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--chitan-subtle);
+  border: 1px solid var(--chitan-border);
+  color: var(--chitan-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-icon-action-btn:hover:not(:disabled),
+.llm-suggestion-container .chitan-icon-action-btn.is-active {
+  background: var(--chitan-accent-tint);
+  border-color: var(--chitan-accent-border);
+  color: var(--chitan-accent);
+}
+
+.llm-suggestion-container .chitan-icon-action-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 2px;
+}
+
+.llm-suggestion-container .chitan-icon-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.llm-suggestion-container .chitan-icon-action-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Hover / Focus Tooltips for Icon Action Buttons */
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%, 3px);
+  padding: 5px 9px;
+  width: max-content;
+  max-width: 190px;
+  border-radius: 7px;
+  background: var(--chitan-tooltip-bg);
+  color: var(--chitan-tooltip-ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-family: var(--chitan-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0.14s ease, transform 0.14s ease;
+  z-index: 2147483642;
+}
+
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translate(-50%, 3px);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--chitan-tooltip-bg);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0.14s ease, transform 0.14s ease;
+  z-index: 2147483642;
+}
+
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]:not(:disabled):hover::before,
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]:not(:disabled):hover::after,
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]:not(:disabled):focus-visible::before,
+.llm-suggestion-container .chitan-icon-action-btn[data-tooltip]:not(:disabled):focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 /* Subtle Dismiss Button */
 .llm-suggestion-container .chitan-dismiss-btn {
   padding: 5px 8px;
@@ -834,10 +928,10 @@
   color: var(--chitan-ink-muted);
   font-size: 12.5px;
   font-weight: 500;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
 }
 
-.llm-suggestion-container .chitan-dismiss-btn:hover {
+.llm-suggestion-container .chitan-dismiss-btn:hover:not(:disabled) {
   background: var(--chitan-subtle);
   color: var(--chitan-ink-primary);
 }
@@ -845,6 +939,117 @@
 .llm-suggestion-container .chitan-dismiss-btn:focus-visible {
   outline: 2px solid var(--chitan-accent);
   outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-dismiss-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Inline Custom Instruction Tray */
+.llm-suggestion-container .chitan-instruction-tray {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 10px;
+  border-radius: 8px;
+  background: var(--chitan-canvas);
+  border: 1px solid var(--chitan-border-strong);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-instruction-tray:focus-within {
+  border-color: var(--chitan-accent);
+  box-shadow: 0 0 0 2px var(--chitan-accent-tint);
+}
+
+.llm-suggestion-container .chitan-instruction-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--chitan-ink-primary);
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 2px 0;
+}
+
+.llm-suggestion-container .chitan-instruction-input::placeholder {
+  color: var(--chitan-ink-muted);
+  opacity: 1;
+}
+
+.llm-suggestion-container .chitan-instruction-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.llm-suggestion-container .chitan-instruction-send {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--chitan-accent);
+  color: var(--chitan-accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-instruction-send:hover:not(:disabled) {
+  background: var(--chitan-accent-hover);
+}
+
+.llm-suggestion-container .chitan-instruction-send:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-instruction-send:disabled {
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-muted);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.llm-suggestion-container .chitan-instruction-send svg {
+  width: 13px;
+  height: 13px;
+}
+
+.llm-suggestion-container .chitan-instruction-cancel {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: var(--chitan-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-instruction-cancel:hover:not(:disabled) {
+  background: var(--chitan-subtle);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-instruction-cancel:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-instruction-cancel:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.llm-suggestion-container .chitan-instruction-cancel svg {
+  width: 12px;
+  height: 12px;
 }
 
 /* ==========================================================================
@@ -1054,8 +1259,8 @@
   .llm-textarea-indicator,
   .llm-textarea-indicator[data-tooltip]::before,
   .llm-textarea-indicator[data-tooltip]::after,
-  .llm-suggestion-container .chitan-rail-tab,
-  .llm-suggestion-container .chitan-rail-tooltip,
+  .llm-suggestion-container .chitan-icon-action-btn[data-tooltip]::before,
+  .llm-suggestion-container .chitan-icon-action-btn[data-tooltip]::after,
   .llm-suggestion-container .chitan-skeleton-bar {
     animation: none;
     transition: none;

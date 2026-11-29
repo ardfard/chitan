@@ -19,7 +19,7 @@ export interface Suggestion {
   explanation?: string[];
 }
 
-// Number of paraphrases requested when the Paraphrase tab is opened
+// Number of alternatives returned per "Suggest alternatives" click
 // (stored in browser.storage.local under the key `paraphrases`)
 export const MIN_PARAPHRASES = 1;
 export const MAX_PARAPHRASES = 5;
@@ -42,10 +42,25 @@ export interface RequestSuggestionsMessage {
   model: ModelId;
 }
 
-// Returns SuggestionsResponse; each Suggestion is one paraphrase
-export interface RequestParaphrasesMessage {
-  type: 'requestParaphrases';
+// "Suggest alternatives" on a suggestion card. Rewrites `text` (the original
+// field text) into N alternatives that differ from `current` (the version shown
+// on the card). Returns SuggestionsResponse with up to N suggestions.
+export interface RequestAlternativesMessage {
+  type: 'requestAlternatives';
   text: string;
+  current: string;
+  model: ModelId;
+}
+
+// "Custom instruction" on a suggestion card. Rewrites `text` (the original field
+// text) following `instruction`, interpreting relative instructions ("less
+// formal", "shorter") against `current`. Returns SuggestionsResponse with one
+// suggestion.
+export interface RequestRewriteMessage {
+  type: 'requestRewrite';
+  text: string;
+  current: string;
+  instruction: string;
   model: ModelId;
 }
 
@@ -61,7 +76,8 @@ export interface OpenSettingsMessage {
 export type ExtensionMessage =
   | GetApiKeyMessage
   | RequestSuggestionsMessage
-  | RequestParaphrasesMessage
+  | RequestAlternativesMessage
+  | RequestRewriteMessage
   | SettingsUpdatedMessage
   | OpenSettingsMessage;
 
