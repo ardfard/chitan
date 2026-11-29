@@ -12,7 +12,7 @@ A Firefox extension that provides real-time writing suggestions using various La
 
 ## Installation
 
-1. Download or clone this repository
+1. Download or clone this repository and run `npm install && npm run build`
 2. Open Firefox and go to `about:debugging`
 3. Click "This Firefox" in the left sidebar
 4. Click "Load Temporary Add-on"
@@ -52,16 +52,23 @@ This extension:
 
 ## Development
 
-The extension is built using standard web technologies:
-- JavaScript
-- HTML
-- CSS
-- Firefox WebExtensions API
+The extension is written in TypeScript and bundled with esbuild.
 
-To modify the extension:
-1. Make your changes to the source code
-2. Reload the extension in `about:debugging`
-3. Test your changes
+- `scripts/content.ts` – content script (indicators and suggestions on text fields)
+- `scripts/background.ts` – background script (LLM API calls)
+- `popup/popup.ts`, `settings/settings.ts` – extension pages
+- `scripts/types.ts` – shared types and message definitions
+
+```sh
+npm install
+npm run build      # compile .ts into the .js files referenced by manifest.json
+npm run watch      # rebuild on change
+npm run typecheck  # tsc --noEmit
+./build.sh         # typecheck, build, and package dist/chitan.xpi
+```
+
+To try local changes, run `npm run build` (or `npm run watch`), then load or reload
+`manifest.json` from `about:debugging`.
 
 ## License
 

@@ -1,3 +1,6 @@
+import type { ApiKeys, ModelId } from '../scripts/types';
+import { errorMessage, isModelId } from '../scripts/types';
+
 // Global error handler
 window.addEventListener('error', (event) => {
   console.error('Settings Error:', {
@@ -14,20 +17,28 @@ window.addEventListener('unhandledrejection', (event) => {
   console.error('Unhandled Promise Rejection in Settings:', event.reason);
 });
 
+function getInputModel(input: HTMLInputElement): ModelId {
+  const model = input.dataset.model;
+  if (!isModelId(model)) {
+    throw new Error('Invalid model data attribute');
+  }
+  return model;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    const apiKeyInputs = document.querySelectorAll('.api-key-input');
-    const showHideButtons = document.querySelectorAll('.show-hide-btn');
-    const saveButton = document.getElementById('save');
+    const apiKeyInputs = document.querySelectorAll<HTMLInputElement>('.api-key-input');
+    const showHideButtons = document.querySelectorAll<HTMLButtonElement>('.show-hide-btn');
+    const saveButton = document.getElementById('save') as HTMLButtonElement | null;
 
     if (!apiKeyInputs.length || !showHideButtons.length || !saveButton) {
       throw new Error('Failed to initialize UI elements');
     }
 
     // Load saved API keys
-    const { apiKeys } = await browser.storage.local.get('apiKeys').catch(error => {
-      throw new Error(`Failed to load API keys: ${error.message}`);
-    });
+    const { apiKeys } = (await browser.storage.local.get('apiKeys').catch((error: unknown) => {
+      throw new Error(`Failed to load API keys: ${errorMessage(error)}`);
+    })) as { apiKeys?: Partial<ApiKeys> };
 
     if (!apiKeys || typeof apiKeys !== 'object') {
       throw new Error('API keys not properly initialized');
@@ -35,23 +46,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Apply saved API keys to UI
     try {
-      apiKeyInputs.forEach(input => {
-        const model = input.dataset.model;
-        if (!model) {
-          throw new Error('Invalid model data attribute');
-        }
-        input.value = apiKeys[model] || '';
+      apiKeyInputs.forEach((input) => {
+        input.value = apiKeys[getInputModel(input)] || '';
       });
     } catch (error) {
-      throw new Error(`Failed to apply API keys to UI: ${error.message}`);
+      throw new Error(`Failed to apply API keys to UI: ${errorMessage(error)}`);
     }
 
     // Handle show/hide password buttons
-    showHideButtons.forEach(button => {
+    showHideButtons.forEach((button) => {
       button.addEventListener('click', () => {
         try {
           const input = button.previousElementSibling;
-          if (!input) {
+          if (!(input instanceof HTMLInputElement)) {
             throw new Error('Failed to find input element');
           }
 
@@ -72,45 +79,40 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Save API keys
     saveButton.addEventListener('click', async () => {
       try {
-        const newApiKeys = {};
-        
+        const newApiKeys: Partial<ApiKeys> = {};
+
         // Validate and collect API keys
         for (const input of apiKeyInputs) {
-          const model = input.dataset.model;
-          if (!model) {
-            throw new Error('Invalid model data attribute');
-          }
-          
+          const model = getInputModel(input);
           const apiKey = input.value.trim();
           // Basic API key validation
           if (apiKey && !isValidApiKey(apiKey, model)) {
             throw new Error(`Invalid API key format for ${model}`);
           }
-          
+
           newApiKeys[model] = apiKey;
         }
 
         // Save to storage
-        await browser.storage.local.set({ apiKeys: newApiKeys }).catch(error => {
-          throw new Error(`Failed to save API keys: ${error.message}`);
+        await browser.storage.local.set({ apiKeys: newApiKeys }).catch((error: unknown) => {
+          throw new Error(`Failed to save API keys: ${errorMessage(error)}`);
         });
 
         showSuccessMessage(saveButton);
       } catch (error) {
         console.error('Error saving API keys:', error);
-        showErrorMessage(saveButton, error.message);
+        showErrorMessage(saveButton, errorMessage(error));
       }
     });
-
   } catch (error) {
     console.error('Error initializing settings:', error);
-    showErrorContainer(error.message);
+    showErrorContainer(errorMessage(error));
   }
 });
 
 // Helper function to validate API keys
-function isValidApiKey(apiKey, model) {
-  const patterns = {
+function isValidApiKey(apiKey: string, model: ModelId): boolean {
+  const patterns: Record<ModelId, RegExp> = {
     gpt: /^sk-[a-zA-Z0-9]{32,}$/,
     claude: /^[a-zA-Z0-9_-]{40,}$/,
     llama: /^[a-zA-Z0-9_-]{32,}$/,
@@ -118,56 +120,50 @@ function isValidApiKey(apiKey, model) {
   };
 
   if (!apiKey) return true; // Empty key is valid (for removal)
-  return patterns[model] ? patterns[model].test(apiKey) : true;
+  return patterns[model].test(apiKey);
 }
 
-// Helper function to show success message
-function showSuccessMessage(parentElement) {
-  const successMessage = document.createElement('div');
-  successMessage.className = 'success-message';
-  successMessage.textContent = 'API keys saved successfully!';
-  parentElement.parentElement.appendChild(successMessage);
+// Show a transient message next to the given element
+function showTransientMessage(anchor: HTMLElement, className: string, text: string, duration: number): void {
+  const element = document.createElement('div');
+  element.className = className;
+  element.textContent = text;
+  anchor.parentElement?.appendChild(element);
 
-  setTimeout(() => successMessage.classList.add('show'), 10);
+  setTimeout(() => element.classList.add('show'), 10);
   setTimeout(() => {
-    successMessage.classList.remove('show');
-    setTimeout(() => successMessage.remove(), 300);
-  }, 3000);
+    element.classList.remove('show');
+    setTimeout(() => element.remove(), 300);
+  }, duration);
 }
 
-// Helper function to show error message
-function showErrorMessage(parentElement, message) {
-  const errorMessage = document.createElement('div');
-  errorMessage.className = 'error-message';
-  errorMessage.textContent = `Error: ${message}`;
-  parentElement.parentElement.appendChild(errorMessage);
+function showSuccessMessage(anchor: HTMLElement): void {
+  showTransientMessage(anchor, 'success-message', 'API keys saved successfully!', 3000);
+}
 
-  setTimeout(() => errorMessage.classList.add('show'), 10);
-  setTimeout(() => {
-    errorMessage.classList.remove('show');
-    setTimeout(() => errorMessage.remove(), 300);
-  }, 5000);
+function showErrorMessage(anchor: HTMLElement, message: string): void {
+  showTransientMessage(anchor, 'error-message', `Error: ${message}`, 5000);
 }
 
 // Replace innerHTML error container with safe DOM manipulation
-function showErrorContainer(message) {
+function showErrorContainer(message: string): void {
   const container = document.createElement('div');
   container.className = 'error-container';
-  
+
   const heading = document.createElement('h3');
   heading.textContent = 'Error Initializing Settings';
   container.appendChild(heading);
-  
+
   const text = document.createElement('p');
   text.textContent = message;
   container.appendChild(text);
-  
+
   const button = document.createElement('button');
   button.textContent = 'Retry';
   button.onclick = () => window.location.reload();
   container.appendChild(button);
-  
+
   // Clear and append
   document.body.textContent = '';
   document.body.appendChild(container);
-} 
+}

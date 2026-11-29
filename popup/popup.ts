@@ -1,3 +1,6 @@
+import type { Settings } from '../scripts/types';
+import { errorMessage, getStored, isModelId } from '../scripts/types';
+
 // Global error handler
 window.addEventListener('error', (event) => {
   console.error('Popup Error:', {
@@ -14,24 +17,28 @@ window.addEventListener('unhandledrejection', (event) => {
   console.error('Unhandled Promise Rejection in Popup:', event.reason);
 });
 
+function getElement<T extends HTMLElement>(id: string): T | null {
+  return document.getElementById(id) as T | null;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('DOMContentLoaded');
   try {
-    const modelSelect = document.getElementById('model');
-    const saveButton = document.getElementById('save');
-    const enableButton = document.getElementById('enable');
-    const settingsButton = document.getElementById('settings');
-    const grammarCheckbox = document.getElementById('grammar');
-    const styleCheckbox = document.getElementById('style');
-    const structureCheckbox = document.getElementById('structure');
+    const modelSelect = getElement<HTMLSelectElement>('model');
+    const saveButton = getElement<HTMLButtonElement>('save');
+    const enableButton = getElement<HTMLButtonElement>('enable');
+    const settingsButton = getElement<HTMLButtonElement>('settings');
+    const grammarCheckbox = getElement<HTMLInputElement>('grammar');
+    const styleCheckbox = getElement<HTMLInputElement>('style');
+    const structureCheckbox = getElement<HTMLInputElement>('structure');
 
-    if (!modelSelect || !saveButton || !enableButton || !settingsButton || 
+    if (!modelSelect || !saveButton || !enableButton || !settingsButton ||
         !grammarCheckbox || !styleCheckbox || !structureCheckbox) {
       throw new Error('Failed to initialize UI elements');
     }
 
     // Load saved settings
-    const settings = await browser.storage.local.get({
+    const defaults: Settings = {
       model: 'gpt',
       enabled: false,
       suggestions: {
@@ -39,8 +46,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         style: true,
         structure: true
       }
-    }).catch(error => {
-      throw new Error(`Failed to load settings: ${error.message}`);
+    };
+    const settings = await getStored(defaults).catch((error: unknown) => {
+      throw new Error(`Failed to load settings: ${errorMessage(error)}`);
     });
 
     // Apply saved settings to UI
@@ -52,26 +60,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       styleCheckbox.checked = settings.suggestions.style;
       structureCheckbox.checked = settings.suggestions.structure;
     } catch (error) {
-      throw new Error(`Failed to apply settings to UI: ${error.message}`);
+      throw new Error(`Failed to apply settings to UI: ${errorMessage(error)}`);
     }
 
     // Open settings page
     settingsButton.addEventListener('click', () => {
-      try {
-        browser.runtime.openOptionsPage().catch(error => {
-          throw new Error(`Failed to open settings page: ${error.message}`);
-        });
-      } catch (error) {
+      browser.runtime.openOptionsPage().catch((error: unknown) => {
         console.error('Error opening settings:', error);
         alert('Failed to open settings page. Please try again.');
-      }
+      });
     });
 
     // Save settings
     saveButton.addEventListener('click', async () => {
       try {
-        const newSettings = {
-          model: modelSelect.value,
+        const model = modelSelect.value;
+        if (!isModelId(model)) {
+          throw new Error(`Unknown model: ${model}`);
+        }
+
+        const newSettings: Settings = {
+          model,
           enabled: enableButton.classList.contains('active'),
           suggestions: {
             grammar: grammarCheckbox.checked,
@@ -80,79 +89,72 @@ document.addEventListener('DOMContentLoaded', async () => {
           }
         };
 
-        await browser.storage.local.set(newSettings).catch(error => {
-          throw new Error(`Failed to save settings: ${error.message}`);
+        await browser.storage.local.set({ ...newSettings }).catch((error: unknown) => {
+          throw new Error(`Failed to save settings: ${errorMessage(error)}`);
         });
-        
+
         // Notify the content script about the changes
-        const tabs = await browser.tabs.query({ active: true, currentWindow: true })
-          .catch(error => {
-            throw new Error(`Failed to query tabs: ${error.message}`);
+        const tabs = await browser.tabs
+          .query({ active: true, currentWindow: true })
+          .catch((error: unknown) => {
+            throw new Error(`Failed to query tabs: ${errorMessage(error)}`);
           });
 
-        if (tabs[0]) {
-          await browser.tabs.sendMessage(tabs[0].id, {
-            type: 'settingsUpdated',
-            settings: newSettings
-          }).catch(error => {
-            throw new Error(`Failed to notify content script: ${error.message}`);
-          });
+        const tabId = tabs[0]?.id;
+        if (tabId !== undefined) {
+          await browser.tabs
+            .sendMessage(tabId, { type: 'settingsUpdated', settings: newSettings })
+            .catch((error: unknown) => {
+              throw new Error(`Failed to notify content script: ${errorMessage(error)}`);
+            });
         }
 
         // Show success message
         const successMessage = document.createElement('div');
         successMessage.className = 'success-message';
         successMessage.textContent = 'Settings saved successfully!';
-        saveButton.parentElement.appendChild(successMessage);
+        saveButton.parentElement?.appendChild(successMessage);
         setTimeout(() => successMessage.remove(), 2000);
-
       } catch (error) {
         console.error('Error saving settings:', error);
-        const errorMessage = document.createElement('div');
-        errorMessage.className = 'error-message';
-        errorMessage.textContent = `Error: ${error.message}`;
-        saveButton.parentElement.appendChild(errorMessage);
-        setTimeout(() => errorMessage.remove(), 3000);
+        const errorElement = document.createElement('div');
+        errorElement.className = 'error-message';
+        errorElement.textContent = `Error: ${errorMessage(error)}`;
+        saveButton.parentElement?.appendChild(errorElement);
+        setTimeout(() => errorElement.remove(), 3000);
       }
     });
 
     // Toggle enable/disable
     enableButton.addEventListener('click', () => {
-      try {
-        const isEnabled = enableButton.classList.toggle('active');
-        enableButton.textContent = isEnabled ? 'Disable Assistant' : 'Enable Assistant';
-      } catch (error) {
-        console.error('Error toggling enable state:', error);
-        enableButton.classList.remove('active');
-        enableButton.textContent = 'Enable Assistant';
-      }
+      const isEnabled = enableButton.classList.toggle('active');
+      enableButton.textContent = isEnabled ? 'Disable Assistant' : 'Enable Assistant';
     });
-
   } catch (error) {
     console.error('Error initializing popup:', error);
-    showErrorContainer(error.message);
+    showErrorContainer(errorMessage(error));
   }
 });
 
 // Replace innerHTML error container with safe DOM manipulation
-function showErrorContainer(message) {
+function showErrorContainer(message: string): void {
   const container = document.createElement('div');
   container.className = 'error-container';
-  
+
   const heading = document.createElement('h3');
   heading.textContent = 'Error Initializing Extension';
   container.appendChild(heading);
-  
+
   const text = document.createElement('p');
   text.textContent = message;
   container.appendChild(text);
-  
+
   const button = document.createElement('button');
   button.textContent = 'Retry';
   button.onclick = () => window.location.reload();
   container.appendChild(button);
-  
+
   // Clear and append
   document.body.textContent = '';
   document.body.appendChild(container);
-} 
+}

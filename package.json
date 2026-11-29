@@ -1,0 +1,18 @@
+{
+  "name": "chitan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A writing assistant powered by various LLM models to improve your writing",
+  "license": "MIT",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "./build.sh"
+  },
+  "devDependencies": {
+    "@types/webextension-polyfill": "^0.12.6",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

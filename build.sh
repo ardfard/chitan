@@ -13,6 +13,20 @@ if ! command -v zip &> /dev/null; then
     exit 1
 fi
 
+# Compile TypeScript sources
+if ! command -v npm &> /dev/null; then
+    echo -e "${RED}Error: npm is not installed. Please install Node.js first.${NC}"
+    exit 1
+fi
+if [ ! -d node_modules ]; then
+    echo "Installing dependencies..."
+    npm install || exit 1
+fi
+echo "Type checking..."
+npm run --silent typecheck || { echo -e "${RED}Type check failed${NC}"; exit 1; }
+echo "Compiling TypeScript..."
+npm run --silent build || { echo -e "${RED}Compilation failed${NC}"; exit 1; }
+
 # Create a temporary directory for building
 BUILD_DIR="build"
 DIST_DIR="dist"
