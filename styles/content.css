@@ -218,11 +218,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Waiting (under threshold) */
-.llm-textarea-indicator.waiting {
-  background: var(--chitan-warn-tint);
-  border-color: var(--chitan-warn-border);
-  color: var(--chitan-warn);
+/* Idle (ready — click to analyze) */
+.llm-textarea-indicator.idle {
+  background: var(--chitan-surface);
+  border-color: var(--chitan-accent-border);
+  color: var(--chitan-accent);
 }
 
 /* Loading (analyzing) */

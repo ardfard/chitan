@@ -17,7 +17,6 @@ window.addEventListener('unhandledrejection', (event) => {
   console.error('Unhandled Promise Rejection in Content Script:', event.reason);
 });
 
-const MIN_TEXT_LENGTH = 20;
 const VIEWPORT_MARGIN = 12;
 const POPOVER_GAP = 8;
 
@@ -34,7 +33,7 @@ let settings: Settings = {
   }
 };
 
-type IndicatorState = 'loading' | 'success' | 'error' | 'disabled' | 'waiting';
+type IndicatorState = 'loading' | 'success' | 'error' | 'disabled' | 'idle';
 
 interface TargetUI {
   indicator: HTMLButtonElement;
@@ -57,7 +56,7 @@ const TOOLTIPS = {
   looksGood: 'Looks good — no changes suggested',
   error: 'Needs attention — click for details',
   disabled: 'Chitan is paused. Click to enable.',
-  waiting: `Type at least ${MIN_TEXT_LENGTH} characters to analyze`,
+  idle: 'Click to check your writing',
   applied: 'Suggestion applied',
   applyFailed: 'Failed to apply suggestion'
 } as const;
@@ -375,7 +374,7 @@ function updateIndicatorState(
 
   ui.state = state;
   const { indicator } = ui;
-  indicator.classList.remove('loading', 'success', 'error', 'disabled', 'waiting');
+  indicator.classList.remove('loading', 'success', 'error', 'disabled', 'idle');
   indicator.classList.add(state);
 
   if (state === 'success' && typeof badgeCount === 'number' && badgeCount > 0) {
@@ -387,8 +386,8 @@ function updateIndicatorState(
     indicator.replaceChildren(createCheckIcon(14));
   } else if (state === 'loading') {
     indicator.replaceChildren(createSpinnerIcon(15, 'chitan-indicator-spinner'));
-  } else if (state === 'waiting') {
-    indicator.replaceChildren(createClockIcon(14));
+  } else if (state === 'idle') {
+    indicator.replaceChildren(createFeatherIcon(14));
   } else if (state === 'error') {
     indicator.replaceChildren(createAlertIcon(14));
   } else {
@@ -756,13 +755,12 @@ function renderErrorPopover(target: HTMLElement, errorMsg: string): void {
   positionContainer(target, container);
 }
 
-function renderWaitingPopover(target: HTMLElement, charCount: number): void {
+function renderEmptyPopover(target: HTMLElement): void {
   const container = showContainer(target);
   if (!container) return;
 
-  const remaining = Math.max(0, MIN_TEXT_LENGTH - charCount);
   const body = buildPopoverFrame(target, container, {
-    statusText: `${charCount}/${MIN_TEXT_LENGTH} chars`
+    statusText: 'Empty'
   });
 
   const wrap = document.createElement('div');
@@ -774,10 +772,7 @@ function renderWaitingPopover(target: HTMLElement, charCount: number): void {
 
   const msg = document.createElement('div');
   msg.className = 'chitan-waiting-message';
-  msg.textContent =
-    remaining === 1
-      ? 'Type 1 more character to analyze your draft.'
-      : `Type ${remaining} more characters to analyze your draft.`;
+  msg.textContent = 'Write something first, then click to analyze your draft.';
 
   wrap.append(iconWrap, msg);
   body.appendChild(wrap);
@@ -811,9 +806,9 @@ async function getSuggestions(text: string): Promise<Suggestion[] | string> {
   }
 }
 
-function idleState(target: HTMLElement): IndicatorState {
+function idleState(): IndicatorState {
   if (!settings.enabled) return 'disabled';
-  return getElementText(target).trim().length >= MIN_TEXT_LENGTH ? 'success' : 'waiting';
+  return 'idle';
 }
 
 async function analyzeTarget(target: HTMLElement): Promise<void> {
@@ -823,13 +818,12 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
   if (!ui) return;
 
   const text = getElementText(target);
-  const trimmedLength = text.trim().length;
 
-  if (trimmedLength < MIN_TEXT_LENGTH) {
+  if (!text.trim()) {
     ui.suggestions = [];
     ui.lastError = undefined;
-    updateIndicatorState(target, 'waiting', `${trimmedLength}/${MIN_TEXT_LENGTH} chars — ${TOOLTIPS.waiting}`);
-    hideContainer(target);
+    updateIndicatorState(target, 'idle');
+    renderEmptyPopover(target);
     return;
   }
 
@@ -873,9 +867,17 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
   }
 }
 
-const handleInput = debounce((target: HTMLElement) => {
-  void analyzeTarget(target);
-}, 1000);
+// Typing makes previous results stale (suggestion text may no longer match),
+// so drop them and return to idle. Analysis only runs when the user clicks.
+function invalidateResults(target: HTMLElement): void {
+  const ui = tracked.get(target);
+  if (!ui || ui.state === 'idle' || ui.state === 'disabled') return;
+  ui.requestToken++;
+  ui.suggestions = [];
+  ui.lastError = undefined;
+  updateIndicatorState(target, 'idle');
+  hideContainer(target);
+}
 
 // ============================================================================
 // Target Tracking & Interactive Indicator Click
@@ -905,9 +907,7 @@ function trackTarget(target: HTMLElement): void {
       browser.storage.local.set({ enabled: true }).catch((err: unknown) => {
         console.error('Failed to persist enabled state:', err);
       });
-      if (getElementText(target).trim().length >= MIN_TEXT_LENGTH) {
-        void analyzeTarget(target);
-      }
+      void analyzeTarget(target);
       return;
     }
 
@@ -933,12 +933,6 @@ function trackTarget(target: HTMLElement): void {
       return;
     }
 
-    const trimmedLength = getElementText(target).trim().length;
-    if (trimmedLength < MIN_TEXT_LENGTH) {
-      renderWaitingPopover(target, trimmedLength);
-      return;
-    }
-
     void analyzeTarget(target);
   });
 
@@ -956,11 +950,11 @@ function trackTarget(target: HTMLElement): void {
     indicator,
     resizeObserver,
     suggestions: [],
-    state: idleState(target),
+    state: idleState(),
     requestToken: 0
   });
 
-  updateIndicatorState(target, idleState(target));
+  updateIndicatorState(target, idleState());
 }
 
 function cleanupTarget(target: HTMLElement): void {
@@ -1051,7 +1045,7 @@ function applySettings(newSettings: Settings): void {
         renderSuggestionsPopover(target, ui.suggestions);
       }
     } else {
-      updateIndicatorState(target, idleState(target));
+      updateIndicatorState(target, idleState());
     }
   });
 }
@@ -1075,12 +1069,8 @@ function init(): void {
         if (target instanceof HTMLElement && isValidInputElement(target)) {
           trackTarget(target);
           if (!isApplyingSuggestion && settings.enabled) {
-            const len = getElementText(target).trim().length;
-            if (len < MIN_TEXT_LENGTH) {
-              updateIndicatorState(target, 'waiting', `${len}/${MIN_TEXT_LENGTH} chars — ${TOOLTIPS.waiting}`);
-            }
+            invalidateResults(target);
           }
-          handleInput(target);
         }
       } catch (error) {
         console.error('Error in input event handler:', error);
