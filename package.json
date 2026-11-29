@@ -8,6 +8,7 @@
     "build": "node esbuild.config.mjs",
     "watch": "node esbuild.config.mjs --watch",
     "typecheck": "tsc --noEmit",
+    "icons": "npm --prefix icons install && npm --prefix icons run generate",
     "package": "./build.sh"
   },
   "devDependencies": {

@@ -58,12 +58,14 @@ The extension is written in TypeScript and bundled with esbuild.
 - `scripts/background.ts` – background script (LLM API calls)
 - `popup/popup.ts`, `settings/settings.ts` – extension pages
 - `scripts/types.ts` – shared types and message definitions
+- `icons/generate-icons.ts` – renders `icon.svg` to the PNG icons (run with Node 24+)
 
 ```sh
 npm install
 npm run build      # compile .ts into the .js files referenced by manifest.json
 npm run watch      # rebuild on change
 npm run typecheck  # tsc --noEmit
+npm run icons      # generate icons/icon-48.png and icon-96.png (gitignored)
 ./build.sh         # typecheck, build, and package dist/chitan.xpi
 ```
 

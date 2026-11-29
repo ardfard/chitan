@@ -2,7 +2,16 @@
   "name": "llm-assistant-icons",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate-icons.ts",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "sharp": "^0.33.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
   }
-} 
+}
