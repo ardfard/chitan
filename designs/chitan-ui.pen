@@ -2630,7 +2630,8 @@
                   "content": "API keys stay in your browser and are sent only to your selected provider.",
                   "lineHeight": 1.4,
                   "fontFamily": "Inter",
-                  "fontSize": 13
+                  "fontSize": 13,
+                  "fontWeight": "normal"
                 }
               ]
             }
@@ -2638,488 +2639,708 @@
         },
         {
           "type": "frame",
-          "id": "p727i",
-          "name": "Provider Cards Stack",
+          "id": "N8hKd",
+          "name": "Writing Preferences Section",
           "width": "fill_container",
           "layout": "vertical",
-          "gap": 12,
+          "gap": 8,
           "children": [
             {
+              "type": "text",
+              "id": "vXpGR",
+              "name": "Writing Eyebrow",
+              "fill": "$ink-muted",
+              "content": "WRITING",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "600",
+              "letterSpacing": 0.8
+            },
+            {
               "type": "frame",
-              "id": "tcO1F",
-              "name": "OpenAI GPT Card",
+              "id": "WxIhn",
+              "name": "Paraphrases Card",
               "width": "fill_container",
               "fill": "$bg-surface",
               "cornerRadius": 10,
               "stroke": "$border-hairline",
               "strokeWidth": 1,
-              "layout": "vertical",
-              "gap": 10,
+              "gap": 16,
               "padding": 16,
+              "justifyContent": "space_between",
+              "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "OjZcX",
-                  "name": "OpenAI GPT Header",
+                  "id": "jZ3au",
+                  "name": "Paraphrases Copy",
                   "width": "fill_container",
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "JQ9Tw",
-                      "name": "OpenAI GPT Title Group",
-                      "gap": 8,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "aNanc",
-                          "name": "OpenAI GPT Name",
-                          "fill": "$ink-primary",
-                          "content": "OpenAI GPT",
-                          "fontFamily": "Inter",
-                          "fontSize": 14,
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "kf0sO",
-                          "name": "OpenAI GPT Model",
-                          "fill": "$ink-muted",
-                          "content": "gpt-3.5-turbo / gpt-4o-mini",
-                          "fontFamily": "Inter",
-                          "fontSize": 12,
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "HRtyI",
-                      "type": "ref",
-                      "ref": "HIep1",
-                      "name": "OpenAI GPT Status Badge",
-                      "fill": "$accent-tint",
-                      "stroke": "$accent-border",
-                      "descendants": {
-                        "fHIhS": {
-                          "fill": "$accent"
-                        },
-                        "u31gRq": {
-                          "content": "Configured",
-                          "fill": "$accent"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "G5sfD",
-                  "name": "OpenAI GPT Key Input",
-                  "width": "fill_container",
-                  "fill": "$bg-canvas",
-                  "cornerRadius": 8,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "padding": [
-                    9,
-                    12
-                  ],
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
+                  "layout": "vertical",
+                  "gap": 3,
                   "children": [
                     {
                       "type": "text",
-                      "id": "MIDyj",
-                      "name": "OpenAI GPT Input Value",
+                      "id": "jsOPw",
+                      "name": "Paraphrases Label",
                       "fill": "$ink-primary",
-                      "content": "sk-proj-••••••••••••••••••••4f9a",
-                      "fontFamily": "JetBrains Mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
+                      "content": "Paraphrases",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "600"
                     },
-                    {
-                      "type": "frame",
-                      "id": "vHiXM",
-                      "name": "OpenAI GPT Input Actions",
-                      "gap": 10,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "NpI5y",
-                          "name": "eye Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "eye",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
-                        },
-                        {
-                          "type": "icon",
-                          "id": "JbwaO",
-                          "name": "x Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "x",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "XM8OW",
-              "name": "Anthropic Claude Card",
-              "width": "fill_container",
-              "fill": "$bg-surface",
-              "cornerRadius": 10,
-              "stroke": "$border-hairline",
-              "strokeWidth": 1,
-              "layout": "vertical",
-              "gap": 10,
-              "padding": 16,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "ZJby7",
-                  "name": "Anthropic Claude Header",
-                  "width": "fill_container",
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "hCNAw",
-                      "name": "Anthropic Claude Title Group",
-                      "gap": 8,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "qbpwE",
-                          "name": "Anthropic Claude Name",
-                          "fill": "$ink-primary",
-                          "content": "Anthropic Claude",
-                          "fontFamily": "Inter",
-                          "fontSize": 14,
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "Ta0Tt",
-                          "name": "Anthropic Claude Model",
-                          "fill": "$ink-muted",
-                          "content": "claude-3-5-sonnet",
-                          "fontFamily": "Inter",
-                          "fontSize": 12,
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "iGuDM",
-                      "type": "ref",
-                      "ref": "HIep1",
-                      "name": "Anthropic Claude Status Badge",
-                      "fill": "$bg-subtle",
-                      "stroke": "$border-hairline",
-                      "descendants": {
-                        "fHIhS": {
-                          "fill": "$ink-muted"
-                        },
-                        "u31gRq": {
-                          "content": "Not set",
-                          "fill": "$ink-muted"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "m0L0G",
-                  "name": "Anthropic Claude Key Input",
-                  "width": "fill_container",
-                  "fill": "$bg-canvas",
-                  "cornerRadius": 8,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "padding": [
-                    9,
-                    12
-                  ],
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
                     {
                       "type": "text",
-                      "id": "TqKxb",
-                      "name": "Anthropic Claude Input Value",
-                      "fill": "$ink-muted",
-                      "content": "sk-ant-api03-...",
-                      "fontFamily": "JetBrains Mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "BTxsd",
-                      "name": "Anthropic Claude Input Actions",
-                      "gap": 10,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "I1AOp",
-                          "name": "eye Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "eye",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "kqiYs",
-              "name": "DeepSeek Card",
-              "width": "fill_container",
-              "fill": "$bg-surface",
-              "cornerRadius": 10,
-              "stroke": "$border-hairline",
-              "strokeWidth": 1,
-              "layout": "vertical",
-              "gap": 10,
-              "padding": 16,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "s35wzF",
-                  "name": "DeepSeek Header",
-                  "width": "fill_container",
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "khUyo",
-                      "name": "DeepSeek Title Group",
-                      "gap": 8,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "W1rPc",
-                          "name": "DeepSeek Name",
-                          "fill": "$ink-primary",
-                          "content": "DeepSeek",
-                          "fontFamily": "Inter",
-                          "fontSize": 14,
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "u1Vz7U",
-                          "name": "DeepSeek Model",
-                          "fill": "$ink-muted",
-                          "content": "deepseek-chat",
-                          "fontFamily": "Inter",
-                          "fontSize": 12,
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "Zes1i",
-                      "type": "ref",
-                      "ref": "HIep1",
-                      "name": "DeepSeek Status Badge",
-                      "fill": "$bg-subtle",
-                      "stroke": "$border-hairline",
-                      "descendants": {
-                        "fHIhS": {
-                          "fill": "$ink-muted"
-                        },
-                        "u31gRq": {
-                          "content": "Not set",
-                          "fill": "$ink-muted"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Civdq",
-                  "name": "DeepSeek Key Input",
-                  "width": "fill_container",
-                  "fill": "$bg-canvas",
-                  "cornerRadius": 8,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "padding": [
-                    9,
-                    12
-                  ],
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "D4MTT",
-                      "name": "DeepSeek Input Value",
-                      "fill": "$ink-muted",
-                      "content": "sk-...",
-                      "fontFamily": "JetBrains Mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "rxdpi",
-                      "name": "DeepSeek Input Actions",
-                      "gap": 10,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "uh6O0",
-                          "name": "eye Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "eye",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "BzPvh",
-              "name": "LLaMA Card",
-              "width": "fill_container",
-              "fill": "$bg-surface",
-              "cornerRadius": 10,
-              "stroke": "$border-hairline",
-              "strokeWidth": 1,
-              "layout": "vertical",
-              "gap": 10,
-              "padding": 16,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "rj4wS",
-                  "name": "LLaMA Header",
-                  "width": "fill_container",
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "WoACg",
-                      "name": "LLaMA Title Group",
-                      "gap": 8,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "uptZj",
-                          "name": "LLaMA Name",
-                          "fill": "$ink-primary",
-                          "content": "LLaMA",
-                          "fontFamily": "Inter",
-                          "fontSize": 14,
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "eFvge",
-                          "name": "LLaMA Model",
-                          "fill": "$ink-muted",
-                          "content": "Endpoint integration planned",
-                          "fontFamily": "Inter",
-                          "fontSize": 12,
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "cF5I0",
-                      "type": "ref",
-                      "ref": "HIep1",
-                      "name": "LLaMA Status Badge",
-                      "fill": "#F5F2EB",
-                      "stroke": "#E2DDD0",
-                      "descendants": {
-                        "fHIhS": {
-                          "fill": "#A39A88"
-                        },
-                        "u31gRq": {
-                          "content": "Coming soon",
-                          "fill": "#6E685B"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "GzxwU",
-                  "name": "LLaMA Key Input",
-                  "opacity": 0.65,
-                  "width": "fill_container",
-                  "fill": "$bg-subtle",
-                  "cornerRadius": 8,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "padding": [
-                    9,
-                    12
-                  ],
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "x7Gxu",
-                      "name": "LLaMA Input Value",
-                      "fill": "$ink-muted",
-                      "content": "Not yet supported by background worker",
+                      "id": "q5cPex",
+                      "name": "Paraphrases Helper",
+                      "fill": "$ink-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "How many paraphrases to generate (default: 3).",
+                      "lineHeight": 1.4,
                       "fontFamily": "Inter",
                       "fontSize": 12.5,
                       "fontWeight": "normal"
-                    },
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nnQHg",
+                  "name": "Paraphrases Segmented Control",
+                  "fill": "$bg-canvas",
+                  "cornerRadius": 8,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 3,
+                  "alignItems": "center",
+                  "children": [
                     {
                       "type": "frame",
-                      "id": "N5BfJ",
-                      "name": "LLaMA Input Actions",
-                      "gap": 10,
+                      "id": "ixV5i",
+                      "name": "Alternative Option 1",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "#00000000",
+                      "cornerRadius": 6,
+                      "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon",
-                          "id": "Qmumi",
-                          "name": "lock Icon",
-                          "width": 15,
-                          "height": 15,
-                          "icon": "lock",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
+                          "type": "text",
+                          "id": "VVtaW",
+                          "name": "Option 1 Text",
+                          "fill": "$ink-secondary",
+                          "content": "1",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G4mwJ",
+                      "name": "Alternative Option 2",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "#00000000",
+                      "cornerRadius": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IUym5",
+                          "name": "Option 2 Text",
+                          "fill": "$ink-secondary",
+                          "content": "2",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "O2C9lr",
+                      "name": "Alternative Option 3",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "$accent",
+                      "cornerRadius": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z15QQ",
+                          "name": "Option 3 Text",
+                          "fill": "#FFFFFF",
+                          "content": "3",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f2nj4q",
+                      "name": "Alternative Option 4",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "#00000000",
+                      "cornerRadius": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fyHXv",
+                          "name": "Option 4 Text",
+                          "fill": "$ink-secondary",
+                          "content": "4",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qVzjZ",
+                      "name": "Alternative Option 5",
+                      "width": 34,
+                      "height": 30,
+                      "fill": "#00000000",
+                      "cornerRadius": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bTe7q",
+                          "name": "Option 5 Text",
+                          "fill": "$ink-secondary",
+                          "content": "5",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "e8DTyI",
+          "name": "API Keys Section",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "Xhgaq",
+              "name": "API Keys Eyebrow",
+              "fill": "$ink-muted",
+              "content": "PROVIDER API KEYS",
+              "fontFamily": "Inter",
+              "fontSize": 11,
+              "fontWeight": "600",
+              "letterSpacing": 0.8
+            },
+            {
+              "type": "frame",
+              "id": "p727i",
+              "name": "Provider Cards Stack",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tcO1F",
+                  "name": "OpenAI GPT Card",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 10,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OjZcX",
+                      "name": "OpenAI GPT Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JQ9Tw",
+                          "name": "OpenAI GPT Title Group",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "aNanc",
+                              "name": "OpenAI GPT Name",
+                              "fill": "$ink-primary",
+                              "content": "OpenAI GPT",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kf0sO",
+                              "name": "OpenAI GPT Model",
+                              "fill": "$ink-muted",
+                              "content": "gpt-3.5-turbo / gpt-4o-mini",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "HRtyI",
+                          "type": "ref",
+                          "ref": "HIep1",
+                          "name": "OpenAI GPT Status Badge",
+                          "fill": "$accent-tint",
+                          "stroke": "$accent-border",
+                          "descendants": {
+                            "fHIhS": {
+                              "fill": "$accent"
+                            },
+                            "u31gRq": {
+                              "content": "Configured",
+                              "fill": "$accent"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "G5sfD",
+                      "name": "OpenAI GPT Key Input",
+                      "width": "fill_container",
+                      "fill": "$bg-canvas",
+                      "cornerRadius": 8,
+                      "stroke": "$border-hairline",
+                      "strokeWidth": 1,
+                      "padding": [
+                        9,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MIDyj",
+                          "name": "OpenAI GPT Input Value",
+                          "fill": "$ink-primary",
+                          "content": "sk-proj-••••••••••••••••••••4f9a",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vHiXM",
+                          "name": "OpenAI GPT Input Actions",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "NpI5y",
+                              "name": "eye Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "eye",
+                              "library": "lucide",
+                              "fill": "$ink-muted"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "JbwaO",
+                              "name": "x Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "$ink-muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XM8OW",
+                  "name": "Anthropic Claude Card",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 10,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZJby7",
+                      "name": "Anthropic Claude Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hCNAw",
+                          "name": "Anthropic Claude Title Group",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "qbpwE",
+                              "name": "Anthropic Claude Name",
+                              "fill": "$ink-primary",
+                              "content": "Anthropic Claude",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ta0Tt",
+                              "name": "Anthropic Claude Model",
+                              "fill": "$ink-muted",
+                              "content": "claude-3-5-sonnet",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "iGuDM",
+                          "type": "ref",
+                          "ref": "HIep1",
+                          "name": "Anthropic Claude Status Badge",
+                          "fill": "$bg-subtle",
+                          "stroke": "$border-hairline",
+                          "descendants": {
+                            "fHIhS": {
+                              "fill": "$ink-muted"
+                            },
+                            "u31gRq": {
+                              "content": "Not set",
+                              "fill": "$ink-muted"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m0L0G",
+                      "name": "Anthropic Claude Key Input",
+                      "width": "fill_container",
+                      "fill": "$bg-canvas",
+                      "cornerRadius": 8,
+                      "stroke": "$border-hairline",
+                      "strokeWidth": 1,
+                      "padding": [
+                        9,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TqKxb",
+                          "name": "Anthropic Claude Input Value",
+                          "fill": "$ink-muted",
+                          "content": "sk-ant-api03-...",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BTxsd",
+                          "name": "Anthropic Claude Input Actions",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "I1AOp",
+                              "name": "eye Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "eye",
+                              "library": "lucide",
+                              "fill": "$ink-muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kqiYs",
+                  "name": "DeepSeek Card",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 10,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "s35wzF",
+                      "name": "DeepSeek Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "khUyo",
+                          "name": "DeepSeek Title Group",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W1rPc",
+                              "name": "DeepSeek Name",
+                              "fill": "$ink-primary",
+                              "content": "DeepSeek",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "u1Vz7U",
+                              "name": "DeepSeek Model",
+                              "fill": "$ink-muted",
+                              "content": "deepseek-chat",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Zes1i",
+                          "type": "ref",
+                          "ref": "HIep1",
+                          "name": "DeepSeek Status Badge",
+                          "fill": "$bg-subtle",
+                          "stroke": "$border-hairline",
+                          "descendants": {
+                            "fHIhS": {
+                              "fill": "$ink-muted"
+                            },
+                            "u31gRq": {
+                              "content": "Not set",
+                              "fill": "$ink-muted"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Civdq",
+                      "name": "DeepSeek Key Input",
+                      "width": "fill_container",
+                      "fill": "$bg-canvas",
+                      "cornerRadius": 8,
+                      "stroke": "$border-hairline",
+                      "strokeWidth": 1,
+                      "padding": [
+                        9,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D4MTT",
+                          "name": "DeepSeek Input Value",
+                          "fill": "$ink-muted",
+                          "content": "sk-...",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rxdpi",
+                          "name": "DeepSeek Input Actions",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "uh6O0",
+                              "name": "eye Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "eye",
+                              "library": "lucide",
+                              "fill": "$ink-muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BzPvh",
+                  "name": "LLaMA Card",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 10,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rj4wS",
+                      "name": "LLaMA Header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "WoACg",
+                          "name": "LLaMA Title Group",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uptZj",
+                              "name": "LLaMA Name",
+                              "fill": "$ink-primary",
+                              "content": "LLaMA",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "eFvge",
+                              "name": "LLaMA Model",
+                              "fill": "$ink-muted",
+                              "content": "Endpoint integration planned",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "cF5I0",
+                          "type": "ref",
+                          "ref": "HIep1",
+                          "name": "LLaMA Status Badge",
+                          "fill": "#F5F2EB",
+                          "stroke": "#E2DDD0",
+                          "descendants": {
+                            "fHIhS": {
+                              "fill": "#A39A88"
+                            },
+                            "u31gRq": {
+                              "content": "Coming soon",
+                              "fill": "#6E685B"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GzxwU",
+                      "name": "LLaMA Key Input",
+                      "opacity": 0.65,
+                      "width": "fill_container",
+                      "fill": "$bg-subtle",
+                      "cornerRadius": 8,
+                      "stroke": "$border-hairline",
+                      "strokeWidth": 1,
+                      "padding": [
+                        9,
+                        12
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x7Gxu",
+                          "name": "LLaMA Input Value",
+                          "fill": "$ink-muted",
+                          "content": "Not yet supported by background worker",
+                          "fontFamily": "Inter",
+                          "fontSize": 12.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "N5BfJ",
+                          "name": "LLaMA Input Actions",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Qmumi",
+                              "name": "lock Icon",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "lock",
+                              "library": "lucide",
+                              "fill": "$ink-muted"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -3175,7 +3396,7 @@
                       "id": "Y9mZM",
                       "name": "Saved Toast Text",
                       "fill": "$accent",
-                      "content": "API keys saved locally",
+                      "content": "Settings saved locally",
                       "fontFamily": "Inter",
                       "fontSize": 13,
                       "fontWeight": "500"
@@ -3186,7 +3407,12 @@
                   "id": "n1PEX7",
                   "type": "ref",
                   "ref": "b6i3TC",
-                  "name": "Save API Keys Button"
+                  "name": "Save API Keys Button",
+                  "descendants": {
+                    "hZwRN": {
+                      "content": "Save Settings"
+                    }
+                  }
                 }
               ]
             }
@@ -3196,12 +3422,12 @@
     },
     {
       "type": "frame",
-      "id": "qfitZ",
+      "id": "WRIps",
       "x": 1680,
       "y": 988,
-      "name": "Improved — On-Page Overlay (Light & Dark)",
+      "name": "Improved — On-Page Overlay (Suggestions, Tooltip & Dark)",
       "clip": true,
-      "width": 460,
+      "width": 468,
       "fill": "#F4F3EF",
       "cornerRadius": 12,
       "stroke": "$border-hairline",
@@ -3222,10 +3448,10 @@
       "children": [
         {
           "type": "text",
-          "id": "h6q26",
+          "id": "pIHOD",
           "name": "Light Context Caption",
-          "fill": "$ink-muted",
-          "content": "LIGHT PAGE CONTEXT — INLINE SUGGESTION POPOVER",
+          "fill": "#8C867A",
+          "content": "LIGHT PAGE CONTEXT — LEFT RAIL (SUGGESTIONS + HOVER TOOLTIP)",
           "fontFamily": "Inter",
           "fontSize": 10.5,
           "fontWeight": "600",
@@ -3233,12 +3459,12 @@
         },
         {
           "type": "frame",
-          "id": "a064k",
+          "id": "AiOSO",
           "name": "Host Page Textarea",
           "width": "fill_container",
           "fill": "#FFFFFF",
           "cornerRadius": 10,
-          "stroke": "$border-hairline",
+          "stroke": "#E6E2D8",
           "strokeWidth": 1,
           "layout": "vertical",
           "gap": 10,
@@ -3246,16 +3472,16 @@
           "children": [
             {
               "type": "frame",
-              "id": "ur9ap",
+              "id": "lDBih",
               "name": "Textarea Top Row",
               "width": "fill_container",
               "gap": 10,
               "children": [
                 {
                   "type": "text",
-                  "id": "S1WqX",
+                  "id": "MVocC",
                   "name": "User Draft Text",
-                  "fill": "$ink-primary",
+                  "fill": "#1C1B18",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
                   "content": "Their is alot of reasons why we should ship this feature soon, it make users very happy.",
@@ -3266,30 +3492,30 @@
                 },
                 {
                   "type": "frame",
-                  "id": "BwASD",
+                  "id": "BabnG",
                   "name": "Indicator Halo",
                   "width": 32,
                   "height": 32,
-                  "fill": "$accent-tint",
+                  "fill": "#EBF5F0",
                   "cornerRadius": 999,
                   "justifyContent": "center",
                   "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "QOj7a",
+                      "id": "FqoeN",
                       "name": "Chitan Indicator Badge",
                       "width": 26,
                       "height": 26,
-                      "fill": "$accent",
+                      "fill": "#1F6F54",
                       "cornerRadius": 999,
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "text",
-                          "id": "C8WcDl",
-                          "name": "Suggestion Count",
+                          "id": "sVE3S",
+                          "name": "Count",
                           "fill": "#FFFFFF",
                           "content": "2",
                           "fontFamily": "Inter",
@@ -3304,17 +3530,17 @@
             },
             {
               "type": "frame",
-              "id": "Gz2GT",
-              "name": "Textarea Micro Status",
+              "id": "k9cDFJ",
+              "name": "Textarea Meta",
               "width": "fill_container",
               "justifyContent": "space_between",
               "alignItems": "center",
               "children": [
                 {
                   "type": "text",
-                  "id": "KJzMr",
-                  "name": "Char Count",
-                  "fill": "$ink-muted",
+                  "id": "N3fq5S",
+                  "name": "Chars",
+                  "fill": "#8C867A",
                   "content": "Chitan active · 88 chars",
                   "fontFamily": "Inter",
                   "fontSize": 11,
@@ -3322,9 +3548,9 @@
                 },
                 {
                   "type": "text",
-                  "id": "F6Rn62",
-                  "name": "Esc Hint",
-                  "fill": "$ink-muted",
+                  "id": "O2oUGH",
+                  "name": "Hint",
+                  "fill": "#8C867A",
                   "content": "Press Esc to dismiss",
                   "fontFamily": "Inter",
                   "fontSize": 11,
@@ -3336,39 +3562,130 @@
         },
         {
           "type": "frame",
-          "id": "uqA3g",
-          "name": "Popover Alignment Wrapper",
+          "id": "jtxJw",
+          "name": "Suggestions Popover With Rail",
+          "clip": true,
           "width": "fill_container",
-          "justifyContent": "end",
+          "fill": "#FAF9F6",
+          "cornerRadius": 12,
+          "stroke": "#E6E2D8",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#1C1B181A",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 28
+          },
           "children": [
             {
               "type": "frame",
-              "id": "c9kiZ",
-              "name": "Editorial Suggestion Popover",
-              "clip": true,
-              "width": 390,
-              "fill": "$bg-surface",
-              "cornerRadius": 12,
-              "stroke": "$border-hairline",
-              "strokeWidth": 1,
-              "effect": {
-                "type": "shadow",
-                "shadowType": "outer",
-                "color": "#1C1B181A",
-                "offset": {
-                  "x": 0,
-                  "y": 12
+              "id": "RW8aO",
+              "name": "Mode Rail",
+              "width": 44,
+              "fill": "#FAF9F6",
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                10,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pfqbg",
+                  "name": "Suggestions Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#EBF5F0",
+                  "cornerRadius": 7,
+                  "stroke": "#B9DEC9",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "g0r7J",
+                      "name": "Suggestions Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "sparkles",
+                      "library": "lucide",
+                      "fill": "#1F6F54"
+                    }
+                  ]
                 },
-                "blur": 32
+                {
+                  "type": "rectangle",
+                  "cornerRadius": [
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  "id": "l2pPhP",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 17,
+                  "name": "Active Pill Bar",
+                  "fill": "#1F6F54",
+                  "width": 3,
+                  "height": 18
+                },
+                {
+                  "type": "frame",
+                  "id": "g7uJLc",
+                  "name": "Paraphrase Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#F3F1EC",
+                  "cornerRadius": 7,
+                  "stroke": "#E6E2D8",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ZL4gV",
+                      "name": "Paraphrase Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "repeat-2",
+                      "library": "lucide",
+                      "fill": "#1C1B18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pGbLn",
+              "name": "Popover Main",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "stroke": "#E6E2D8",
+              "strokeWidth": {
+                "left": 1
               },
               "layout": "vertical",
               "children": [
                 {
                   "type": "frame",
-                  "id": "mzuPE",
+                  "id": "qig5I",
                   "name": "Popover Header",
                   "width": "fill_container",
-                  "fill": "$bg-canvas",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E6E2D8",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
                   "padding": [
                     10,
                     14
@@ -3378,31 +3695,33 @@
                   "children": [
                     {
                       "type": "frame",
-                      "id": "eNAzR",
-                      "name": "Popover Brand",
+                      "id": "EWYoV",
+                      "name": "Header Brand",
                       "gap": 7,
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "i7D6I5",
+                          "id": "D9GLo2",
                           "type": "ref",
                           "ref": "g4eDXU",
-                          "name": "Mini Brand Mark",
+                          "name": "Brand Mark",
                           "width": 18,
                           "height": 18,
                           "cornerRadius": 5,
+                          "fill": "#1F6F54",
                           "descendants": {
                             "PrVrM": {
                               "width": 11,
-                              "height": 11
+                              "height": 11,
+                              "fill": "#FFFFFF"
                             }
                           }
                         },
                         {
                           "type": "text",
-                          "id": "EkI8R",
-                          "name": "Popover Title",
-                          "fill": "$ink-primary",
+                          "id": "pUNKE",
+                          "name": "Brand Name",
+                          "fill": "#1C1B18",
                           "content": "Chitan",
                           "fontFamily": "Inter",
                           "fontSize": 12.5,
@@ -3410,24 +3729,23 @@
                         },
                         {
                           "type": "frame",
-                          "id": "yul1o",
+                          "id": "B05e1",
                           "name": "Model Pill",
-                          "fill": "$bg-subtle",
-                          "cornerRadius": 4,
+                          "fill": "#F3F1EC",
+                          "cornerRadius": 5,
                           "padding": [
                             2,
-                            6
+                            7
                           ],
-                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "n8XCW",
-                              "name": "Model Pill Text",
-                              "fill": "$ink-secondary",
+                              "id": "E52L3",
+                              "name": "Model Text",
+                              "fill": "#5C584F",
                               "content": "GPT",
                               "fontFamily": "Inter",
-                              "fontSize": 10.5,
+                              "fontSize": 11,
                               "fontWeight": "600"
                             }
                           ]
@@ -3436,174 +3754,823 @@
                     },
                     {
                       "type": "frame",
-                      "id": "XAFGH",
-                      "name": "Popover Controls",
+                      "id": "Bkx5c",
+                      "name": "Header Meta",
                       "gap": 8,
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "text",
-                          "id": "irfrM",
-                          "name": "Count Label",
-                          "fill": "$ink-muted",
-                          "content": "2 suggestions",
-                          "fontFamily": "Inter",
-                          "fontSize": 11.5,
-                          "fontWeight": "normal"
+                          "type": "frame",
+                          "id": "EiPeZ",
+                          "name": "Status Wrap",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "RCzFH",
+                              "name": "Status Text",
+                              "fill": "#8C867A",
+                              "content": "2 suggestions",
+                              "fontFamily": "Inter",
+                              "fontSize": 11.5,
+                              "fontWeight": "500"
+                            }
+                          ]
                         },
                         {
                           "type": "icon",
-                          "id": "cM1FN",
-                          "name": "Close Popover Icon",
-                          "width": 14,
-                          "height": 14,
+                          "id": "gCGn1",
+                          "name": "Close Button",
+                          "width": 13,
+                          "height": 13,
                           "icon": "x",
                           "library": "lucide",
-                          "fill": "$ink-muted"
+                          "fill": "#8C867A"
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "type": "rectangle",
-                  "id": "kCwbv",
-                  "name": "Popover Header Divider",
-                  "fill": "$border-hairline",
-                  "width": "fill_container",
-                  "height": 1
-                },
-                {
                   "type": "frame",
-                  "id": "l28Iq9",
-                  "name": "Suggestion 1",
+                  "id": "PMU4x",
+                  "name": "Popover Body",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "gap": 10,
-                  "padding": 14,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "aVrKu",
-                      "name": "Quote Card 1",
+                      "id": "Rw5NN",
+                      "name": "Suggestion Card",
                       "width": "fill_container",
-                      "fill": "$bg-canvas",
-                      "cornerRadius": 8,
-                      "stroke": "$accent-border",
-                      "strokeWidth": 1,
+                      "fill": "#FFFFFF",
+                      "stroke": "#E6E2D8",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
                       "layout": "vertical",
-                      "padding": [
-                        10,
-                        12
-                      ],
+                      "gap": 10,
+                      "padding": 14,
                       "children": [
                         {
+                          "type": "frame",
+                          "id": "uGWwQ",
+                          "name": "Improved Quote Box",
+                          "width": "fill_container",
+                          "fill": "#F6FBF8",
+                          "cornerRadius": 8,
+                          "stroke": "#B9DEC9",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bTdEs",
+                              "name": "Improved Text",
+                              "fill": "#1C1B18",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "There are many reasons to ship this feature soon—it will delight users.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Inter",
+                              "fontSize": 13.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
                           "type": "text",
-                          "id": "K7zjuA",
-                          "name": "Quoted Suggestion 1",
-                          "fill": "$ink-primary",
+                          "id": "RZVop",
+                          "name": "Explanation Bullets",
+                          "fill": "#5C584F",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "There are many reasons why we should ship this feature soon; it will make users very happy.",
-                          "lineHeight": 1.5,
+                          "content": "• Fixes grammar and spelling errors\n• Tightens phrasing and removes the comma splice",
+                          "lineHeight": 1.45,
                           "fontFamily": "Inter",
-                          "fontSize": 13.5,
-                          "fontWeight": "500"
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Tqu7S",
+                          "name": "Card Actions",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pQ5SZ",
+                              "name": "Action Group",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "SxpPw",
+                                  "name": "Apply Button",
+                                  "fill": "#1F6F54",
+                                  "cornerRadius": 7,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "hT14y",
+                                      "name": "Apply Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "NextK",
+                                      "name": "Apply Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Apply",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Xnc3w",
+                                  "name": "Copy Button",
+                                  "fill": "#F3F1EC",
+                                  "cornerRadius": 7,
+                                  "stroke": "#E6E2D8",
+                                  "strokeWidth": 1,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    11
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "x84Wkp",
+                                      "name": "Copy Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "copy",
+                                      "library": "lucide",
+                                      "fill": "#1C1B18"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "c9rzo",
+                                      "name": "Copy Label",
+                                      "fill": "#1C1B18",
+                                      "content": "Copy",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZXxYx",
+                              "name": "Dismiss Button",
+                              "fill": "#8C867A",
+                              "content": "Dismiss",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            }
+                          ]
                         }
                       ]
                     },
                     {
-                      "type": "text",
-                      "id": "Q1IzG5",
-                      "name": "Explanation Bullets 1",
-                      "fill": "$ink-secondary",
-                      "textGrowth": "fixed-width",
+                      "type": "frame",
+                      "id": "KH39b",
+                      "name": "Suggestion Card",
                       "width": "fill_container",
-                      "content": "• Fixes 'Their is alot' grammar error\n• Replaces comma splice with a semicolon",
-                      "lineHeight": 1.45,
-                      "fontFamily": "Inter",
-                      "fontSize": 12,
-                      "fontWeight": "normal"
+                      "fill": "#FFFFFF",
+                      "stroke": "#00000000",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hQbd9",
+                          "name": "Improved Quote Box",
+                          "width": "fill_container",
+                          "fill": "#FAF9F6",
+                          "cornerRadius": 8,
+                          "stroke": "#E6E2D8",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "padding": [
+                            10,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "U4mCyx",
+                              "name": "Improved Text",
+                              "fill": "#1C1B18",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "There are many reasons why we should ship this feature soon; it will make users very happy.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Inter",
+                              "fontSize": 13.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "VKgRX",
+                          "name": "Explanation Bullets",
+                          "fill": "#5C584F",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "• Preserves original cadence with correct punctuation",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "K51Xj",
+                          "name": "Card Actions",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "R9gld",
+                              "name": "Action Group",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "MJxk6",
+                                  "name": "Apply Button",
+                                  "fill": "#1F6F54",
+                                  "cornerRadius": 7,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "BDBnQ",
+                                      "name": "Apply Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "EdDfA",
+                                      "name": "Apply Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Apply",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "tIi5y",
+                                  "name": "Copy Button",
+                                  "fill": "#F3F1EC",
+                                  "cornerRadius": 7,
+                                  "stroke": "#E6E2D8",
+                                  "strokeWidth": 1,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    11
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "pwISr",
+                                      "name": "Copy Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "copy",
+                                      "library": "lucide",
+                                      "fill": "#1C1B18"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "dHIU3",
+                                      "name": "Copy Label",
+                                      "fill": "#1C1B18",
+                                      "content": "Copy",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "KePAY",
+                              "name": "Dismiss Button",
+                              "fill": "#8C867A",
+                              "content": "Dismiss",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "WPXcs",
+              "layoutPosition": "absolute",
+              "x": 48,
+              "y": 44,
+              "name": "Rail Hover Tooltip",
+              "fill": "#1C1B18",
+              "cornerRadius": 8,
+              "stroke": "#FFFFFF18",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000038",
+                "offset": {
+                  "x": 0,
+                  "y": 6
+                },
+                "blur": 16
+              },
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                7,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "R7nAfH",
+                  "name": "Tooltip Title",
+                  "fill": "#FAF9F6",
+                  "content": "Paraphrase",
+                  "fontFamily": "Inter",
+                  "fontSize": 11.5,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "nSnFs",
+                  "name": "Tooltip Desc",
+                  "fill": "#ABA69B",
+                  "content": "Get alternative wordings of your text",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FadqB",
+          "name": "Dark Context — Suggestions",
+          "width": "fill_container",
+          "fill": "#141413",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "QLceo",
+              "name": "Dark Caption",
+              "fill": "#757066",
+              "content": "DARK PAGE CONTEXT — SUGGESTIONS MODE",
+              "fontFamily": "Inter",
+              "fontSize": 10.5,
+              "fontWeight": "600",
+              "letterSpacing": 0.8
+            },
+            {
+              "type": "frame",
+              "id": "rRwld",
+              "name": "Dark Suggestions Popover",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "#141413",
+              "cornerRadius": 10,
+              "stroke": "#2E2C27",
+              "strokeWidth": 1,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "i4qIAU",
+                  "name": "Mode Rail",
+                  "width": 44,
+                  "fill": "#141413",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    10,
+                    6
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aFAlg",
+                      "name": "Suggestions Tab",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#162E25",
+                      "cornerRadius": 7,
+                      "stroke": "#244F3E",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "R8naE",
+                          "name": "Suggestions Tab Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "sparkles",
+                          "library": "lucide",
+                          "fill": "#34A87F"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": [
+                        0,
+                        3,
+                        3,
+                        0
+                      ],
+                      "id": "ZaVJS",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 17,
+                      "name": "Active Pill Bar",
+                      "fill": "#34A87F",
+                      "width": 3,
+                      "height": 18
                     },
                     {
                       "type": "frame",
-                      "id": "tgXn7",
-                      "name": "Action Bar 1",
+                      "id": "sWGV1",
+                      "name": "Paraphrase Tab",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#00000000",
+                      "cornerRadius": 7,
+                      "stroke": "#00000000",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "XVKBB",
+                          "name": "Paraphrase Tab Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "repeat-2",
+                          "library": "lucide",
+                          "fill": "#757066"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "O9fSfc",
+                  "name": "Dark Main",
+                  "width": "fill_container",
+                  "fill": "#1C1B19",
+                  "stroke": "#2E2C27",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MvzHP",
+                      "name": "Popover Header",
                       "width": "fill_container",
+                      "fill": "#1C1B19",
+                      "stroke": "#2E2C27",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "padding": [
+                        10,
+                        14
+                      ],
                       "justifyContent": "space_between",
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "frame",
-                          "id": "JTT1Q",
-                          "name": "Primary Actions 1",
+                          "id": "XPFNI",
+                          "name": "Header Brand",
+                          "gap": 7,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "i71F3",
+                              "type": "ref",
+                              "ref": "g4eDXU",
+                              "name": "Brand Mark",
+                              "width": 18,
+                              "height": 18,
+                              "cornerRadius": 5,
+                              "fill": "#34A87F",
+                              "descendants": {
+                                "PrVrM": {
+                                  "width": 11,
+                                  "height": 11,
+                                  "fill": "#0E1714"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ud5wI",
+                              "name": "Brand Name",
+                              "fill": "#F3F1EC",
+                              "content": "Chitan",
+                              "fontFamily": "Inter",
+                              "fontSize": 12.5,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "n1m3Mm",
+                              "name": "Model Pill",
+                              "fill": "#252420",
+                              "cornerRadius": 5,
+                              "padding": [
+                                2,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "S6O7UK",
+                                  "name": "Model Text",
+                                  "fill": "#ABA69B",
+                                  "content": "Claude",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BVpKs",
+                          "name": "Header Meta",
                           "gap": 8,
                           "alignItems": "center",
                           "children": [
                             {
                               "type": "frame",
-                              "id": "V8ld6D",
-                              "name": "Apply Button 1",
-                              "fill": "$accent",
-                              "cornerRadius": 6,
-                              "gap": 5,
-                              "padding": [
-                                6,
-                                12
-                              ],
+                              "id": "TO7j8",
+                              "name": "Status Wrap",
+                              "gap": 6,
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon",
-                                  "id": "bVNPN",
-                                  "name": "Apply Icon 1",
-                                  "width": 13,
-                                  "height": 13,
-                                  "icon": "check",
-                                  "library": "lucide",
-                                  "fill": "#FFFFFF"
-                                },
-                                {
                                   "type": "text",
-                                  "id": "Q6xcC3",
-                                  "name": "Apply Label 1",
-                                  "fill": "#FFFFFF",
-                                  "content": "Apply",
+                                  "id": "AmMFi",
+                                  "name": "Status Text",
+                                  "fill": "#757066",
+                                  "content": "1 suggestion",
                                   "fontFamily": "Inter",
-                                  "fontSize": 12,
-                                  "fontWeight": "600"
+                                  "fontSize": 11.5,
+                                  "fontWeight": "500"
                                 }
                               ]
                             },
                             {
+                              "type": "icon",
+                              "id": "n9qt1",
+                              "name": "Close Button",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "#757066"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Cz2nn",
+                      "name": "Dark Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "UMA9D",
+                          "name": "Suggestion Card",
+                          "width": "fill_container",
+                          "fill": "#1C1B19",
+                          "stroke": "#00000000",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "padding": 14,
+                          "children": [
+                            {
                               "type": "frame",
-                              "id": "X6SjK",
-                              "name": "Copy Button 1",
-                              "fill": "$bg-subtle",
-                              "cornerRadius": 6,
-                              "gap": 5,
+                              "id": "iBkV7",
+                              "name": "Improved Quote Box",
+                              "width": "fill_container",
+                              "fill": "#17241E",
+                              "cornerRadius": 8,
+                              "stroke": "#244F3E",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
                               "padding": [
-                                6,
-                                10
+                                10,
+                                12
                               ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cAE8u",
+                                  "name": "Improved Text",
+                                  "fill": "#F3F1EC",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "The engineering team and I plan to migrate the endpoint next week, though our rollback plan is still pending.",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13.5,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "wpRzB",
+                              "name": "Explanation Bullets",
+                              "fill": "#ABA69B",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "• Fixes subject-verb agreement and pronoun case",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "S58ka",
+                              "name": "Card Actions",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon",
-                                  "id": "jtTDu",
-                                  "name": "Copy Icon 1",
-                                  "width": 12,
-                                  "height": 12,
-                                  "icon": "copy",
-                                  "library": "lucide",
-                                  "fill": "$ink-secondary"
+                                  "type": "frame",
+                                  "id": "ncZ2A",
+                                  "name": "Action Group",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "UJpaR",
+                                      "name": "Apply Button",
+                                      "fill": "#34A87F",
+                                      "cornerRadius": 7,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        12
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "VtZF8",
+                                          "name": "Apply Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "#0E1714"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "KwhPF",
+                                          "name": "Apply Label",
+                                          "fill": "#0E1714",
+                                          "content": "Apply",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "P2FzRt",
+                                      "name": "Copy Button",
+                                      "fill": "#252420",
+                                      "cornerRadius": 7,
+                                      "stroke": "#2E2C27",
+                                      "strokeWidth": 1,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        11
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "IEgz5",
+                                          "name": "Copy Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "copy",
+                                          "library": "lucide",
+                                          "fill": "#F3F1EC"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "IMdWq",
+                                          "name": "Copy Label",
+                                          "fill": "#F3F1EC",
+                                          "content": "Copy",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 },
                                 {
                                   "type": "text",
-                                  "id": "SttCY",
-                                  "name": "Copy Label 1",
-                                  "fill": "$ink-secondary",
-                                  "content": "Copy",
+                                  "id": "boDwb",
+                                  "name": "Dismiss Button",
+                                  "fill": "#757066",
+                                  "content": "Dismiss",
                                   "fontFamily": "Inter",
                                   "fontSize": 12,
                                   "fontWeight": "500"
@@ -3611,174 +4578,769 @@
                               ]
                             }
                           ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "cUCAU",
+      "x": 2212,
+      "y": 988,
+      "name": "Improved — Paraphrase Mode (3 Cards, Loading & Dark)",
+      "clip": true,
+      "width": 468,
+      "fill": "#F4F3EF",
+      "cornerRadius": 12,
+      "stroke": "$border-hairline",
+      "strokeWidth": 1,
+      "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "color": "#1C1B181A",
+        "offset": {
+          "x": 0,
+          "y": 12
+        },
+        "blur": 32
+      },
+      "layout": "vertical",
+      "gap": 14,
+      "padding": 24,
+      "children": [
+        {
+          "type": "text",
+          "id": "S0S5S",
+          "name": "Paraphrase Light Caption",
+          "fill": "#8C867A",
+          "content": "PARAPHRASE MODE — 3 PARAPHRASE CARDS (LIGHT)",
+          "fontFamily": "Inter",
+          "fontSize": 10.5,
+          "fontWeight": "600",
+          "letterSpacing": 0.8
+        },
+        {
+          "type": "frame",
+          "id": "hl86G",
+          "name": "Paraphrase Popover Light",
+          "clip": true,
+          "width": "fill_container",
+          "fill": "#FAF9F6",
+          "cornerRadius": 12,
+          "stroke": "#E6E2D8",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#1C1B181A",
+            "offset": {
+              "x": 0,
+              "y": 10
+            },
+            "blur": 24
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "YgQuk",
+              "name": "Mode Rail",
+              "width": 44,
+              "fill": "#FAF9F6",
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                10,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GqDO6",
+                  "name": "Suggestions Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#00000000",
+                  "cornerRadius": 7,
+                  "stroke": "#00000000",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Htn60",
+                      "name": "Suggestions Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "sparkles",
+                      "library": "lucide",
+                      "fill": "#8C867A"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "M7ngd",
+                  "name": "Paraphrase Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#EBF5F0",
+                  "cornerRadius": 7,
+                  "stroke": "#B9DEC9",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KTV5E",
+                      "name": "Paraphrase Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "repeat-2",
+                      "library": "lucide",
+                      "fill": "#1F6F54"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": [
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  "id": "LkyZP",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 55,
+                  "name": "Active Pill Bar",
+                  "fill": "#1F6F54",
+                  "width": 3,
+                  "height": 18
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "u4uWY",
+              "name": "Paraphrase Main",
+              "width": "fill_container",
+              "fill": "#FFFFFF",
+              "stroke": "#E6E2D8",
+              "strokeWidth": {
+                "left": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T5xHai",
+                  "name": "Popover Header",
+                  "width": "fill_container",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E6E2D8",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    10,
+                    14
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ovbrY",
+                      "name": "Header Brand",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "QAvdj",
+                          "type": "ref",
+                          "ref": "g4eDXU",
+                          "name": "Brand Mark",
+                          "width": 18,
+                          "height": 18,
+                          "cornerRadius": 5,
+                          "fill": "#1F6F54",
+                          "descendants": {
+                            "PrVrM": {
+                              "width": 11,
+                              "height": 11,
+                              "fill": "#FFFFFF"
+                            }
+                          }
                         },
                         {
                           "type": "text",
-                          "id": "PixnC",
-                          "name": "Dismiss Action 1",
-                          "fill": "$ink-muted",
-                          "content": "Dismiss",
+                          "id": "MDwGo",
+                          "name": "Brand Name",
+                          "fill": "#1C1B18",
+                          "content": "Chitan",
                           "fontFamily": "Inter",
-                          "fontSize": 11.5,
-                          "fontWeight": "500"
+                          "fontSize": 12.5,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qU77l",
+                          "name": "Model Pill",
+                          "fill": "#F3F1EC",
+                          "cornerRadius": 5,
+                          "padding": [
+                            2,
+                            7
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MClNk",
+                              "name": "Model Text",
+                              "fill": "#5C584F",
+                              "content": "GPT",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l9d0Mf",
+                      "name": "Header Meta",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mdr6Z",
+                          "name": "Status Wrap",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "k9y0b",
+                              "name": "Status Text",
+                              "fill": "#8C867A",
+                              "content": "3 paraphrases",
+                              "fontFamily": "Inter",
+                              "fontSize": 11.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "SchzC",
+                          "name": "Close Button",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#8C867A"
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "type": "rectangle",
-                  "id": "HWmNa",
-                  "name": "Suggestion Divider",
-                  "fill": "$border-hairline",
-                  "width": "fill_container",
-                  "height": 1
-                },
-                {
                   "type": "frame",
-                  "id": "LRzod",
-                  "name": "Suggestion 2",
+                  "id": "YuVrj",
+                  "name": "Paraphrase Body",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "gap": 10,
-                  "padding": 14,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "S4AkO",
-                      "name": "Quote Card 2",
+                      "id": "e1Igk",
+                      "name": "Paraphrase Card",
                       "width": "fill_container",
-                      "fill": "$bg-canvas",
-                      "cornerRadius": 8,
-                      "stroke": "$border-hairline",
-                      "strokeWidth": 1,
+                      "fill": "#FFFFFF",
+                      "stroke": "#E6E2D8",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
                       "layout": "vertical",
+                      "gap": 10,
                       "padding": [
-                        10,
-                        12
+                        12,
+                        14
                       ],
                       "children": [
                         {
-                          "type": "text",
-                          "id": "ZheyS",
-                          "name": "Quoted Suggestion 2",
-                          "fill": "$ink-primary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "We have strong reasons to ship this feature soon—it will delight our users.",
-                          "lineHeight": 1.5,
-                          "fontFamily": "Inter",
-                          "fontSize": 13.5,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "fGzzR",
-                      "name": "Explanation Bullets 2",
-                      "fill": "$ink-secondary",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "• Tightens phrasing for stronger editorial impact",
-                      "lineHeight": 1.45,
-                      "fontFamily": "Inter",
-                      "fontSize": 12,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "TXOr8",
-                      "name": "Action Bar 2",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
                           "type": "frame",
-                          "id": "O4XmjJ",
-                          "name": "Primary Actions 2",
-                          "gap": 8,
-                          "alignItems": "center",
+                          "id": "h3BhZQ",
+                          "name": "Paraphrase Quote Box",
+                          "width": "fill_container",
+                          "fill": "#FAF9F6",
+                          "cornerRadius": 8,
+                          "stroke": "#E6E2D8",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "padding": [
+                            9,
+                            12
+                          ],
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "ZbRD3",
-                              "name": "Apply Button 2",
-                              "fill": "$accent",
-                              "cornerRadius": 6,
-                              "gap": 5,
-                              "padding": [
-                                6,
-                                12
-                              ],
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "r1nTcF",
-                                  "name": "Apply Icon 2",
-                                  "width": 13,
-                                  "height": 13,
-                                  "icon": "check",
-                                  "library": "lucide",
-                                  "fill": "#FFFFFF"
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "pD6gc",
-                                  "name": "Apply Label 2",
-                                  "fill": "#FFFFFF",
-                                  "content": "Apply",
-                                  "fontFamily": "Inter",
-                                  "fontSize": 12,
-                                  "fontWeight": "600"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "H2tz0I",
-                              "name": "Copy Button 2",
-                              "fill": "$bg-subtle",
-                              "cornerRadius": 6,
-                              "gap": 5,
-                              "padding": [
-                                6,
-                                10
-                              ],
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "jHmtc",
-                                  "name": "Copy Icon 2",
-                                  "width": 12,
-                                  "height": 12,
-                                  "icon": "copy",
-                                  "library": "lucide",
-                                  "fill": "$ink-secondary"
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "l87dO1",
-                                  "name": "Copy Label 2",
-                                  "fill": "$ink-secondary",
-                                  "content": "Copy",
-                                  "fontFamily": "Inter",
-                                  "fontSize": 12,
-                                  "fontWeight": "500"
-                                }
-                              ]
+                              "type": "text",
+                              "id": "eLkMs",
+                              "name": "Paraphrase Text",
+                              "fill": "#1C1B18",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Shipping this feature soon makes a lot of sense—our users are going to love it.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Inter",
+                              "fontSize": 13.5,
+                              "fontWeight": "500"
                             }
                           ]
                         },
                         {
+                          "type": "frame",
+                          "id": "Aizm7",
+                          "name": "Card Actions",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "uUeXb",
+                              "name": "Action Group",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "UG0JL",
+                                  "name": "Apply Button",
+                                  "fill": "#1F6F54",
+                                  "cornerRadius": 7,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "YajUt",
+                                      "name": "Apply Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "mgebu",
+                                      "name": "Apply Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Apply",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "dTtRU",
+                                  "name": "Copy Button",
+                                  "fill": "#F3F1EC",
+                                  "cornerRadius": 7,
+                                  "stroke": "#E6E2D8",
+                                  "strokeWidth": 1,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    11
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "F0tLR",
+                                      "name": "Copy Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "copy",
+                                      "library": "lucide",
+                                      "fill": "#1C1B18"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "NbaiK",
+                                      "name": "Copy Label",
+                                      "fill": "#1C1B18",
+                                      "content": "Copy",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XAJTY",
+                      "name": "Paraphrase Card",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "stroke": "#E6E2D8",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "XIinf",
+                          "name": "Paraphrase Quote Box",
+                          "width": "fill_container",
+                          "fill": "#FAF9F6",
+                          "cornerRadius": 8,
+                          "stroke": "#E6E2D8",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "padding": [
+                            9,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D01jFE",
+                              "name": "Paraphrase Text",
+                              "fill": "#1C1B18",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "We have strong reasons to launch this capability quickly, as it will greatly please customers.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Inter",
+                              "fontSize": 13.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ClHlJ",
+                          "name": "Card Actions",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Bwf0p",
+                              "name": "Action Group",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "MzC3B",
+                                  "name": "Apply Button",
+                                  "fill": "#1F6F54",
+                                  "cornerRadius": 7,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "WFY6Z",
+                                      "name": "Apply Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "JfM1s",
+                                      "name": "Apply Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Apply",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Tu0Aa",
+                                  "name": "Copy Button",
+                                  "fill": "#F3F1EC",
+                                  "cornerRadius": 7,
+                                  "stroke": "#E6E2D8",
+                                  "strokeWidth": 1,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    11
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "M5COH",
+                                      "name": "Copy Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "copy",
+                                      "library": "lucide",
+                                      "fill": "#1C1B18"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "wCmA4",
+                                      "name": "Copy Label",
+                                      "fill": "#1C1B18",
+                                      "content": "Copy",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xNas2",
+                      "name": "Paraphrase Card",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF",
+                      "stroke": "#00000000",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NHl4O",
+                          "name": "Paraphrase Quote Box",
+                          "width": "fill_container",
+                          "fill": "#FAF9F6",
+                          "cornerRadius": 8,
+                          "stroke": "#E6E2D8",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "padding": [
+                            9,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "I2aEq",
+                              "name": "Paraphrase Text",
+                              "fill": "#1C1B18",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Releasing this feature promptly is worthwhile because it will bring real joy to our users.",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Inter",
+                              "fontSize": 13.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ANxjO",
+                          "name": "Card Actions",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "uLtwY",
+                              "name": "Action Group",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "rKY17",
+                                  "name": "Apply Button",
+                                  "fill": "#1F6F54",
+                                  "cornerRadius": 7,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "KV8GM",
+                                      "name": "Apply Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "R5r46I",
+                                      "name": "Apply Label",
+                                      "fill": "#FFFFFF",
+                                      "content": "Apply",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Oj2sE",
+                                  "name": "Copy Button",
+                                  "fill": "#F3F1EC",
+                                  "cornerRadius": 7,
+                                  "stroke": "#E6E2D8",
+                                  "strokeWidth": 1,
+                                  "gap": 5,
+                                  "padding": [
+                                    6,
+                                    11
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "n3hT7",
+                                      "name": "Copy Icon",
+                                      "width": 13,
+                                      "height": 13,
+                                      "icon": "copy",
+                                      "library": "lucide",
+                                      "fill": "#1C1B18"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "a1HYV2",
+                                      "name": "Copy Label",
+                                      "fill": "#1C1B18",
+                                      "content": "Copy",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 12,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fytNc",
+                  "name": "Paraphrase Footer",
+                  "width": "fill_container",
+                  "fill": "#FAF9F6",
+                  "stroke": "#E6E2D8",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "opNNV",
+                      "name": "Paraphrase Hint",
+                      "fill": "#8C867A",
+                      "content": "Preserves original meaning",
+                      "fontFamily": "Inter",
+                      "fontSize": 11.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OVcgW",
+                      "name": "Regenerate Button",
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "stroke": "#E6E2D8",
+                      "strokeWidth": 1,
+                      "gap": 5,
+                      "padding": [
+                        5,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "gkvPv",
+                          "name": "Regenerate Icon",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "refresh-cw",
+                          "library": "lucide",
+                          "fill": "#5C584F"
+                        },
+                        {
                           "type": "text",
-                          "id": "kvvJu",
-                          "name": "Dismiss Action 2",
-                          "fill": "$ink-muted",
-                          "content": "Dismiss",
+                          "id": "BrTbO",
+                          "name": "Regenerate Label",
+                          "fill": "#1C1B18",
+                          "content": "Regenerate",
                           "fontFamily": "Inter",
                           "fontSize": 11.5,
                           "fontWeight": "500"
@@ -3792,109 +5354,191 @@
           ]
         },
         {
+          "type": "text",
+          "id": "N2v3t7",
+          "name": "Paraphrase Loading Caption",
+          "fill": "#8C867A",
+          "content": "PARAPHRASE MODE — LOADING STATE",
+          "fontFamily": "Inter",
+          "fontSize": 10.5,
+          "fontWeight": "600",
+          "letterSpacing": 0.8
+        },
+        {
           "type": "frame",
-          "id": "iFz2v",
-          "name": "Dark Page Context Preview",
-          "theme": {
-            "mode": "dark"
-          },
+          "id": "g1LWhf",
+          "name": "Paraphrase Loading Popover",
+          "clip": true,
           "width": "fill_container",
-          "fill": "#141413",
-          "cornerRadius": 10,
-          "layout": "vertical",
-          "gap": 10,
-          "padding": 16,
+          "fill": "#FAF9F6",
+          "cornerRadius": 12,
+          "stroke": "#E6E2D8",
+          "strokeWidth": 1,
           "children": [
             {
-              "type": "text",
-              "id": "lpcnT",
-              "name": "Dark Context Caption",
-              "fill": "#757066",
-              "content": "DARK PAGE CONTEXT — ANALYZING STATE",
-              "fontFamily": "Inter",
-              "fontSize": 10.5,
-              "fontWeight": "600",
-              "letterSpacing": 0.8
+              "type": "frame",
+              "id": "uApOL",
+              "name": "Mode Rail",
+              "width": 44,
+              "fill": "#FAF9F6",
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                10,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "jgLFx",
+                  "name": "Suggestions Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#00000000",
+                  "cornerRadius": 7,
+                  "stroke": "#00000000",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "OqPwI",
+                      "name": "Suggestions Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "sparkles",
+                      "library": "lucide",
+                      "fill": "#8C867A"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WlYVa",
+                  "name": "Paraphrase Tab",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#EBF5F0",
+                  "cornerRadius": 7,
+                  "stroke": "#B9DEC9",
+                  "strokeWidth": 1,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "HyF3d",
+                      "name": "Paraphrase Tab Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "repeat-2",
+                      "library": "lucide",
+                      "fill": "#1F6F54"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": [
+                    0,
+                    3,
+                    3,
+                    0
+                  ],
+                  "id": "vvb4A",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 55,
+                  "name": "Active Pill Bar",
+                  "fill": "#1F6F54",
+                  "width": 3,
+                  "height": 18
+                }
+              ]
             },
             {
               "type": "frame",
-              "id": "oeqC2",
-              "name": "Dark Analyzing Popover",
-              "clip": true,
+              "id": "CnZzY",
+              "name": "Loading Main",
               "width": "fill_container",
-              "fill": "#1C1B19",
-              "cornerRadius": 10,
-              "stroke": "#2E2C27",
-              "strokeWidth": 1,
+              "fill": "#FFFFFF",
+              "stroke": "#E6E2D8",
+              "strokeWidth": {
+                "left": 1
+              },
               "layout": "vertical",
               "children": [
                 {
                   "type": "frame",
-                  "id": "h7Ob2n",
-                  "name": "Dark Popover Header",
+                  "id": "DLMqu",
+                  "name": "Popover Header",
                   "width": "fill_container",
-                  "fill": "#252420",
+                  "fill": "#FFFFFF",
+                  "stroke": "#E6E2D8",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
                   "padding": [
-                    9,
-                    12
+                    10,
+                    14
                   ],
                   "justifyContent": "space_between",
                   "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "FkaMn",
-                      "name": "Dark Brand",
-                      "gap": 6,
+                      "id": "KG6rW",
+                      "name": "Header Brand",
+                      "gap": 7,
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "CdJ4x",
+                          "id": "NK7d9",
                           "type": "ref",
                           "ref": "g4eDXU",
-                          "name": "Dark Mini Brand Mark",
+                          "name": "Brand Mark",
                           "width": 18,
                           "height": 18,
                           "cornerRadius": 5,
-                          "fill": "#34A87F",
+                          "fill": "#1F6F54",
                           "descendants": {
                             "PrVrM": {
                               "width": 11,
                               "height": 11,
-                              "fill": "#141413"
+                              "fill": "#FFFFFF"
                             }
                           }
                         },
                         {
                           "type": "text",
-                          "id": "z9ZaF",
-                          "name": "Dark Title",
-                          "fill": "#F3F1EC",
+                          "id": "Assn3",
+                          "name": "Brand Name",
+                          "fill": "#1C1B18",
                           "content": "Chitan",
                           "fontFamily": "Inter",
-                          "fontSize": 12,
+                          "fontSize": 12.5,
                           "fontWeight": "600"
                         },
                         {
                           "type": "frame",
-                          "id": "mUQ4Z",
-                          "name": "Claude Pill",
-                          "fill": "#2E2C27",
-                          "cornerRadius": 4,
+                          "id": "buX66",
+                          "name": "Model Pill",
+                          "fill": "#F3F1EC",
+                          "cornerRadius": 5,
                           "padding": [
                             2,
-                            6
+                            7
                           ],
-                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "Zuwon",
-                              "name": "Claude Pill Text",
-                              "fill": "#ABA69B",
-                              "content": "Claude",
+                              "id": "o0EkNx",
+                              "name": "Model Text",
+                              "fill": "#5C584F",
+                              "content": "GPT",
                               "fontFamily": "Inter",
-                              "fontSize": 10.5,
+                              "fontSize": 11,
                               "fontWeight": "600"
                             }
                           ]
@@ -3903,79 +5547,694 @@
                     },
                     {
                       "type": "frame",
-                      "id": "nV7Fq",
-                      "name": "Analyzing Status",
-                      "gap": 6,
+                      "id": "J4f5xh",
+                      "name": "Header Meta",
+                      "gap": 8,
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon",
-                          "id": "KBkow",
-                          "name": "Loader Icon",
-                          "width": 13,
-                          "height": 13,
-                          "icon": "loader-circle",
-                          "library": "lucide",
-                          "fill": "#34A87F"
+                          "type": "frame",
+                          "id": "iVnIZ",
+                          "name": "Status Wrap",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "jnGCr",
+                              "name": "Loading Spinner",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "loader-circle",
+                              "library": "lucide",
+                              "fill": "#1F6F54"
+                            },
+                            {
+                              "type": "text",
+                              "id": "o5O14",
+                              "name": "Status Text",
+                              "fill": "#8C867A",
+                              "content": "Paraphrasing...",
+                              "fontFamily": "Inter",
+                              "fontSize": 11.5,
+                              "fontWeight": "500"
+                            }
+                          ]
                         },
                         {
-                          "type": "text",
-                          "id": "vZ9IS",
-                          "name": "Refining Label",
-                          "fill": "#ABA69B",
-                          "content": "Refining draft...",
-                          "fontFamily": "Inter",
-                          "fontSize": 11.5,
-                          "fontWeight": "normal"
+                          "type": "icon",
+                          "id": "wJPVk",
+                          "name": "Close Button",
+                          "width": 13,
+                          "height": 13,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#8C867A"
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "type": "rectangle",
-                  "id": "axTX8",
-                  "name": "Dark Header Divider",
-                  "fill": "#2E2C27",
-                  "width": "fill_container",
-                  "height": 1
-                },
-                {
                   "type": "frame",
-                  "id": "Z10tZ",
-                  "name": "Dark Popover Body",
+                  "id": "jcRvP",
+                  "name": "Loading Body",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "gap": 8,
-                  "padding": 12,
+                  "gap": 10,
+                  "padding": [
+                    16,
+                    14
+                  ],
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 4,
-                      "id": "qzEEk",
-                      "name": "Shimmer Bar 1",
-                      "fill": "#2A2824",
-                      "width": 320,
-                      "height": 12
+                      "cornerRadius": 6,
+                      "id": "i4Ipg",
+                      "name": "Shimmer 1",
+                      "fill": "#F3F1EC",
+                      "width": "fill_container",
+                      "height": 11
                     },
                     {
                       "type": "rectangle",
-                      "cornerRadius": 4,
-                      "id": "vE8MQ",
-                      "name": "Shimmer Bar 2",
-                      "fill": "#2A2824",
-                      "width": 220,
-                      "height": 12
+                      "cornerRadius": 6,
+                      "id": "Bv6Rj",
+                      "name": "Shimmer 2",
+                      "fill": "#E6E2D8",
+                      "width": 240,
+                      "height": 11
                     },
                     {
                       "type": "text",
-                      "id": "SbTQb",
-                      "name": "Analyzing Caption",
-                      "fill": "#757066",
-                      "content": "Analyzing grammar, style, and structure...",
+                      "id": "F4ZHXt",
+                      "name": "Loading Caption",
+                      "fill": "#8C867A",
+                      "content": "Generating alternative wordings...",
                       "fontFamily": "Inter",
-                      "fontSize": 11.5,
+                      "fontSize": 12,
                       "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mJWMy",
+          "name": "Dark Context — Paraphrase",
+          "width": "fill_container",
+          "fill": "#141413",
+          "cornerRadius": 10,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "Nbdwq",
+              "name": "Dark Paraphrase Caption",
+              "fill": "#757066",
+              "content": "DARK PAGE CONTEXT — PARAPHRASE MODE",
+              "fontFamily": "Inter",
+              "fontSize": 10.5,
+              "fontWeight": "600",
+              "letterSpacing": 0.8
+            },
+            {
+              "type": "frame",
+              "id": "G73pi",
+              "name": "Dark Paraphrase Popover",
+              "clip": true,
+              "width": "fill_container",
+              "fill": "#141413",
+              "cornerRadius": 10,
+              "stroke": "#2E2C27",
+              "strokeWidth": 1,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "K76R5",
+                  "name": "Mode Rail",
+                  "width": 44,
+                  "fill": "#141413",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    10,
+                    6
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Tnelv",
+                      "name": "Suggestions Tab",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#00000000",
+                      "cornerRadius": 7,
+                      "stroke": "#00000000",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ncafd",
+                          "name": "Suggestions Tab Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "sparkles",
+                          "library": "lucide",
+                          "fill": "#757066"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "a7VKM",
+                      "name": "Paraphrase Tab",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "#162E25",
+                      "cornerRadius": 7,
+                      "stroke": "#244F3E",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "U5bWKW",
+                          "name": "Paraphrase Tab Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "repeat-2",
+                          "library": "lucide",
+                          "fill": "#34A87F"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": [
+                        0,
+                        3,
+                        3,
+                        0
+                      ],
+                      "id": "X012aH",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 55,
+                      "name": "Active Pill Bar",
+                      "fill": "#34A87F",
+                      "width": 3,
+                      "height": 18
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xXGkj",
+                  "name": "Dark Paraphrase Main",
+                  "width": "fill_container",
+                  "fill": "#1C1B19",
+                  "stroke": "#2E2C27",
+                  "strokeWidth": {
+                    "left": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "doZ0V",
+                      "name": "Popover Header",
+                      "width": "fill_container",
+                      "fill": "#1C1B19",
+                      "stroke": "#2E2C27",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "padding": [
+                        10,
+                        14
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vX7pz",
+                          "name": "Header Brand",
+                          "gap": 7,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "SIKqi",
+                              "type": "ref",
+                              "ref": "g4eDXU",
+                              "name": "Brand Mark",
+                              "width": 18,
+                              "height": 18,
+                              "cornerRadius": 5,
+                              "fill": "#34A87F",
+                              "descendants": {
+                                "PrVrM": {
+                                  "width": 11,
+                                  "height": 11,
+                                  "fill": "#0E1714"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "KTAym",
+                              "name": "Brand Name",
+                              "fill": "#F3F1EC",
+                              "content": "Chitan",
+                              "fontFamily": "Inter",
+                              "fontSize": 12.5,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "X3fZr",
+                              "name": "Model Pill",
+                              "fill": "#252420",
+                              "cornerRadius": 5,
+                              "padding": [
+                                2,
+                                7
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WDR1Z",
+                                  "name": "Model Text",
+                                  "fill": "#ABA69B",
+                                  "content": "Claude",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GTeHE",
+                          "name": "Header Meta",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "d8ZKMc",
+                              "name": "Status Wrap",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "AhlHF",
+                                  "name": "Status Text",
+                                  "fill": "#757066",
+                                  "content": "2 paraphrases",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11.5,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon",
+                              "id": "z657ny",
+                              "name": "Close Button",
+                              "width": 13,
+                              "height": 13,
+                              "icon": "x",
+                              "library": "lucide",
+                              "fill": "#757066"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k9dTP",
+                      "name": "Dark Paraphrase Body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EFtpb",
+                          "name": "Paraphrase Card",
+                          "width": "fill_container",
+                          "fill": "#1C1B19",
+                          "stroke": "#2E2C27",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "layout": "vertical",
+                          "gap": 10,
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "at5W4",
+                              "name": "Paraphrase Quote Box",
+                              "width": "fill_container",
+                              "fill": "#141413",
+                              "cornerRadius": 8,
+                              "stroke": "#2E2C27",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "padding": [
+                                9,
+                                12
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ohGkC",
+                                  "name": "Paraphrase Text",
+                                  "fill": "#F3F1EC",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Next week, our engineering team will migrate the endpoint while finalizing the rollback plan.",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13.5,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "t2k16Z",
+                              "name": "Card Actions",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "AomjS",
+                                  "name": "Action Group",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "IivCR",
+                                      "name": "Apply Button",
+                                      "fill": "#34A87F",
+                                      "cornerRadius": 7,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        12
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "n0i5T",
+                                          "name": "Apply Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "#0E1714"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "I9lXf",
+                                          "name": "Apply Label",
+                                          "fill": "#0E1714",
+                                          "content": "Apply",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "EEqH4",
+                                      "name": "Copy Button",
+                                      "fill": "#252420",
+                                      "cornerRadius": 7,
+                                      "stroke": "#2E2C27",
+                                      "strokeWidth": 1,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        11
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "zV3Me",
+                                          "name": "Copy Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "copy",
+                                          "library": "lucide",
+                                          "fill": "#F3F1EC"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "iLmyb",
+                                          "name": "Copy Label",
+                                          "fill": "#F3F1EC",
+                                          "content": "Copy",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a1CKw",
+                          "name": "Paraphrase Card",
+                          "width": "fill_container",
+                          "fill": "#1C1B19",
+                          "stroke": "#00000000",
+                          "layout": "vertical",
+                          "gap": 10,
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "jTgEk",
+                              "name": "Paraphrase Quote Box",
+                              "width": "fill_container",
+                              "fill": "#141413",
+                              "cornerRadius": 8,
+                              "stroke": "#2E2C27",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "padding": [
+                                9,
+                                12
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "b5A2o1",
+                                  "name": "Paraphrase Text",
+                                  "fill": "#F3F1EC",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "We plan to move the endpoint next week, although the rollback procedure is still being drafted.",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13.5,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "c5P0e",
+                              "name": "Card Actions",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "d5Fo0Z",
+                                  "name": "Action Group",
+                                  "gap": 8,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "N9Mjwv",
+                                      "name": "Apply Button",
+                                      "fill": "#34A87F",
+                                      "cornerRadius": 7,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        12
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "crQwB",
+                                          "name": "Apply Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "check",
+                                          "library": "lucide",
+                                          "fill": "#0E1714"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "xYP3u",
+                                          "name": "Apply Label",
+                                          "fill": "#0E1714",
+                                          "content": "Apply",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "600"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "LAcYX",
+                                      "name": "Copy Button",
+                                      "fill": "#252420",
+                                      "cornerRadius": 7,
+                                      "stroke": "#2E2C27",
+                                      "strokeWidth": 1,
+                                      "gap": 5,
+                                      "padding": [
+                                        6,
+                                        11
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "Bs4Sm",
+                                          "name": "Copy Icon",
+                                          "width": 13,
+                                          "height": 13,
+                                          "icon": "copy",
+                                          "library": "lucide",
+                                          "fill": "#F3F1EC"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "id": "dAbM5",
+                                          "name": "Copy Label",
+                                          "fill": "#F3F1EC",
+                                          "content": "Copy",
+                                          "fontFamily": "Inter",
+                                          "fontSize": 12,
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "N7GqX0",
+                      "name": "Paraphrase Footer",
+                      "width": "fill_container",
+                      "fill": "#141413",
+                      "stroke": "#2E2C27",
+                      "strokeWidth": {
+                        "top": 1
+                      },
+                      "padding": [
+                        8,
+                        14
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BJfsS",
+                          "name": "Paraphrase Hint",
+                          "fill": "#757066",
+                          "content": "Preserves original meaning",
+                          "fontFamily": "Inter",
+                          "fontSize": 11.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VcDrg",
+                          "name": "Regenerate Button",
+                          "fill": "#1C1B19",
+                          "cornerRadius": 6,
+                          "stroke": "#2E2C27",
+                          "strokeWidth": 1,
+                          "gap": 5,
+                          "padding": [
+                            5,
+                            9
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "O3KvY",
+                              "name": "Regenerate Icon",
+                              "width": 12,
+                              "height": 12,
+                              "icon": "refresh-cw",
+                              "library": "lucide",
+                              "fill": "#ABA69B"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Jn7VY",
+                              "name": "Regenerate Label",
+                              "fill": "#F3F1EC",
+                              "content": "Regenerate",
+                              "fontFamily": "Inter",
+                              "fontSize": 11.5,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

@@ -66,9 +66,15 @@ python3 ~/.hermes/skills/web/firefox-extension-marionette-install/scripts/amo_si
 AMO API gotchas, all hit for real:
 
 - The signed file URL 404s anonymously; fetch it with `Authorization: JWT <token>`.
-- After create, the add-on reports `status: incomplete`, no `current_version`, and
-  file `status: unreviewed` — normal for unlisted. Read
-  `/api/v5/addons/addon/<slug>/versions/<version>/`.
+- After create, the add-on reports `status: incomplete` and no `current_version` —
+  normal for unlisted. Read `/api/v5/addons/addon/<slug>/versions/<version>/`.
+- The file URL exists right after submit but serves an **unsigned** zip while file
+  `status` is `unreviewed`; it flips to `public` (signed, `META-INF/` present) ~3 min
+  later. `amo_sign.py` waits for that; if downloading by hand, check for `META-INF/`.
+- The upload detail no longer carries `metadata.id`; `amo_sign.py` reads the add-on
+  ID from the XPI manifest. Without it the version POST goes to
+  `/addons/addon/None/versions/` and AMO answers a misleading 403.
+- JWTs expire after 60 s; mint a fresh one per request (validation can take longer).
 - Re-posting an upload UUID after create returns 400 "already submitted".
 - Unlisted add-ons get no auto-updates; each release is a resubmit + reinstall.
 - `browser_specific_settings.gecko.data_collection_permissions` is mandatory for

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Chitan - LLM Writing Assistant",
-  "version": "0.3",
+  "version": "0.5",
   "description": "A writing assistant powered by various LLM models to improve your writing",
   "icons": {
     "48": "icons/icon-48.png",

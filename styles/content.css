@@ -31,6 +31,7 @@
   --chitan-error-border: #F3C4C4;
   --chitan-tooltip-bg: #1C1B18;
   --chitan-tooltip-ink: #FAF9F6;
+  --chitan-tooltip-sub: #ABA69B;
   --chitan-shimmer-base: #F3F1EC;
   --chitan-shimmer-shine: #E6E2D8;
   --chitan-shadow: 0 12px 32px -4px rgba(28, 27, 24, 0.14), 0 2px 6px rgba(28, 27, 24, 0.06);
@@ -64,6 +65,7 @@
     --chitan-error-border: #5C2828;
     --chitan-tooltip-bg: #252420;
     --chitan-tooltip-ink: #F3F1EC;
+    --chitan-tooltip-sub: #ABA69B;
     --chitan-shimmer-base: #252420;
     --chitan-shimmer-shine: #32302B;
     --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -97,6 +99,7 @@
   --chitan-error-border: #5C2828;
   --chitan-tooltip-bg: #252420;
   --chitan-tooltip-ink: #F3F1EC;
+  --chitan-tooltip-sub: #ABA69B;
   --chitan-shimmer-base: #252420;
   --chitan-shimmer-shine: #32302B;
   --chitan-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -324,18 +327,160 @@
 
 .llm-suggestion-container {
   position: absolute;
-  width: min(380px, calc(100vw - 24px));
+  width: min(420px, calc(100vw - 24px));
   max-width: calc(100vw - 24px);
   max-height: min(460px, calc(100vh - 32px));
   display: flex;
-  flex-direction: column;
-  background: var(--chitan-surface);
+  flex-direction: row;
+  align-items: stretch;
+  background: var(--chitan-canvas);
   border: 1px solid var(--chitan-border);
   border-radius: 12px;
   box-shadow: var(--chitan-shadow);
-  overflow: hidden;
+  overflow: visible;
   z-index: 2147483640;
   animation: chitan-popover-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Left Vertical Mode Rail */
+.llm-suggestion-container .chitan-mode-rail {
+  position: relative;
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: var(--chitan-canvas);
+  border-radius: 11px 0 0 11px;
+  overflow: visible;
+  z-index: 2;
+}
+
+.llm-suggestion-container .chitan-rail-tab {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--chitan-ink-muted);
+  overflow: visible;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-rail-tab:hover {
+  background: var(--chitan-subtle);
+  border-color: var(--chitan-border);
+  color: var(--chitan-ink-primary);
+}
+
+.llm-suggestion-container .chitan-rail-tab:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-rail-tab[aria-selected='true'] {
+  background: var(--chitan-accent-tint);
+  border-color: var(--chitan-accent-border);
+  color: var(--chitan-accent);
+}
+
+.llm-suggestion-container .chitan-rail-tab[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 0 3px 3px 0;
+  background: var(--chitan-accent);
+}
+
+.llm-suggestion-container .chitan-rail-tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Hover / Focus Tooltip on Rail Icons */
+.llm-suggestion-container .chitan-rail-tooltip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-3px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: 240px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--chitan-tooltip-bg);
+  color: var(--chitan-tooltip-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0.14s ease, transform 0.14s ease;
+  z-index: 2147483642;
+}
+
+.llm-suggestion-container .chitan-rail-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 5px solid var(--chitan-tooltip-bg);
+}
+
+.llm-suggestion-container .chitan-rail-tooltip-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--chitan-tooltip-ink);
+  white-space: nowrap;
+}
+
+.llm-suggestion-container .chitan-rail-tooltip-desc {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--chitan-tooltip-sub);
+  white-space: normal;
+}
+
+.llm-suggestion-container .chitan-rail-tab:hover .chitan-rail-tooltip,
+.llm-suggestion-container .chitan-rail-tab:focus-visible .chitan-rail-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Right Main Pane (Header + Scrollable Body + Optional Footer) */
+.llm-suggestion-container .chitan-popover-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(min(460px, 100vh - 32px) - 2px);
+  display: flex;
+  flex-direction: column;
+  background: var(--chitan-surface);
+  border-left: 1px solid var(--chitan-border);
+  border-radius: 0 11px 11px 0;
+  overflow: hidden;
+  z-index: 1;
 }
 
 /* Compact Popover Header */
@@ -508,6 +653,74 @@
 .llm-suggestion-container .suggestion-item:first-child .improved-text {
   background: var(--chitan-first-quote-bg);
   border-color: var(--chitan-accent-border);
+}
+
+/* Paraphrase Cards & Pinned Footer */
+.llm-suggestion-container .chitan-paraphrase-item {
+  padding: 12px 14px;
+}
+
+.llm-suggestion-container .chitan-paraphrase-item:first-child .improved-text {
+  background: var(--chitan-canvas);
+  border-color: var(--chitan-border);
+}
+
+.llm-suggestion-container .chitan-paraphrase-item .improved-text {
+  padding: 9px 12px;
+}
+
+.llm-suggestion-container .chitan-paraphrase-item .chitan-suggestion-actions {
+  margin-top: 10px;
+}
+
+.llm-suggestion-container .chitan-paraphrase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--chitan-canvas);
+  border-top: 1px solid var(--chitan-border);
+  flex-shrink: 0;
+}
+
+.llm-suggestion-container .chitan-paraphrase-hint {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--chitan-ink-muted);
+  line-height: 1.3;
+}
+
+.llm-suggestion-container .chitan-regenerate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-border);
+  color: var(--chitan-ink-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .chitan-regenerate-btn:hover {
+  background: var(--chitan-subtle);
+  border-color: var(--chitan-border-strong);
+}
+
+.llm-suggestion-container .chitan-regenerate-btn:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+}
+
+.llm-suggestion-container .chitan-regenerate-btn svg {
+  width: 12px;
+  height: 12px;
+  color: var(--chitan-ink-secondary);
 }
 
 .llm-suggestion-container .explanation-list {
@@ -841,6 +1054,8 @@
   .llm-textarea-indicator,
   .llm-textarea-indicator[data-tooltip]::before,
   .llm-textarea-indicator[data-tooltip]::after,
+  .llm-suggestion-container .chitan-rail-tab,
+  .llm-suggestion-container .chitan-rail-tooltip,
   .llm-suggestion-container .chitan-skeleton-bar {
     animation: none;
     transition: none;

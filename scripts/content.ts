@@ -34,8 +34,11 @@ let settings: Settings = {
 };
 
 type IndicatorState = 'loading' | 'success' | 'error' | 'disabled' | 'idle';
+type PopoverMode = 'suggestions' | 'paraphrase';
+type ParaphraseState = 'idle' | 'loading' | 'success' | 'error';
 
 interface TargetUI {
+  idPrefix: string;
   indicator: HTMLButtonElement;
   container?: HTMLDivElement;
   resizeObserver: ResizeObserver;
@@ -43,8 +46,15 @@ interface TargetUI {
   state: IndicatorState;
   lastError?: string;
   requestToken: number;
+  activeMode: PopoverMode;
+  paraphrases: Suggestion[];
+  paraphraseState: ParaphraseState;
+  paraphraseError?: string;
+  paraphraseToken: number;
+  paraphraseText?: string;
 }
 
+let nextTargetId = 1;
 const tracked = new Map<HTMLElement, TargetUI>();
 
 // Flag to ignore input events caused by applying a suggestion
@@ -58,8 +68,25 @@ const TOOLTIPS = {
   disabled: 'Chitan is paused. Click to enable.',
   idle: 'Click to check your writing',
   applied: 'Suggestion applied',
+  paraphraseApplied: 'Paraphrase applied',
   applyFailed: 'Failed to apply suggestion'
 } as const;
+
+const MODE_META: Record<
+  PopoverMode,
+  { title: string; description: string; ariaLabel: string }
+> = {
+  suggestions: {
+    title: 'Suggestions',
+    description: 'Fix grammar, style & structure',
+    ariaLabel: 'Suggestions — fix grammar, style and structure'
+  },
+  paraphrase: {
+    title: 'Paraphrase',
+    description: 'Get alternative wordings of your text',
+    ariaLabel: 'Paraphrase — get alternative wordings of your text'
+  }
+};
 
 // ============================================================================
 // Pure SVG Builders (zero innerHTML for AMO compliance & XSS safety)
@@ -205,6 +232,46 @@ function createSettingsIcon(size: number): SVGSVGElement {
   return svg;
 }
 
+function createSparklesIcon(size: number): SVGSVGElement {
+  return createStrokeIcon(
+    [
+      'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z',
+      'M20 3v4',
+      'M22 5h-4',
+      'M4 17v2',
+      'M5 18H3'
+    ],
+    size,
+    1.85
+  );
+}
+
+function createParaphraseIcon(size: number): SVGSVGElement {
+  return createStrokeIcon(
+    [
+      'm2 9 3-3 3 3',
+      'M13 18H7a2 2 0 0 1-2-2V6',
+      'm22 15-3 3-3-3',
+      'M11 6h6a2 2 0 0 1 2 2v10'
+    ],
+    size,
+    1.95
+  );
+}
+
+function createRegenerateIcon(size: number): SVGSVGElement {
+  return createStrokeIcon(
+    [
+      'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8',
+      'M21 3v5h-5',
+      'M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16',
+      'M8 16H3v5'
+    ],
+    size,
+    2
+  );
+}
+
 // ============================================================================
 // Theme, Positioning & Utility Helpers
 // ============================================================================
@@ -230,6 +297,18 @@ function buildAnalyzingCaption(): string {
 
 function formatSuggestionCount(count: number): string {
   return count === 1 ? '1 suggestion' : `${count} suggestions`;
+}
+
+function formatParaphraseCount(count: number): string {
+  return count === 1 ? '1 paraphrase' : `${count} paraphrases`;
+}
+
+function clearParaphraseCache(ui: TargetUI): void {
+  ui.paraphraseToken++;
+  ui.paraphrases = [];
+  ui.paraphraseState = 'idle';
+  ui.paraphraseError = undefined;
+  ui.paraphraseText = undefined;
 }
 
 async function copyToClipboard(text: string): Promise<boolean> {
@@ -279,7 +358,7 @@ function positionContainer(target: HTMLElement, container: HTMLElement): void {
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
 
-  const containerWidth = container.offsetWidth || Math.min(380, viewportWidth - VIEWPORT_MARGIN * 2);
+  const containerWidth = container.offsetWidth || Math.min(420, viewportWidth - VIEWPORT_MARGIN * 2);
   const containerHeight = container.offsetHeight || 220;
 
   // Clamp horizontally so the popover never runs off either edge
@@ -408,13 +487,104 @@ interface PopoverHeaderOptions {
   statusText: string;
   showSpinner?: boolean;
   isError?: boolean;
+  focusActiveTab?: boolean;
+}
+
+interface PopoverFrameParts {
+  body: HTMLDivElement;
+  main: HTMLDivElement;
+}
+
+function buildModeRail(
+  target: HTMLElement,
+  ui: TargetUI,
+  panelId: string
+): { rail: HTMLDivElement; activeTabBtn: HTMLButtonElement | null } {
+  const rail = document.createElement('div');
+  rail.className = 'chitan-mode-rail';
+  rail.setAttribute('role', 'tablist');
+  rail.setAttribute('aria-orientation', 'vertical');
+  rail.setAttribute('aria-label', 'Chitan modes');
+
+  const modes: readonly PopoverMode[] = ['suggestions', 'paraphrase'];
+  let activeTabBtn: HTMLButtonElement | null = null;
+
+  for (const mode of modes) {
+    const isSelected = ui.activeMode === mode;
+    const meta = MODE_META[mode];
+
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = `${ui.idPrefix}-tab-${mode}`;
+    tab.className = 'chitan-rail-tab';
+    tab.dataset.mode = mode;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    tab.setAttribute('aria-controls', panelId);
+    tab.setAttribute('aria-label', meta.ariaLabel);
+    tab.tabIndex = isSelected ? 0 : -1;
+
+    tab.appendChild(mode === 'suggestions' ? createSparklesIcon(16) : createParaphraseIcon(16));
+
+    const tooltip = document.createElement('span');
+    tooltip.className = 'chitan-rail-tooltip';
+    tooltip.setAttribute('aria-hidden', 'true');
+
+    const tipTitle = document.createElement('span');
+    tipTitle.className = 'chitan-rail-tooltip-title';
+    tipTitle.textContent = meta.title;
+
+    const tipDesc = document.createElement('span');
+    tipDesc.className = 'chitan-rail-tooltip-desc';
+    tipDesc.textContent = meta.description;
+
+    tooltip.append(tipTitle, tipDesc);
+    tab.appendChild(tooltip);
+
+    tab.addEventListener('click', (event) => {
+      event.stopPropagation();
+      switchPopoverMode(target, mode, false);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      let nextMode: PopoverMode | null = null;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        nextMode = mode === 'suggestions' ? 'paraphrase' : 'suggestions';
+      } else if (event.key === 'Home') {
+        nextMode = 'suggestions';
+      } else if (event.key === 'End') {
+        nextMode = 'paraphrase';
+      }
+
+      if (nextMode !== null) {
+        event.preventDefault();
+        event.stopPropagation();
+        switchPopoverMode(target, nextMode, true);
+      }
+    });
+
+    if (isSelected) {
+      activeTabBtn = tab;
+    }
+    rail.appendChild(tab);
+  }
+
+  return { rail, activeTabBtn };
 }
 
 function buildPopoverFrame(
   target: HTMLElement,
   container: HTMLDivElement,
   headerOpts: PopoverHeaderOptions
-): HTMLDivElement {
+): PopoverFrameParts {
+  const ui = tracked.get(target);
+  const idPrefix = ui?.idPrefix ?? 'chitan-popover';
+  const activeMode: PopoverMode = ui?.activeMode ?? 'suggestions';
+  const panelId = `${idPrefix}-panel`;
+
+  const main = document.createElement('div');
+  main.className = 'chitan-popover-main';
+
   const header = document.createElement('div');
   header.className = 'chitan-popover-header';
 
@@ -457,7 +627,7 @@ function buildPopoverFrame(
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'chitan-close-btn';
-  closeBtn.setAttribute('aria-label', 'Close suggestions');
+  closeBtn.setAttribute('aria-label', 'Close popover');
   closeBtn.setAttribute('title', 'Close (Esc)');
   closeBtn.appendChild(createCloseIcon(13));
   closeBtn.addEventListener('click', (event) => {
@@ -469,10 +639,24 @@ function buildPopoverFrame(
   header.append(brand, meta);
 
   const body = document.createElement('div');
+  body.id = panelId;
   body.className = 'chitan-popover-body';
+  body.setAttribute('role', 'tabpanel');
+  body.setAttribute('aria-labelledby', `${idPrefix}-tab-${activeMode}`);
 
-  container.replaceChildren(header, body);
-  return body;
+  main.append(header, body);
+
+  if (ui) {
+    const { rail, activeTabBtn } = buildModeRail(target, ui, panelId);
+    container.replaceChildren(rail, main);
+    if (headerOpts.focusActiveTab && activeTabBtn) {
+      activeTabBtn.focus();
+    }
+  } else {
+    container.replaceChildren(main);
+  }
+
+  return { body, main };
 }
 
 function updateHeaderStatus(container: HTMLDivElement, statusText: string): void {
@@ -480,6 +664,86 @@ function updateHeaderStatus(container: HTMLDivElement, statusText: string): void
   if (statusEl) {
     statusEl.textContent = statusText;
   }
+}
+
+function createApplyButton(
+  target: HTMLElement,
+  improvedText: string,
+  ariaLabel: string,
+  appliedTooltip: string
+): HTMLButtonElement {
+  const applyBtn = document.createElement('button');
+  applyBtn.type = 'button';
+  applyBtn.className = 'paste-button';
+  applyBtn.setAttribute('aria-label', ariaLabel);
+  const applyLabel = document.createElement('span');
+  applyLabel.textContent = 'Apply';
+  applyBtn.append(createCheckIcon(13), applyLabel);
+
+  applyBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    isApplyingSuggestion = true;
+    try {
+      setElementText(target, improvedText);
+      target.focus();
+
+      const ui = tracked.get(target);
+      if (ui) {
+        ui.requestToken++;
+        ui.suggestions = [];
+        ui.lastError = undefined;
+        clearParaphraseCache(ui);
+      }
+
+      applyLabel.textContent = 'Applied';
+      updateIndicatorState(target, 'success', appliedTooltip, 0);
+
+      setTimeout(() => {
+        hideContainer(target);
+      }, 240);
+    } catch (error) {
+      console.error('Error applying text:', error);
+      updateIndicatorState(target, 'error', TOOLTIPS.applyFailed);
+    } finally {
+      setTimeout(() => {
+        isApplyingSuggestion = false;
+      }, 1000);
+    }
+  });
+
+  return applyBtn;
+}
+
+function createCopyButton(improvedText: string, ariaLabel: string): HTMLButtonElement {
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'chitan-copy-btn';
+  copyBtn.setAttribute('aria-label', ariaLabel);
+  const copyLabel = document.createElement('span');
+  copyLabel.textContent = 'Copy';
+  copyBtn.append(createCopyIcon(13), copyLabel);
+
+  let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
+  copyBtn.addEventListener('click', async (event) => {
+    event.stopPropagation();
+    const ok = await copyToClipboard(improvedText);
+    if (!ok) return;
+
+    if (copyResetTimer !== undefined) clearTimeout(copyResetTimer);
+    copyBtn.classList.add('is-copied');
+    const copiedLabel = document.createElement('span');
+    copiedLabel.textContent = 'Copied';
+    copyBtn.replaceChildren(createCheckIcon(13), copiedLabel);
+
+    copyResetTimer = setTimeout(() => {
+      copyBtn.classList.remove('is-copied');
+      const resetLabel = document.createElement('span');
+      resetLabel.textContent = 'Copy';
+      copyBtn.replaceChildren(createCopyIcon(13), resetLabel);
+    }, 1500);
+  });
+
+  return copyBtn;
 }
 
 function createSuggestionCard(
@@ -537,73 +801,13 @@ function createSuggestionCard(
   const leftGroup = document.createElement('div');
   leftGroup.className = 'chitan-action-group';
 
-  // Primary Apply button (preserving .paste-button class for compatibility)
-  const applyBtn = document.createElement('button');
-  applyBtn.type = 'button';
-  applyBtn.className = 'paste-button';
-  applyBtn.setAttribute('aria-label', 'Apply this suggestion');
-  const applyLabel = document.createElement('span');
-  applyLabel.textContent = 'Apply';
-  applyBtn.append(createCheckIcon(13), applyLabel);
-
-  applyBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    isApplyingSuggestion = true;
-    try {
-      setElementText(target, improvedText);
-      target.focus();
-
-      const ui = tracked.get(target);
-      if (ui) {
-        ui.suggestions = [];
-        ui.lastError = undefined;
-      }
-
-      applyLabel.textContent = 'Applied';
-      updateIndicatorState(target, 'success', TOOLTIPS.applied, 0);
-
-      setTimeout(() => {
-        hideContainer(target);
-      }, 240);
-    } catch (error) {
-      console.error('Error applying suggestion:', error);
-      updateIndicatorState(target, 'error', TOOLTIPS.applyFailed);
-    } finally {
-      setTimeout(() => {
-        isApplyingSuggestion = false;
-      }, 1000);
-    }
-  });
-
-  // Secondary Copy button
-  const copyBtn = document.createElement('button');
-  copyBtn.type = 'button';
-  copyBtn.className = 'chitan-copy-btn';
-  copyBtn.setAttribute('aria-label', 'Copy suggestion to clipboard');
-  const copyLabel = document.createElement('span');
-  copyLabel.textContent = 'Copy';
-  copyBtn.append(createCopyIcon(13), copyLabel);
-
-  let copyResetTimer: ReturnType<typeof setTimeout> | undefined;
-  copyBtn.addEventListener('click', async (event) => {
-    event.stopPropagation();
-    const ok = await copyToClipboard(improvedText);
-    if (!ok) return;
-
-    if (copyResetTimer !== undefined) clearTimeout(copyResetTimer);
-    copyBtn.classList.add('is-copied');
-    const copiedLabel = document.createElement('span');
-    copiedLabel.textContent = 'Copied';
-    copyBtn.replaceChildren(createCheckIcon(13), copiedLabel);
-
-    copyResetTimer = setTimeout(() => {
-      copyBtn.classList.remove('is-copied');
-      const resetLabel = document.createElement('span');
-      resetLabel.textContent = 'Copy';
-      copyBtn.replaceChildren(createCopyIcon(13), resetLabel);
-    }, 1500);
-  });
-
+  const applyBtn = createApplyButton(
+    target,
+    improvedText,
+    'Apply this suggestion',
+    TOOLTIPS.applied
+  );
+  const copyBtn = createCopyButton(improvedText, 'Copy suggestion to clipboard');
   leftGroup.append(applyBtn, copyBtn);
 
   // Subtle Dismiss button
@@ -641,13 +845,73 @@ function createSuggestionCard(
   return card;
 }
 
-function renderLoadingPopover(target: HTMLElement): void {
+function createParaphraseCard(paraphrase: Suggestion, target: HTMLElement): HTMLDivElement {
+  const card = document.createElement('div');
+  card.className = 'suggestion-item chitan-paraphrase-item';
+
+  const textDiv = document.createElement('div');
+  textDiv.className = 'suggestion-text';
+
+  const improvedDiv = document.createElement('div');
+  improvedDiv.className = 'improved-text';
+  improvedDiv.textContent = paraphrase.improvedText;
+  textDiv.appendChild(improvedDiv);
+  card.appendChild(textDiv);
+
+  const actions = document.createElement('div');
+  actions.className = 'chitan-suggestion-actions';
+
+  const leftGroup = document.createElement('div');
+  leftGroup.className = 'chitan-action-group';
+
+  const applyBtn = createApplyButton(
+    target,
+    paraphrase.improvedText,
+    'Apply this paraphrase',
+    TOOLTIPS.paraphraseApplied
+  );
+  const copyBtn = createCopyButton(paraphrase.improvedText, 'Copy paraphrase to clipboard');
+  leftGroup.append(applyBtn, copyBtn);
+
+  actions.appendChild(leftGroup);
+  card.appendChild(actions);
+
+  return card;
+}
+
+function createParaphraseFooter(target: HTMLElement, hintText: string): HTMLDivElement {
+  const footer = document.createElement('div');
+  footer.className = 'chitan-paraphrase-footer';
+
+  const hint = document.createElement('span');
+  hint.className = 'chitan-paraphrase-hint';
+  hint.textContent = hintText;
+
+  const regenBtn = document.createElement('button');
+  regenBtn.type = 'button';
+  regenBtn.className = 'chitan-regenerate-btn';
+  regenBtn.setAttribute('aria-label', 'Regenerate paraphrases');
+  const label = document.createElement('span');
+  label.textContent = 'Regenerate';
+  regenBtn.append(createRegenerateIcon(12), label);
+
+  regenBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    void fetchParaphrases(target, true, false);
+  });
+
+  footer.append(hint, regenBtn);
+  return footer;
+}
+
+function renderLoadingPopover(target: HTMLElement, focusActiveTab = false): void {
   const container = showContainer(target);
   if (!container) return;
 
-  const body = buildPopoverFrame(target, container, {
+  const { body } = buildPopoverFrame(target, container, {
     statusText: 'Refining draft...',
-    showSpinner: true
+    showSpinner: true,
+    focusActiveTab
   });
 
   const loadingWrap = document.createElement('div');
@@ -668,12 +932,19 @@ function renderLoadingPopover(target: HTMLElement): void {
   positionContainer(target, container);
 }
 
-function renderSuggestionsPopover(target: HTMLElement, suggestions: Suggestion[]): void {
+function renderSuggestionsPopover(
+  target: HTMLElement,
+  suggestions: Suggestion[],
+  focusActiveTab = false
+): void {
   const container = showContainer(target);
   if (!container) return;
 
   if (suggestions.length === 0) {
-    const body = buildPopoverFrame(target, container, { statusText: 'Looks good' });
+    const { body } = buildPopoverFrame(target, container, {
+      statusText: 'Looks good',
+      focusActiveTab
+    });
     const emptyWrap = document.createElement('div');
     emptyWrap.className = 'chitan-empty-state';
 
@@ -691,8 +962,9 @@ function renderSuggestionsPopover(target: HTMLElement, suggestions: Suggestion[]
     return;
   }
 
-  const body = buildPopoverFrame(target, container, {
-    statusText: formatSuggestionCount(suggestions.length)
+  const { body } = buildPopoverFrame(target, container, {
+    statusText: formatSuggestionCount(suggestions.length),
+    focusActiveTab
   });
 
   for (const suggestion of suggestions) {
@@ -702,15 +974,7 @@ function renderSuggestionsPopover(target: HTMLElement, suggestions: Suggestion[]
   positionContainer(target, container);
 }
 
-function renderErrorPopover(target: HTMLElement, errorMsg: string): void {
-  const container = showContainer(target);
-  if (!container) return;
-
-  const body = buildPopoverFrame(target, container, {
-    statusText: 'Needs attention',
-    isError: true
-  });
-
+function buildErrorStateContent(errorMsg: string): HTMLDivElement {
   const stateWrap = document.createElement('div');
   stateWrap.className = 'chitan-error-state';
 
@@ -751,16 +1015,34 @@ function renderErrorPopover(target: HTMLElement, errorMsg: string): void {
   }
 
   stateWrap.appendChild(box);
-  body.appendChild(stateWrap);
-  positionContainer(target, container);
+  return stateWrap;
 }
 
-function renderEmptyPopover(target: HTMLElement): void {
+function renderErrorPopover(
+  target: HTMLElement,
+  errorMsg: string,
+  focusActiveTab = false
+): void {
   const container = showContainer(target);
   if (!container) return;
 
-  const body = buildPopoverFrame(target, container, {
-    statusText: 'Empty'
+  const { body } = buildPopoverFrame(target, container, {
+    statusText: 'Needs attention',
+    isError: true,
+    focusActiveTab
+  });
+
+  body.appendChild(buildErrorStateContent(errorMsg));
+  positionContainer(target, container);
+}
+
+function renderEmptyPopover(target: HTMLElement, focusActiveTab = false): void {
+  const container = showContainer(target);
+  if (!container) return;
+
+  const { body } = buildPopoverFrame(target, container, {
+    statusText: 'Empty',
+    focusActiveTab
   });
 
   const wrap = document.createElement('div');
@@ -779,8 +1061,125 @@ function renderEmptyPopover(target: HTMLElement): void {
   positionContainer(target, container);
 }
 
+function renderParaphraseLoadingPopover(target: HTMLElement, focusActiveTab = false): void {
+  const container = showContainer(target);
+  if (!container) return;
+
+  const { body } = buildPopoverFrame(target, container, {
+    statusText: 'Paraphrasing...',
+    showSpinner: true,
+    focusActiveTab
+  });
+
+  const loadingWrap = document.createElement('div');
+  loadingWrap.className = 'chitan-loading-state';
+
+  const bar1 = document.createElement('div');
+  bar1.className = 'chitan-skeleton-bar';
+
+  const bar2 = document.createElement('div');
+  bar2.className = 'chitan-skeleton-bar chitan-skeleton-bar--short';
+
+  const caption = document.createElement('div');
+  caption.className = 'chitan-loading-caption';
+  caption.textContent = 'Generating alternative wordings...';
+
+  loadingWrap.append(bar1, bar2, caption);
+  body.appendChild(loadingWrap);
+  positionContainer(target, container);
+}
+
+function renderParaphrasesPopover(
+  target: HTMLElement,
+  paraphrases: Suggestion[],
+  focusActiveTab = false
+): void {
+  const container = showContainer(target);
+  if (!container) return;
+
+  if (paraphrases.length === 0) {
+    const { body, main } = buildPopoverFrame(target, container, {
+      statusText: '0 paraphrases',
+      focusActiveTab
+    });
+
+    const wrap = document.createElement('div');
+    wrap.className = 'chitan-waiting-state';
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'chitan-waiting-icon';
+    iconWrap.appendChild(createClockIcon(13));
+
+    const msg = document.createElement('div');
+    msg.className = 'chitan-waiting-message';
+    msg.textContent = 'No paraphrases returned — try regenerating.';
+
+    wrap.append(iconWrap, msg);
+    body.appendChild(wrap);
+    main.appendChild(createParaphraseFooter(target, 'Try another pass'));
+    positionContainer(target, container);
+    return;
+  }
+
+  const { body, main } = buildPopoverFrame(target, container, {
+    statusText: formatParaphraseCount(paraphrases.length),
+    focusActiveTab
+  });
+
+  for (const paraphrase of paraphrases) {
+    body.appendChild(createParaphraseCard(paraphrase, target));
+  }
+
+  main.appendChild(createParaphraseFooter(target, 'Preserves original meaning'));
+  positionContainer(target, container);
+}
+
+function renderParaphraseErrorPopover(
+  target: HTMLElement,
+  errorMsg: string,
+  focusActiveTab = false
+): void {
+  const container = showContainer(target);
+  if (!container) return;
+
+  const { body, main } = buildPopoverFrame(target, container, {
+    statusText: 'Needs attention',
+    isError: true,
+    focusActiveTab
+  });
+
+  body.appendChild(buildErrorStateContent(errorMsg));
+  main.appendChild(createParaphraseFooter(target, 'Paraphrase failed'));
+  positionContainer(target, container);
+}
+
+function renderParaphraseEmptyInputPopover(target: HTMLElement, focusActiveTab = false): void {
+  const container = showContainer(target);
+  if (!container) return;
+
+  const { body } = buildPopoverFrame(target, container, {
+    statusText: 'Empty',
+    focusActiveTab
+  });
+
+  const wrap = document.createElement('div');
+  wrap.className = 'chitan-waiting-state';
+
+  const iconWrap = document.createElement('span');
+  iconWrap.className = 'chitan-waiting-icon';
+  iconWrap.appendChild(createClockIcon(13));
+
+  const msg = document.createElement('div');
+  msg.className = 'chitan-waiting-message';
+  msg.textContent = 'Write something first to generate paraphrases.';
+
+  wrap.append(iconWrap, msg);
+  body.appendChild(wrap);
+  positionContainer(target, container);
+}
+
 // ============================================================================
-// Suggestion Fetching & Analysis Lifecycle
+// Suggestion & Paraphrase Fetching & Mode Lifecycle
 // ============================================================================
 
 async function getSuggestions(text: string): Promise<Suggestion[] | string> {
@@ -806,12 +1205,184 @@ async function getSuggestions(text: string): Promise<Suggestion[] | string> {
   }
 }
 
+async function getParaphrases(text: string): Promise<Suggestion[] | string> {
+  try {
+    if (!text) {
+      throw new Error('Invalid input text');
+    }
+
+    const message: ExtensionMessage = { type: 'requestParaphrases', text, model: settings.model };
+    const response = (await browser.runtime.sendMessage(message)) as SuggestionsResponse | undefined;
+
+    if (!response) {
+      throw new Error('No response from background script');
+    }
+    if (response.error) {
+      throw new Error(response.error);
+    }
+
+    return response.suggestions ?? [];
+  } catch (error) {
+    console.error('Error in getParaphrases:', error);
+    return (error instanceof Error && error.message) || 'Failed to get paraphrases';
+  }
+}
+
+function switchPopoverMode(target: HTMLElement, mode: PopoverMode, focusTab: boolean): void {
+  const ui = tracked.get(target);
+  if (!ui) return;
+
+  if (ui.activeMode === mode) {
+    if (focusTab) {
+      const btn = ui.container?.querySelector<HTMLButtonElement>(`.chitan-rail-tab[data-mode="${mode}"]`);
+      btn?.focus();
+    }
+    return;
+  }
+
+  ui.activeMode = mode;
+  renderActiveMode(target, focusTab);
+}
+
+function renderActiveMode(target: HTMLElement, focusActiveTab = false): void {
+  const ui = tracked.get(target);
+  if (!ui) return;
+
+  if (ui.activeMode === 'paraphrase') {
+    const currentText = getElementText(target);
+    if (!currentText.trim()) {
+      clearParaphraseCache(ui);
+      renderParaphraseEmptyInputPopover(target, focusActiveTab);
+      return;
+    }
+
+    if (ui.paraphraseState === 'loading' && ui.paraphraseText === currentText) {
+      renderParaphraseLoadingPopover(target, focusActiveTab);
+      return;
+    }
+
+    if (ui.paraphraseState === 'success' && ui.paraphraseText === currentText) {
+      renderParaphrasesPopover(target, ui.paraphrases, focusActiveTab);
+      return;
+    }
+
+    if (ui.paraphraseState === 'error' && ui.paraphraseText === currentText && ui.paraphraseError) {
+      renderParaphraseErrorPopover(target, ui.paraphraseError, focusActiveTab);
+      return;
+    }
+
+    void fetchParaphrases(target, false, focusActiveTab);
+    return;
+  }
+
+  // Suggestions mode
+  if (ui.state === 'loading') {
+    renderLoadingPopover(target, focusActiveTab);
+    return;
+  }
+
+  if (ui.state === 'error' && ui.lastError) {
+    renderErrorPopover(target, ui.lastError, focusActiveTab);
+    return;
+  }
+
+  if (!getElementText(target).trim()) {
+    renderEmptyPopover(target, focusActiveTab);
+    return;
+  }
+
+  if (ui.state === 'success') {
+    renderSuggestionsPopover(target, ui.suggestions, focusActiveTab);
+    return;
+  }
+
+  void analyzeTarget(target, focusActiveTab);
+}
+
+async function fetchParaphrases(
+  target: HTMLElement,
+  force = false,
+  focusActiveTab = false
+): Promise<void> {
+  if (isApplyingSuggestion || !settings.enabled) return;
+
+  const ui = tracked.get(target);
+  if (!ui) return;
+
+  const text = getElementText(target);
+
+  if (!text.trim()) {
+    clearParaphraseCache(ui);
+    if (ui.activeMode === 'paraphrase') {
+      renderParaphraseEmptyInputPopover(target, focusActiveTab);
+    }
+    return;
+  }
+
+  if (!force && ui.paraphraseState === 'success' && ui.paraphraseText === text) {
+    if (ui.activeMode === 'paraphrase') {
+      renderParaphrasesPopover(target, ui.paraphrases, focusActiveTab);
+    }
+    return;
+  }
+
+  const token = ++ui.paraphraseToken;
+  ui.paraphraseState = 'loading';
+  ui.paraphraseError = undefined;
+  ui.paraphraseText = text;
+
+  try {
+    if (ui.activeMode === 'paraphrase') {
+      renderParaphraseLoadingPopover(target, focusActiveTab);
+    }
+
+    const result = await getParaphrases(text);
+
+    // Ignore stale response if a newer request ran, text changed, or assistant was disabled
+    if (
+      ui.paraphraseToken !== token ||
+      !settings.enabled ||
+      !tracked.has(target) ||
+      getElementText(target) !== text
+    ) {
+      return;
+    }
+
+    if (typeof result === 'string') {
+      ui.paraphrases = [];
+      ui.paraphraseState = 'error';
+      ui.paraphraseError = result;
+      if (ui.activeMode === 'paraphrase' && isContainerVisible(target)) {
+        renderParaphraseErrorPopover(target, result);
+      }
+      return;
+    }
+
+    ui.paraphrases = result;
+    ui.paraphraseState = 'success';
+    ui.paraphraseError = undefined;
+    if (ui.activeMode === 'paraphrase' && isContainerVisible(target)) {
+      renderParaphrasesPopover(target, result);
+    }
+  } catch (error) {
+    if (ui.paraphraseToken !== token || !tracked.has(target)) return;
+    console.error('Error getting paraphrases:', error);
+    const errText = 'Error getting paraphrases';
+    ui.paraphrases = [];
+    ui.paraphraseState = 'error';
+    ui.paraphraseError = errText;
+    if (ui.activeMode === 'paraphrase' && isContainerVisible(target)) {
+      renderParaphraseErrorPopover(target, errText);
+    }
+  }
+}
+
 function idleState(): IndicatorState {
   if (!settings.enabled) return 'disabled';
   return 'idle';
 }
 
-async function analyzeTarget(target: HTMLElement): Promise<void> {
+async function analyzeTarget(target: HTMLElement, focusActiveTab = false): Promise<void> {
   if (isApplyingSuggestion || !settings.enabled) return;
 
   const ui = tracked.get(target);
@@ -823,7 +1394,9 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
     ui.suggestions = [];
     ui.lastError = undefined;
     updateIndicatorState(target, 'idle');
-    renderEmptyPopover(target);
+    if (ui.activeMode === 'suggestions') {
+      renderEmptyPopover(target, focusActiveTab);
+    }
     return;
   }
 
@@ -832,7 +1405,9 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
 
   try {
     updateIndicatorState(target, 'loading', TOOLTIPS.loading);
-    renderLoadingPopover(target);
+    if (ui.activeMode === 'suggestions') {
+      renderLoadingPopover(target, focusActiveTab);
+    }
 
     const result = await getSuggestions(text);
 
@@ -845,7 +1420,9 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
       ui.suggestions = [];
       ui.lastError = result;
       updateIndicatorState(target, 'error', result);
-      renderErrorPopover(target, result);
+      if (ui.activeMode === 'suggestions') {
+        renderErrorPopover(target, result);
+      }
       return;
     }
 
@@ -855,7 +1432,9 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
     } else {
       updateIndicatorState(target, 'success', TOOLTIPS.looksGood, 0);
     }
-    renderSuggestionsPopover(target, result);
+    if (ui.activeMode === 'suggestions') {
+      renderSuggestionsPopover(target, result);
+    }
   } catch (error) {
     if (ui.requestToken !== token || !tracked.has(target)) return;
     console.error('Error getting suggestions:', error);
@@ -863,18 +1442,23 @@ async function analyzeTarget(target: HTMLElement): Promise<void> {
     ui.suggestions = [];
     ui.lastError = errText;
     updateIndicatorState(target, 'error', errText);
-    renderErrorPopover(target, errText);
+    if (ui.activeMode === 'suggestions') {
+      renderErrorPopover(target, errText);
+    }
   }
 }
 
-// Typing makes previous results stale (suggestion text may no longer match),
+// Typing makes previous results stale (suggestion & paraphrase text may no longer match),
 // so drop them and return to idle. Analysis only runs when the user clicks.
 function invalidateResults(target: HTMLElement): void {
   const ui = tracked.get(target);
-  if (!ui || ui.state === 'idle' || ui.state === 'disabled') return;
+  if (!ui || ui.state === 'disabled') return;
+  if (ui.state === 'idle' && ui.paraphraseState === 'idle' && !isContainerVisible(target)) return;
   ui.requestToken++;
   ui.suggestions = [];
   ui.lastError = undefined;
+  clearParaphraseCache(ui);
+  ui.activeMode = 'suggestions';
   updateIndicatorState(target, 'idle');
   hideContainer(target);
 }
@@ -907,6 +1491,7 @@ function trackTarget(target: HTMLElement): void {
       browser.storage.local.set({ enabled: true }).catch((err: unknown) => {
         console.error('Failed to persist enabled state:', err);
       });
+      ui.activeMode = 'suggestions';
       void analyzeTarget(target);
       return;
     }
@@ -916,6 +1501,9 @@ function trackTarget(target: HTMLElement): void {
       hideContainer(target);
       return;
     }
+
+    // Reopening via the indicator always starts on Suggestions
+    ui.activeMode = 'suggestions';
 
     // Otherwise open the most relevant popover state
     if (ui.suggestions.length > 0) {
@@ -947,11 +1535,16 @@ function trackTarget(target: HTMLElement): void {
   resizeObserver.observe(target);
 
   tracked.set(target, {
+    idPrefix: `chitan-t${nextTargetId++}`,
     indicator,
     resizeObserver,
     suggestions: [],
     state: idleState(),
-    requestToken: 0
+    requestToken: 0,
+    activeMode: 'suggestions',
+    paraphrases: [],
+    paraphraseState: 'idle',
+    paraphraseToken: 0
   });
 
   updateIndicatorState(target, idleState());
@@ -1024,6 +1617,7 @@ browser.runtime.onMessage.addListener((rawMessage: unknown) => {
 });
 
 function applySettings(newSettings: Settings): void {
+  const modelChanged = settings.model !== newSettings.model;
   settings = {
     enabled: Boolean(newSettings.enabled),
     model: newSettings.model,
@@ -1037,15 +1631,24 @@ function applySettings(newSettings: Settings): void {
   tracked.forEach((ui, target) => {
     if (!settings.enabled) {
       ui.requestToken++;
+      clearParaphraseCache(ui);
       updateIndicatorState(target, 'disabled');
       hideContainer(target);
-    } else if (ui.suggestions.length > 0) {
+      return;
+    }
+
+    if (modelChanged) {
+      clearParaphraseCache(ui);
+    }
+
+    if (ui.suggestions.length > 0) {
       updateIndicatorState(target, 'success', formatSuggestionCount(ui.suggestions.length), ui.suggestions.length);
-      if (isContainerVisible(target)) {
-        renderSuggestionsPopover(target, ui.suggestions);
-      }
-    } else {
+    } else if (ui.state === 'disabled') {
       updateIndicatorState(target, idleState());
+    }
+
+    if (isContainerVisible(target)) {
+      renderActiveMode(target, false);
     }
   });
 }

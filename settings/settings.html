@@ -33,7 +33,35 @@
       </div>
     </header>
 
-    <section class="api-keys" aria-label="LLM Provider API Keys">
+    <section class="settings-section" aria-labelledby="writing-section-heading">
+      <h2 id="writing-section-heading" class="section-eyebrow">Writing</h2>
+
+      <article class="preference-card">
+        <div class="preference-copy">
+          <span id="paraphrases-label" class="preference-name">Paraphrases</span>
+          <p id="paraphrases-helper" class="preference-helper">How many paraphrases to generate (default: 3).</p>
+        </div>
+
+        <div
+          id="paraphrases-group"
+          class="segmented-control"
+          role="radiogroup"
+          aria-labelledby="paraphrases-label"
+          aria-describedby="paraphrases-helper"
+        >
+          <button type="button" class="segmented-option" role="radio" data-paraphrases="1" aria-checked="false" tabindex="-1">1</button>
+          <button type="button" class="segmented-option" role="radio" data-paraphrases="2" aria-checked="false" tabindex="-1">2</button>
+          <button type="button" class="segmented-option" role="radio" data-paraphrases="3" aria-checked="true" tabindex="0">3</button>
+          <button type="button" class="segmented-option" role="radio" data-paraphrases="4" aria-checked="false" tabindex="-1">4</button>
+          <button type="button" class="segmented-option" role="radio" data-paraphrases="5" aria-checked="false" tabindex="-1">5</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="settings-section" aria-labelledby="api-keys-section-heading">
+      <h2 id="api-keys-section-heading" class="section-eyebrow">Provider API Keys</h2>
+
+      <div class="api-keys">
       <!-- OpenAI GPT -->
       <article class="provider-card" data-provider="gpt">
         <div class="provider-header">
@@ -236,6 +264,7 @@
         </div>
         <p class="field-error" id="llama-error" role="alert" hidden></p>
       </article>
+      </div>
     </section>
 
     <footer class="actions">
@@ -252,7 +281,7 @@
         <span id="status-toast-text" class="status-toast-text"></span>
       </div>
 
-      <button type="button" id="save" class="primary-button">Save API Keys</button>
+      <button type="button" id="save" class="primary-button">Save Settings</button>
     </footer>
   </main>
 

@@ -6,7 +6,7 @@ import type {
   SuggestionsResponse,
   SuggestionTypes
 } from './types';
-import { errorMessage, getStored, MODEL_LABELS } from './types';
+import { DEFAULT_PARAPHRASES, errorMessage, getStored, MODEL_LABELS, normalizeParaphraseCount } from './types';
 
 interface ApiConfig {
   url: string;
@@ -106,6 +106,33 @@ explanation is an array of concise bullet strings explaining the changes made.
 If the text already reads well with no needed changes, return { "results": [] }.`;
 }
 
+async function getParaphraseCount(): Promise<number> {
+  try {
+    const { paraphrases } = await getStored({ paraphrases: DEFAULT_PARAPHRASES });
+    return normalizeParaphraseCount(paraphrases);
+  } catch (error) {
+    console.error('Error getting paraphrase count:', error);
+    return DEFAULT_PARAPHRASES;
+  }
+}
+
+function buildParaphrasePrompt(count: number): string {
+  const ask =
+    count === 1
+      ? 'Write one paraphrase of the text.'
+      : `Write ${count} distinct paraphrases of the text, each worded noticeably differently from the others.`;
+  return `You are an expert writing assistant. ${ask} Preserve the original meaning, language, and approximate length. Do not add new information.
+
+Format your response as a valid JSON object with the following format:
+{ "results": [
+  {
+    "improvedText": "string"
+  }
+] }
+
+improvedText is one complete paraphrase of the text.`;
+}
+
 // Global error handler for background script
 if (typeof window !== 'undefined') {
   window.onerror = (message, source, lineno, colno, error) => {
@@ -125,6 +152,7 @@ browser.runtime.onInstalled.addListener(async () => {
         model: 'gpt',
         enabled: true,
         suggestions: { ...DEFAULT_FOCUS_AREAS },
+        paraphrases: DEFAULT_PARAPHRASES,
         apiKeys: {
           gpt: '',
           claude: '',
@@ -214,7 +242,18 @@ function stripMarkdownFence(raw: string): string {
   return fenced ? fenced[1].trim() : trimmed;
 }
 
-function parseSuggestions(model: ModelId, data: unknown): Suggestion[] {
+function sanitizeSuggestion(raw: unknown): Suggestion | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const record = raw as Record<string, unknown>;
+  if (typeof record.improvedText !== 'string' || !record.improvedText.trim()) return undefined;
+  const suggestion: Suggestion = { improvedText: record.improvedText };
+  if (Array.isArray(record.explanation)) {
+    suggestion.explanation = record.explanation.filter((e): e is string => typeof e === 'string');
+  }
+  return suggestion;
+}
+
+function parseSuggestions(model: ModelId, data: unknown, limit = Infinity): Suggestion[] {
   const label = MODEL_LABELS[model];
   const content = extractContent(model, data);
   if (!content) {
@@ -224,7 +263,10 @@ function parseSuggestions(model: ModelId, data: unknown): Suggestion[] {
   try {
     const jsonContent = JSON.parse(stripMarkdownFence(content)) as { results?: unknown };
     if (Array.isArray(jsonContent.results)) {
-      return jsonContent.results as Suggestion[];
+      return jsonContent.results
+        .map(sanitizeSuggestion)
+        .filter((s): s is Suggestion => s !== undefined)
+        .slice(0, limit);
     }
     throw new Error(`Invalid JSON format from ${label} API`);
   } catch (error) {
@@ -233,14 +275,26 @@ function parseSuggestions(model: ModelId, data: unknown): Suggestion[] {
   }
 }
 
-async function requestSuggestions(model: ModelId, text: string): Promise<SuggestionsResponse> {
+type RequestMode = 'suggest' | 'paraphrase';
+
+async function requestSuggestions(
+  model: ModelId,
+  text: string,
+  mode: RequestMode = 'suggest'
+): Promise<SuggestionsResponse> {
   const apiKey = await getApiKey(model);
   if (!apiKey) {
     return { error: 'Please set up your API key in the extension settings.' };
   }
 
-  const focusAreas = await getFocusAreas();
-  const systemPrompt = buildSystemPrompt(focusAreas);
+  let systemPrompt: string;
+  let limit = Infinity;
+  if (mode === 'paraphrase') {
+    limit = await getParaphraseCount();
+    systemPrompt = buildParaphrasePrompt(limit);
+  } else {
+    systemPrompt = buildSystemPrompt(await getFocusAreas());
+  }
 
   const config = getApiConfig(model, apiKey, text, systemPrompt);
   if (!config) {
@@ -263,7 +317,7 @@ async function requestSuggestions(model: ModelId, text: string): Promise<Suggest
     throw new Error('Empty response from API');
   }
 
-  return { suggestions: parseSuggestions(model, data) };
+  return { suggestions: parseSuggestions(model, data, limit) };
 }
 
 // Handle messages from content script and popup
@@ -276,6 +330,9 @@ browser.runtime.onMessage.addListener(async (rawMessage: unknown) => {
 
       case 'requestSuggestions':
         return await requestSuggestions(message.model, message.text);
+
+      case 'requestParaphrases':
+        return await requestSuggestions(message.model, message.text, 'paraphrase');
 
       case 'openSettings':
         await browser.runtime.openOptionsPage();
