@@ -1,6 +1,6 @@
 {
   "name": "chitan",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "A writing assistant powered by various LLM models to improve your writing",
   "license": "MIT",
