@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "chitan",
+  "project_id": "c68403f6-8b3b-40ef-a558-89eefaa894e0"
+}
