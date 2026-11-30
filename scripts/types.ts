@@ -52,6 +52,17 @@ export interface RequestRewriteMessage {
   model: ModelId;
 }
 
+// Right-click "Alternatives for selection" on a word/phrase inside a suggestion
+// card. Returns drop-in replacements for `selection` at [start, end) in `sentence`.
+export interface RequestSpanAlternativesMessage {
+  type: 'requestSpanAlternatives';
+  sentence: string;
+  selection: string;
+  start: number;
+  end: number;
+  model: ModelId;
+}
+
 export interface SettingsUpdatedMessage {
   type: 'settingsUpdated';
   settings: Settings;
@@ -66,11 +77,17 @@ export type ExtensionMessage =
   | RequestSuggestionsMessage
   | RequestAlternativesMessage
   | RequestRewriteMessage
+  | RequestSpanAlternativesMessage
   | SettingsUpdatedMessage
   | OpenSettingsMessage;
 
 export interface SuggestionsResponse {
   suggestions?: Suggestion[];
+  error?: string;
+}
+
+export interface SpanAlternativesResponse {
+  alternatives?: string[];
   error?: string;
 }
 

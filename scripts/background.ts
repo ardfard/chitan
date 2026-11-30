@@ -2,6 +2,7 @@ import type {
   ApiKeys,
   ExtensionMessage,
   ModelId,
+  SpanAlternativesResponse,
   Suggestion,
   SuggestionsResponse,
   SuggestionTypes
@@ -135,6 +136,32 @@ function buildContextMessage(text: string, current: string, instruction?: string
     parts.push(`INSTRUCTION:\n"""\n${instruction}\n"""`);
   }
   return parts.join('\n\n');
+}
+
+function buildSpanAlternativesPrompt(): string {
+  return `You are an expert writing assistant. The user has a FULL SENTENCE and a SELECTED SPAN inside it (also marked between <<< and >>>). Provide 4 to 6 natural, idiomatic alternative words or short phrases that can directly replace the SELECTED SPAN in context.
+
+Rules:
+- Each alternative must be a drop-in replacement for ONLY the SELECTED SPAN (no surrounding words or quotes).
+- Match the capitalization and grammatical form needed so replacing the span directly keeps the sentence natural and grammatical.
+- Exclude the exact SELECTED SPAN itself and avoid duplicates.
+- Preserve the language and general intent of the sentence.
+
+Format your response as a valid JSON object with the following format:
+{ "alternatives": ["string"] }`;
+}
+
+function buildSpanContextMessage(sentence: string, selection: string, start: number, end: number): string {
+  const validRange =
+    Number.isInteger(start) &&
+    Number.isInteger(end) &&
+    start >= 0 &&
+    end > start &&
+    end <= sentence.length;
+  const marked = validRange
+    ? `${sentence.slice(0, start)}<<<${sentence.slice(start, end)}>>>${sentence.slice(end)}`
+    : sentence;
+  return `FULL SENTENCE:\n"""\n${marked}\n"""\n\nSELECTED SPAN:\n"""\n${selection}\n"""`;
 }
 
 // Global error handler for background script
@@ -278,12 +305,41 @@ function parseSuggestions(model: ModelId, data: unknown, limit = Infinity): Sugg
   }
 }
 
-async function requestSuggestions(
+function parseSpanAlternatives(model: ModelId, data: unknown, originalSelection: string): string[] {
+  const label = MODEL_LABELS[model];
+  const content = extractContent(model, data);
+  if (!content) {
+    throw new Error(`Invalid response format from ${label} API`);
+  }
+
+  try {
+    const jsonContent = JSON.parse(stripMarkdownFence(content)) as { alternatives?: unknown };
+    if (!Array.isArray(jsonContent.alternatives)) {
+      throw new Error(`Invalid JSON format from ${label} API`);
+    }
+
+    const seen = new Set<string>([originalSelection]);
+    const results: string[] = [];
+    for (const item of jsonContent.alternatives) {
+      if (typeof item !== 'string') continue;
+      const trimmed = item.trim();
+      if (!trimmed || seen.has(trimmed)) continue;
+      seen.add(trimmed);
+      results.push(trimmed);
+      if (results.length >= 8) break;
+    }
+    return results;
+  } catch (error) {
+    console.error(`Error parsing ${label} span alternatives response:`, error);
+    throw new Error(`Failed to parse ${label} response as JSON`);
+  }
+}
+
+async function fetchModelData(
   model: ModelId,
   userContent: string,
-  systemPrompt: string,
-  limit = Infinity
-): Promise<SuggestionsResponse> {
+  systemPrompt: string
+): Promise<{ data?: unknown; error?: string }> {
   const apiKey = await getApiKey(model);
   if (!apiKey) {
     return { error: 'Please set up your API key in the extension settings.' };
@@ -310,7 +366,38 @@ async function requestSuggestions(
     throw new Error('Empty response from API');
   }
 
+  return { data };
+}
+
+async function requestSuggestions(
+  model: ModelId,
+  userContent: string,
+  systemPrompt: string,
+  limit = Infinity
+): Promise<SuggestionsResponse> {
+  const { data, error } = await fetchModelData(model, userContent, systemPrompt);
+  if (error) return { error };
   return { suggestions: parseSuggestions(model, data, limit) };
+}
+
+async function requestSpanAlternatives(
+  model: ModelId,
+  sentence: string,
+  selection: string,
+  start: number,
+  end: number
+): Promise<SpanAlternativesResponse> {
+  const trimmedSelection = selection.trim();
+  if (!trimmedSelection) {
+    return { error: 'Please select a word or phrase first.' };
+  }
+  const { data, error } = await fetchModelData(
+    model,
+    buildSpanContextMessage(sentence, trimmedSelection, start, end),
+    buildSpanAlternativesPrompt()
+  );
+  if (error) return { error };
+  return { alternatives: parseSpanAlternatives(model, data, trimmedSelection) };
 }
 
 // Handle messages from content script and popup
@@ -348,6 +435,15 @@ browser.runtime.onMessage.addListener(async (rawMessage: unknown) => {
           1
         );
       }
+
+      case 'requestSpanAlternatives':
+        return await requestSpanAlternatives(
+          message.model,
+          message.sentence,
+          message.selection,
+          message.start,
+          message.end
+        );
 
       case 'openSettings':
         await browser.runtime.openOptionsPage();

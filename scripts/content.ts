@@ -1,4 +1,10 @@
-import type { ExtensionMessage, Settings, Suggestion, SuggestionsResponse } from './types';
+import type {
+  ExtensionMessage,
+  Settings,
+  SpanAlternativesResponse,
+  Suggestion,
+  SuggestionsResponse
+} from './types';
 import { getStored, MODEL_LABELS } from './types';
 import { debounce } from './utils';
 
@@ -37,9 +43,21 @@ type IndicatorState = 'loading' | 'success' | 'error' | 'disabled' | 'idle';
 
 type VersionOrigin = 'Original' | 'Alternative' | 'Custom rewrite';
 
+interface SpanAlternativesEntry {
+  id: string;
+  start: number;
+  end: number;
+  originalText: string;
+  alternatives: string[];
+  loading: boolean;
+  error?: string;
+  requestToken: number;
+}
+
 interface CardVersion {
   suggestion: Suggestion;
   origin: VersionOrigin;
+  spanAlternatives?: SpanAlternativesEntry[];
 }
 
 type CardRetryAction =
@@ -71,6 +89,17 @@ interface TargetUI {
 }
 
 const tracked = new Map<HTMLElement, TargetUI>();
+
+interface ActiveFloatMenu {
+  el: HTMLDivElement;
+  target: HTMLElement;
+  cardState: CardState;
+  spanId?: string;
+  onClose?: () => void;
+}
+
+let activeFloatMenu: ActiveFloatMenu | null = null;
+let spanIdCounter = 0;
 
 // Flag to ignore input events caused by applying a suggestion
 let isApplyingSuggestion = false;
@@ -404,6 +433,7 @@ function showContainer(target: HTMLElement): HTMLDivElement | undefined {
 }
 
 function hideContainer(target: HTMLElement): void {
+  closeFloatMenu(target);
   const ui = tracked.get(target);
   if (!ui) return;
   if (ui.container) {
@@ -419,6 +449,142 @@ function repositionAll(): void {
       positionContainer(target, ui.container);
     }
   });
+}
+
+// ============================================================================
+// Floating Context Menu & Span Alternatives Helpers
+// ============================================================================
+
+interface FloatMenuAnchor {
+  left: number;
+  top: number;
+  bottom: number;
+}
+
+function closeFloatMenu(forTarget?: HTMLElement): void {
+  if (!activeFloatMenu) return;
+  if (forTarget && activeFloatMenu.target !== forTarget) return;
+  const prev = activeFloatMenu;
+  activeFloatMenu = null;
+  prev.el.remove();
+  prev.onClose?.();
+}
+
+function positionFloatMenu(menuEl: HTMLDivElement, anchor: FloatMenuAnchor): void {
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const menuWidth = menuEl.offsetWidth || 216;
+  const menuHeight = menuEl.offsetHeight || 120;
+
+  const minLeft = VIEWPORT_MARGIN;
+  const maxLeft = Math.max(minLeft, viewportWidth - menuWidth - VIEWPORT_MARGIN);
+  const left = Math.max(minLeft, Math.min(anchor.left, maxLeft));
+
+  const gap = 6;
+  const spaceBelow = viewportHeight - anchor.bottom - VIEWPORT_MARGIN;
+  const spaceAbove = anchor.top - VIEWPORT_MARGIN;
+
+  let top: number;
+  if (spaceBelow < menuHeight + gap && spaceAbove > spaceBelow) {
+    top = Math.max(VIEWPORT_MARGIN, anchor.top - menuHeight - gap);
+  } else {
+    top = Math.min(anchor.bottom + gap, Math.max(VIEWPORT_MARGIN, viewportHeight - menuHeight - VIEWPORT_MARGIN));
+  }
+
+  menuEl.style.left = `${Math.round(left)}px`;
+  menuEl.style.top = `${Math.round(top)}px`;
+}
+
+function attachFloatMenuKeyboard(menuEl: HTMLDivElement): void {
+  menuEl.addEventListener('keydown', (event) => {
+    const items = Array.from(menuEl.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+    if (items.length === 0) return;
+
+    const currentIdx = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      event.stopPropagation();
+      const next = currentIdx < 0 ? 0 : (currentIdx + 1) % items.length;
+      items[next].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      event.stopPropagation();
+      const prev = currentIdx <= 0 ? items.length - 1 : currentIdx - 1;
+      items[prev].focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      event.stopPropagation();
+      items[0].focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      event.stopPropagation();
+      items[items.length - 1].focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeFloatMenu();
+    }
+  });
+}
+
+function truncateSpanLabel(text: string, maxLen = 24): string {
+  const singleLine = text.replace(/\s+/g, ' ').trim();
+  if (singleLine.length <= maxLen) return singleLine;
+  return `${singleLine.slice(0, maxLen - 1)}…`;
+}
+
+interface SelectionOffsets {
+  start: number;
+  end: number;
+  text: string;
+  rect: DOMRect;
+}
+
+function getSelectionOffsetsInElement(root: HTMLElement): SelectionOffsets | null {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+    return null;
+  }
+
+  const range = selection.getRangeAt(0);
+  if (!root.contains(range.commonAncestorContainer)) {
+    return null;
+  }
+
+  const rawText = range.toString();
+  if (!rawText.trim()) {
+    return null;
+  }
+
+  const preRange = document.createRange();
+  preRange.selectNodeContents(root);
+  preRange.setEnd(range.startContainer, range.startOffset);
+  const rawStart = preRange.toString().length;
+  const rawEnd = rawStart + rawText.length;
+
+  const leadingWs = rawText.length - rawText.trimStart().length;
+  const trailingWs = rawText.length - rawText.trimEnd().length;
+  const start = rawStart + leadingWs;
+  const end = rawEnd - trailingWs;
+  if (end <= start) {
+    return null;
+  }
+
+  const fullText = root.textContent ?? '';
+  const text = fullText.slice(start, end);
+  if (!text.trim()) {
+    return null;
+  }
+
+  let rect = range.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) {
+    const rects = range.getClientRects();
+    if (rects.length > 0) {
+      rect = rects[0];
+    }
+  }
+
+  return { start, end, text, rect };
 }
 
 // ============================================================================
@@ -477,6 +643,7 @@ function buildPopoverFrame(
   container: HTMLDivElement,
   headerOpts: PopoverHeaderOptions
 ): HTMLDivElement {
+  closeFloatMenu(target);
   const header = document.createElement('div');
   header.className = 'chitan-popover-header';
 
@@ -752,6 +919,448 @@ function createSuggestionCard(
     sendInstructionBtn.disabled = cardState.loading || !instructionInput.value.trim();
   };
 
+  const getSpanAnchorRect = (spanId: string, fallback: FloatMenuAnchor): FloatMenuAnchor => {
+    const spanEl = improvedDiv.querySelector<HTMLElement>(`.chitan-alt-span[data-span-id="${spanId}"]`);
+    if (spanEl) {
+      const rect = spanEl.getBoundingClientRect();
+      if (rect.width > 0 || rect.height > 0) {
+        return { left: rect.left, top: rect.top, bottom: rect.bottom };
+      }
+    }
+    return fallback;
+  };
+
+  const setSpanOpenClass = (spanId: string, open: boolean): void => {
+    const spanEl = improvedDiv.querySelector<HTMLElement>(`.chitan-alt-span[data-span-id="${spanId}"]`);
+    spanEl?.classList.toggle('is-open', open);
+  };
+
+  const applySpanReplacement = (
+    version: CardVersion,
+    entry: SpanAlternativesEntry,
+    replacement: string
+  ): void => {
+    const text = version.suggestion.improvedText;
+    const oldEnd = entry.end;
+    const delta = replacement.length - (oldEnd - entry.start);
+    version.suggestion.improvedText = text.slice(0, entry.start) + replacement + text.slice(oldEnd);
+    entry.end = entry.start + replacement.length;
+
+    if (version.spanAlternatives) {
+      for (const other of version.spanAlternatives) {
+        if (other !== entry && other.start >= oldEnd) {
+          other.start += delta;
+          other.end += delta;
+        }
+      }
+    }
+
+    closeFloatMenu(target);
+    cardState.syncUI?.();
+  };
+
+  const clearSpanAlternatives = (version: CardVersion, entry: SpanAlternativesEntry): void => {
+    entry.requestToken++;
+    if (version.spanAlternatives) {
+      version.spanAlternatives = version.spanAlternatives.filter((s) => s.id !== entry.id);
+    }
+    if (activeFloatMenu?.spanId === entry.id) {
+      closeFloatMenu(target);
+    }
+    cardState.syncUI?.();
+  };
+
+  const openSpanAlternativesMenu = (
+    version: CardVersion,
+    entry: SpanAlternativesEntry,
+    fallbackAnchor: FloatMenuAnchor
+  ): void => {
+    closeFloatMenu();
+
+    const menuEl = document.createElement('div');
+    menuEl.className = 'chitan-float-menu';
+    menuEl.setAttribute('role', 'menu');
+    menuEl.setAttribute('aria-label', `Alternatives for ${entry.originalText}`);
+    syncThemeClass(target, menuEl);
+
+    const header = document.createElement('div');
+    header.className = 'chitan-float-menu-header';
+    const title = document.createElement('span');
+    title.className = 'chitan-float-menu-title';
+    title.textContent = `Alternatives for "${truncateSpanLabel(entry.originalText)}"`;
+    header.appendChild(title);
+    menuEl.appendChild(header);
+
+    const currentSpanText = version.suggestion.improvedText.slice(entry.start, entry.end);
+
+    if (entry.loading) {
+      const loadingRow = document.createElement('div');
+      loadingRow.className = 'chitan-float-menu-loading';
+      loadingRow.appendChild(createSpinnerIcon(13, 'chitan-float-menu-spinner'));
+      const loadingLabel = document.createElement('span');
+      loadingLabel.textContent = 'Finding alternatives...';
+      loadingRow.appendChild(loadingLabel);
+      menuEl.appendChild(loadingRow);
+    } else if (entry.error) {
+      const errWrap = document.createElement('div');
+      errWrap.className = 'chitan-float-menu-error';
+
+      const errText = document.createElement('div');
+      errText.className = 'chitan-float-menu-error-text';
+      errText.textContent = entry.error;
+
+      const retrySpanBtn = document.createElement('button');
+      retrySpanBtn.type = 'button';
+      retrySpanBtn.className = 'chitan-float-menu-retry';
+      retrySpanBtn.textContent = 'Retry';
+      retrySpanBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        void fetchAlternativesForEntry(version, entry, fallbackAnchor);
+      });
+
+      errWrap.append(errText, retrySpanBtn);
+      menuEl.appendChild(errWrap);
+    } else if (entry.alternatives.length === 0) {
+      const emptyRow = document.createElement('div');
+      emptyRow.className = 'chitan-float-menu-status';
+      emptyRow.textContent = 'No alternatives found.';
+      menuEl.appendChild(emptyRow);
+    } else {
+      const list = document.createElement('div');
+      list.className = 'chitan-float-menu-list';
+
+      for (const option of entry.alternatives) {
+        const isCurrent = option === currentSpanText;
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = isCurrent ? 'chitan-float-menu-item is-active' : 'chitan-float-menu-item';
+        itemBtn.setAttribute('role', 'menuitem');
+        if (isCurrent) {
+          itemBtn.setAttribute('aria-current', 'true');
+        }
+
+        const label = document.createElement('span');
+        label.className = 'chitan-float-menu-item-text';
+        label.textContent = option;
+        itemBtn.appendChild(label);
+
+        if (isCurrent) {
+          const checkIcon = createCheckIcon(12);
+          checkIcon.setAttribute('class', 'chitan-float-menu-icon');
+          itemBtn.appendChild(checkIcon);
+        }
+
+        itemBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          applySpanReplacement(version, entry, option);
+        });
+
+        list.appendChild(itemBtn);
+      }
+      menuEl.appendChild(list);
+    }
+
+    const divider = document.createElement('div');
+    divider.className = 'chitan-float-menu-divider';
+    divider.setAttribute('role', 'separator');
+    menuEl.appendChild(divider);
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'chitan-float-menu-item is-clear';
+    clearBtn.setAttribute('role', 'menuitem');
+    const clearIcon = createCloseIcon(12);
+    clearIcon.setAttribute('class', 'chitan-float-menu-icon');
+    const clearLabel = document.createElement('span');
+    clearLabel.className = 'chitan-float-menu-item-text';
+    clearLabel.textContent = 'Clear alternatives';
+    clearBtn.append(clearIcon, clearLabel);
+    clearBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      clearSpanAlternatives(version, entry);
+    });
+    menuEl.appendChild(clearBtn);
+
+    attachFloatMenuKeyboard(menuEl);
+    document.body.appendChild(menuEl);
+    positionFloatMenu(menuEl, getSpanAnchorRect(entry.id, fallbackAnchor));
+    setSpanOpenClass(entry.id, true);
+
+    activeFloatMenu = {
+      el: menuEl,
+      target,
+      cardState,
+      spanId: entry.id,
+      onClose: () => {
+        setSpanOpenClass(entry.id, false);
+      }
+    };
+  };
+
+  const fetchAlternativesForEntry = async (
+    version: CardVersion,
+    entry: SpanAlternativesEntry,
+    fallbackAnchor: FloatMenuAnchor
+  ): Promise<void> => {
+    const ui = tracked.get(target);
+    if (!ui) return;
+
+    const targetToken = ui.requestToken;
+    const cardToken = cardState.requestToken;
+    const spanToken = ++entry.requestToken;
+    const sentence = version.suggestion.improvedText;
+    const selection = sentence.slice(entry.start, entry.end);
+
+    entry.loading = true;
+    entry.error = undefined;
+    cardState.syncUI?.();
+    openSpanAlternativesMenu(version, entry, fallbackAnchor);
+
+    const result = await getSpanAlternatives(sentence, selection, entry.start, entry.end);
+
+    const stillActive =
+      ui.requestToken === targetToken &&
+      cardState.requestToken === cardToken &&
+      entry.requestToken === spanToken &&
+      settings.enabled &&
+      tracked.has(target) &&
+      ui.cards.includes(cardState) &&
+      Boolean(version.spanAlternatives?.some((s) => s.id === entry.id));
+
+    if (!stillActive) return;
+
+    entry.loading = false;
+
+    if (typeof result === 'string') {
+      entry.error = result;
+    } else {
+      const currentText = version.suggestion.improvedText.slice(entry.start, entry.end);
+      const unique: string[] = [];
+      const seen = new Set<string>();
+      for (const candidate of [currentText, ...result]) {
+        const trimmed = candidate.trim();
+        if (!trimmed || seen.has(trimmed)) continue;
+        seen.add(trimmed);
+        unique.push(trimmed);
+      }
+      entry.alternatives = result.length > 0 ? unique : [];
+      entry.error = undefined;
+    }
+
+    const menuStillOpen = activeFloatMenu?.spanId === entry.id;
+    cardState.syncUI?.();
+    if (menuStillOpen && getActiveVersion() === version && isContainerVisible(target)) {
+      openSpanAlternativesMenu(version, entry, fallbackAnchor);
+    }
+  };
+
+  const startSpanAlternatives = (
+    version: CardVersion,
+    sel: SelectionOffsets
+  ): void => {
+    window.getSelection()?.removeAllRanges();
+    version.spanAlternatives ??= [];
+
+    // Remove any existing overlapping span entries so ranges stay strictly disjoint
+    const remaining: SpanAlternativesEntry[] = [];
+    for (const existing of version.spanAlternatives) {
+      const overlaps = !(existing.end <= sel.start || existing.start >= sel.end);
+      if (overlaps) {
+        existing.requestToken++;
+      } else {
+        remaining.push(existing);
+      }
+    }
+
+    const entry: SpanAlternativesEntry = {
+      id: `chitan-span-${++spanIdCounter}`,
+      start: sel.start,
+      end: sel.end,
+      originalText: sel.text,
+      alternatives: [],
+      loading: true,
+      requestToken: 0
+    };
+    remaining.push(entry);
+    remaining.sort((a, b) => a.start - b.start);
+    version.spanAlternatives = remaining;
+
+    const anchor: FloatMenuAnchor = {
+      left: sel.rect.left,
+      top: sel.rect.top,
+      bottom: sel.rect.bottom
+    };
+    void fetchAlternativesForEntry(version, entry, anchor);
+  };
+
+  const openSelectionContextMenu = (
+    version: CardVersion,
+    sel: SelectionOffsets,
+    pointerAnchor: FloatMenuAnchor
+  ): void => {
+    closeFloatMenu();
+
+    const menuEl = document.createElement('div');
+    menuEl.className = 'chitan-float-menu chitan-float-menu--context';
+    menuEl.setAttribute('role', 'menu');
+    menuEl.setAttribute('aria-label', 'Selection actions');
+    syncThemeClass(target, menuEl);
+
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = 'chitan-float-menu-item is-context-action';
+    actionBtn.setAttribute('role', 'menuitem');
+
+    const icon = createSparklesIcon(13);
+    icon.setAttribute('class', 'chitan-float-menu-icon');
+    const label = document.createElement('span');
+    label.className = 'chitan-float-menu-item-text';
+    label.textContent = 'Alternatives for selection';
+    actionBtn.append(icon, label);
+
+    actionBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      startSpanAlternatives(version, sel);
+    });
+
+    menuEl.appendChild(actionBtn);
+    attachFloatMenuKeyboard(menuEl);
+    document.body.appendChild(menuEl);
+    positionFloatMenu(menuEl, pointerAnchor);
+
+    activeFloatMenu = {
+      el: menuEl,
+      target,
+      cardState
+    };
+  };
+
+  const renderImprovedText = (version: CardVersion): void => {
+    const text = version.suggestion.improvedText;
+    const spans = version.spanAlternatives;
+    if (!spans || spans.length === 0) {
+      improvedDiv.textContent = text;
+      return;
+    }
+
+    const sorted = [...spans]
+      .filter((s) => s.start >= 0 && s.end > s.start && s.end <= text.length)
+      .sort((a, b) => a.start - b.start);
+
+    const frag = document.createDocumentFragment();
+    let cursor = 0;
+
+    for (const entry of sorted) {
+      if (entry.start < cursor) continue;
+      if (entry.start > cursor) {
+        frag.appendChild(document.createTextNode(text.slice(cursor, entry.start)));
+      }
+
+      const spanEl = document.createElement('span');
+      spanEl.className = 'chitan-alt-span';
+      if (entry.loading) spanEl.classList.add('is-loading');
+      if (entry.error) spanEl.classList.add('is-error');
+      if (activeFloatMenu?.spanId === entry.id) spanEl.classList.add('is-open');
+      spanEl.dataset.spanId = entry.id;
+      spanEl.setAttribute('role', 'button');
+      spanEl.setAttribute('tabindex', '0');
+      spanEl.setAttribute('aria-haspopup', 'menu');
+      spanEl.setAttribute('title', 'Click or right-click for alternatives');
+      spanEl.textContent = text.slice(entry.start, entry.end);
+
+      spanEl.addEventListener('click', (event) => {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && improvedDiv.contains(sel.anchorNode)) {
+          return;
+        }
+        event.stopPropagation();
+        if (activeFloatMenu?.spanId === entry.id) {
+          closeFloatMenu(target);
+          return;
+        }
+        const rect = spanEl.getBoundingClientRect();
+        openSpanAlternativesMenu(version, entry, {
+          left: rect.left,
+          top: rect.top,
+          bottom: rect.bottom
+        });
+      });
+
+      spanEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.stopPropagation();
+          const rect = spanEl.getBoundingClientRect();
+          openSpanAlternativesMenu(version, entry, {
+            left: rect.left,
+            top: rect.top,
+            bottom: rect.bottom
+          });
+        }
+      });
+
+      frag.appendChild(spanEl);
+      cursor = entry.end;
+    }
+
+    if (cursor < text.length) {
+      frag.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+
+    improvedDiv.replaceChildren(frag);
+  };
+
+  improvedDiv.addEventListener('contextmenu', (event) => {
+    if (cardState.loading) return;
+    const version = getActiveVersion();
+    const sel = getSelectionOffsetsInElement(improvedDiv);
+
+    if (sel) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const exactEntry = version.spanAlternatives?.find(
+        (s) => s.start === sel.start && s.end === sel.end
+      );
+      if (exactEntry) {
+        window.getSelection()?.removeAllRanges();
+        openSpanAlternativesMenu(version, exactEntry, {
+          left: sel.rect.left,
+          top: sel.rect.top,
+          bottom: sel.rect.bottom
+        });
+        return;
+      }
+
+      openSelectionContextMenu(version, sel, {
+        left: event.clientX,
+        top: event.clientY - 4,
+        bottom: event.clientY + 4
+      });
+      return;
+    }
+
+    const eventEl = event.target instanceof Element ? event.target : null;
+    const spanEl = eventEl?.closest<HTMLElement>('.chitan-alt-span');
+    if (spanEl && improvedDiv.contains(spanEl)) {
+      const spanId = spanEl.dataset.spanId;
+      const entry = version.spanAlternatives?.find((s) => s.id === spanId);
+      if (entry) {
+        event.preventDefault();
+        event.stopPropagation();
+        const rect = spanEl.getBoundingClientRect();
+        openSpanAlternativesMenu(version, entry, {
+          left: rect.left,
+          top: rect.top,
+          bottom: rect.bottom
+        });
+        return;
+      }
+    }
+
+    closeFloatMenu(target);
+  });
+
   const syncCard = (): void => {
     const current = getActiveVersion();
     const total = cardState.versions.length;
@@ -791,7 +1400,7 @@ function createSuggestionCard(
       explanationList.replaceChildren();
     } else {
       improvedDiv.classList.remove('is-loading');
-      improvedDiv.textContent = current.suggestion.improvedText;
+      renderImprovedText(current);
 
       explanationList.replaceChildren();
       const bullets = Array.isArray(current.suggestion.explanation)
@@ -858,6 +1467,7 @@ function createSuggestionCard(
     const ui = tracked.get(target);
     if (!ui || cardState.loading) return;
 
+    closeFloatMenu(target);
     const targetToken = ui.requestToken;
     const cardToken = ++cardState.requestToken;
     const currentText = getActiveVersion().suggestion.improvedText;
@@ -905,6 +1515,7 @@ function createSuggestionCard(
     const ui = tracked.get(target);
     if (!ui || cardState.loading) return;
 
+    closeFloatMenu(target);
     const targetToken = ui.requestToken;
     const cardToken = ++cardState.requestToken;
     const currentText = getActiveVersion().suggestion.improvedText;
@@ -950,6 +1561,7 @@ function createSuggestionCard(
   prevBtn.addEventListener('click', (event) => {
     event.stopPropagation();
     if (cardState.loading || cardState.activeIndex <= 0) return;
+    closeFloatMenu(target);
     cardState.activeIndex -= 1;
     cardState.syncUI?.();
   });
@@ -957,6 +1569,7 @@ function createSuggestionCard(
   nextBtn.addEventListener('click', (event) => {
     event.stopPropagation();
     if (cardState.loading || cardState.activeIndex >= cardState.versions.length - 1) return;
+    closeFloatMenu(target);
     cardState.activeIndex += 1;
     cardState.syncUI?.();
   });
@@ -965,6 +1578,7 @@ function createSuggestionCard(
   applyBtn.addEventListener('click', (event) => {
     event.stopPropagation();
     if (cardState.loading) return;
+    closeFloatMenu(target);
     const textToApply = getActiveVersion().suggestion.improvedText;
 
     isApplyingSuggestion = true;
@@ -1106,6 +1720,7 @@ function createSuggestionCard(
     const ui = tracked.get(target);
     if (!ui) return;
 
+    closeFloatMenu(target);
     cardState.requestToken++;
     cardState.syncUI = undefined;
     const index = ui.cards.indexOf(cardState);
@@ -1322,6 +1937,39 @@ async function getRewrite(
   );
 }
 
+async function getSpanAlternatives(
+  sentence: string,
+  selection: string,
+  start: number,
+  end: number
+): Promise<string[] | string> {
+  try {
+    const message: ExtensionMessage = {
+      type: 'requestSpanAlternatives',
+      sentence,
+      selection,
+      start,
+      end,
+      model: settings.model
+    };
+    const response = (await browser.runtime.sendMessage(message)) as
+      | SpanAlternativesResponse
+      | undefined;
+
+    if (!response) {
+      throw new Error('No response from background script');
+    }
+    if (response.error) {
+      throw new Error(response.error);
+    }
+
+    return response.alternatives ?? [];
+  } catch (error) {
+    console.error('Error in requestSpanAlternatives:', error);
+    return (error instanceof Error && error.message) || 'Failed to get alternatives';
+  }
+}
+
 function idleState(): IndicatorState {
   if (!settings.enabled) return 'disabled';
   return 'idle';
@@ -1489,6 +2137,7 @@ function trackTarget(target: HTMLElement): void {
 }
 
 function cleanupTarget(target: HTMLElement): void {
+  closeFloatMenu(target);
   const ui = tracked.get(target);
   if (!ui) return;
   ui.requestToken++;
@@ -1625,9 +2274,14 @@ function init(): void {
       true
     );
 
-    // Close popover on Escape
+    // Close floating menu first, then popover on Escape
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
+      if (activeFloatMenu) {
+        event.preventDefault();
+        closeFloatMenu();
+        return;
+      }
       tracked.forEach((_ui, target) => {
         if (isContainerVisible(target)) {
           hideContainer(target);
@@ -1635,12 +2289,27 @@ function init(): void {
       });
     });
 
-    // Close popover when clicking outside input, indicator, and popover
+    // Close floating menu / popover when clicking outside
     document.addEventListener(
       'mousedown',
       (event) => {
         const eventTarget = event.target;
         if (!(eventTarget instanceof Node)) return;
+
+        const clickedInFloatMenu = Boolean(activeFloatMenu?.el.contains(eventTarget));
+        if (activeFloatMenu && !clickedInFloatMenu) {
+          const clickedSpan =
+            eventTarget instanceof Element
+              ? eventTarget.closest<HTMLElement>('.chitan-alt-span')
+              : null;
+          if (!(event.button === 0 && clickedSpan && clickedSpan.dataset.spanId === activeFloatMenu.spanId)) {
+            closeFloatMenu();
+          }
+        }
+
+        if (clickedInFloatMenu) {
+          return;
+        }
 
         tracked.forEach((ui, target) => {
           if (!ui.container || ui.container.style.display === 'none') return;
@@ -1658,8 +2327,23 @@ function init(): void {
     );
 
     const reposition = debounce(repositionAll, 80);
-    document.addEventListener('scroll', reposition, true);
-    window.addEventListener('resize', reposition);
+    document.addEventListener(
+      'scroll',
+      (event) => {
+        if (activeFloatMenu) {
+          const scrollTarget = event.target;
+          if (!(scrollTarget instanceof Node) || !activeFloatMenu.el.contains(scrollTarget)) {
+            closeFloatMenu();
+          }
+        }
+        reposition();
+      },
+      true
+    );
+    window.addEventListener('resize', () => {
+      closeFloatMenu();
+      reposition();
+    });
 
     void loadSettings();
   } catch (error) {
@@ -1675,7 +2359,7 @@ function isValidInputElement(element: HTMLElement | null): element is HTMLElemen
   if (!element) return false;
 
   // Ignore our own UI
-  if (element.closest('.llm-suggestion-container, .llm-textarea-indicator')) return false;
+  if (element.closest('.llm-suggestion-container, .llm-textarea-indicator, .chitan-float-menu')) return false;
 
   if (
     element instanceof HTMLTextAreaElement ||

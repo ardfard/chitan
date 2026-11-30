@@ -5,10 +5,13 @@
 
 .llm-suggestion-container,
 .llm-textarea-indicator,
+.chitan-float-menu,
 .chitan-light.llm-suggestion-container,
 .chitan-light.llm-textarea-indicator,
+.chitan-light.chitan-float-menu,
 .chitan-light .llm-suggestion-container,
-.chitan-light .llm-textarea-indicator {
+.chitan-light .llm-textarea-indicator,
+.chitan-light .chitan-float-menu {
   --chitan-canvas: #FAF9F6;
   --chitan-surface: #FFFFFF;
   --chitan-subtle: #F3F1EC;
@@ -41,7 +44,8 @@
 
 @media (prefers-color-scheme: dark) {
   .llm-suggestion-container:not(.chitan-light),
-  .llm-textarea-indicator:not(.chitan-light) {
+  .llm-textarea-indicator:not(.chitan-light),
+  .chitan-float-menu:not(.chitan-light) {
     --chitan-canvas: #141413;
     --chitan-surface: #1C1B19;
     --chitan-subtle: #252420;
@@ -73,8 +77,10 @@
 
 .chitan-dark.llm-suggestion-container,
 .chitan-dark.llm-textarea-indicator,
+.chitan-dark.chitan-float-menu,
 .chitan-dark .llm-suggestion-container,
-.chitan-dark .llm-textarea-indicator {
+.chitan-dark .llm-textarea-indicator,
+.chitan-dark .chitan-float-menu {
   --chitan-canvas: #141413;
   --chitan-surface: #1C1B19;
   --chitan-subtle: #252420;
@@ -108,7 +114,8 @@
    ========================================================================== */
 
 .llm-suggestion-container,
-.llm-textarea-indicator {
+.llm-textarea-indicator,
+.chitan-float-menu {
   font-family: var(--chitan-font-sans);
   box-sizing: border-box;
   letter-spacing: normal;
@@ -127,7 +134,10 @@
 .llm-suggestion-container *::after,
 .llm-textarea-indicator *,
 .llm-textarea-indicator *::before,
-.llm-textarea-indicator *::after {
+.llm-textarea-indicator *::after,
+.chitan-float-menu *,
+.chitan-float-menu *::before,
+.chitan-float-menu *::after {
   box-sizing: border-box;
 }
 
@@ -137,7 +147,10 @@
 .llm-suggestion-container li,
 .llm-suggestion-container div,
 .llm-suggestion-container span,
-.llm-suggestion-container p {
+.llm-suggestion-container p,
+.chitan-float-menu button,
+.chitan-float-menu div,
+.chitan-float-menu span {
   font-family: var(--chitan-font-sans);
   letter-spacing: normal;
   text-transform: none;
@@ -159,11 +172,13 @@
   color: var(--chitan-ink-primary);
 }
 
-.llm-suggestion-container [hidden] {
+.llm-suggestion-container [hidden],
+.chitan-float-menu [hidden] {
   display: none !important;
 }
 
-.llm-suggestion-container button {
+.llm-suggestion-container button,
+.chitan-float-menu button {
   appearance: none;
   -webkit-appearance: none;
   font-style: normal;
@@ -172,7 +187,8 @@
 }
 
 .llm-suggestion-container svg,
-.llm-textarea-indicator svg {
+.llm-textarea-indicator svg,
+.chitan-float-menu svg {
   display: block;
   flex-shrink: 0;
 }
@@ -619,6 +635,45 @@
 .llm-suggestion-container .suggestion-item:first-child .improved-text {
   background: var(--chitan-first-quote-bg);
   border-color: var(--chitan-accent-border);
+}
+
+/* Underlined Span with Alternatives (Variant A — Warm Amber Squiggle) */
+.llm-suggestion-container .improved-text .chitan-alt-span {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+  margin: 0 -1px;
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--chitan-warn);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.llm-suggestion-container .improved-text .chitan-alt-span:hover,
+.llm-suggestion-container .improved-text .chitan-alt-span.is-open {
+  background: var(--chitan-warn-tint);
+}
+
+.llm-suggestion-container .improved-text .chitan-alt-span:focus-visible {
+  outline: 2px solid var(--chitan-accent);
+  outline-offset: 1px;
+  background: var(--chitan-warn-tint);
+}
+
+.llm-suggestion-container .improved-text .chitan-alt-span.is-loading {
+  background: var(--chitan-warn-tint);
+  text-decoration-style: dotted;
+  opacity: 0.85;
+}
+
+.llm-suggestion-container .improved-text .chitan-alt-span.is-error {
+  text-decoration-color: var(--chitan-error);
 }
 
 .llm-suggestion-container .explanation-list {
@@ -1222,6 +1277,206 @@
 }
 
 /* ==========================================================================
+   Floating Context Menu & Selection Alternatives Popover (Variant A)
+   ========================================================================== */
+
+.chitan-float-menu {
+  position: fixed;
+  z-index: 2147483645;
+  min-width: 196px;
+  max-width: min(272px, calc(100vw - 24px));
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-border-strong);
+  box-shadow: var(--chitan-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: chitan-popover-in 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chitan-float-menu--context {
+  border-radius: 8px;
+  min-width: 184px;
+}
+
+.chitan-float-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px 4px;
+}
+
+.chitan-float-menu-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chitan-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chitan-float-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chitan-float-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--chitan-ink-primary);
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.chitan-float-menu-item:hover,
+.chitan-float-menu-item:focus-visible {
+  background: var(--chitan-subtle);
+  outline: none;
+}
+
+.chitan-float-menu-item.is-context-action {
+  justify-content: flex-start;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.chitan-float-menu-item.is-context-action:hover,
+.chitan-float-menu-item.is-context-action:focus-visible {
+  background: var(--chitan-accent-tint);
+  color: var(--chitan-ink-primary);
+}
+
+.chitan-float-menu-item.is-context-action .chitan-float-menu-icon {
+  color: var(--chitan-accent);
+}
+
+.chitan-float-menu-item.is-active {
+  background: var(--chitan-accent-tint);
+  color: var(--chitan-accent);
+  font-weight: 600;
+}
+
+.chitan-float-menu-item.is-active:hover,
+.chitan-float-menu-item.is-active:focus-visible {
+  background: var(--chitan-accent-tint);
+}
+
+.chitan-float-menu-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.chitan-float-menu-icon {
+  flex-shrink: 0;
+  color: var(--chitan-ink-muted);
+}
+
+.chitan-float-menu-item.is-active .chitan-float-menu-icon {
+  color: var(--chitan-accent);
+}
+
+.chitan-float-menu-divider {
+  height: 1px;
+  width: 100%;
+  margin: 2px 0;
+  background: var(--chitan-border);
+}
+
+.chitan-float-menu-item.is-clear {
+  justify-content: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--chitan-ink-secondary);
+}
+
+.chitan-float-menu-item.is-clear:hover,
+.chitan-float-menu-item.is-clear:focus-visible {
+  background: var(--chitan-error-tint);
+  color: var(--chitan-error);
+}
+
+.chitan-float-menu-item.is-clear:hover .chitan-float-menu-icon,
+.chitan-float-menu-item.is-clear:focus-visible .chitan-float-menu-icon {
+  color: var(--chitan-error);
+}
+
+.chitan-float-menu-loading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--chitan-accent);
+}
+
+.chitan-float-menu-spinner {
+  width: 13px;
+  height: 13px;
+  color: var(--chitan-accent);
+  animation: chitan-spin 0.9s linear infinite;
+}
+
+.chitan-float-menu-status {
+  padding: 7px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--chitan-ink-muted);
+}
+
+.chitan-float-menu-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.chitan-float-menu-error-text {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--chitan-error);
+  word-break: break-word;
+}
+
+.chitan-float-menu-retry {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--chitan-surface);
+  border: 1px solid var(--chitan-error-border);
+  color: var(--chitan-error);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.chitan-float-menu-retry:hover,
+.chitan-float-menu-retry:focus-visible {
+  background: var(--chitan-error-tint);
+  border-color: var(--chitan-error);
+  outline: none;
+}
+
+/* ==========================================================================
    Keyframes & Reduced Motion
    ========================================================================== */
 
@@ -1257,6 +1512,8 @@
 @media (prefers-reduced-motion: reduce) {
   .llm-suggestion-container,
   .llm-textarea-indicator,
+  .chitan-float-menu,
+  .llm-suggestion-container .improved-text .chitan-alt-span,
   .llm-textarea-indicator[data-tooltip]::before,
   .llm-textarea-indicator[data-tooltip]::after,
   .llm-suggestion-container .chitan-icon-action-btn[data-tooltip]::before,
