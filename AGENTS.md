@@ -57,7 +57,7 @@ Unlisted AMO signing is instant and needs no review. Credentials live in
 # 2. keep data_collection_permissions current; AMO rejects submissions without it
 # 3. build + sign
 ./build.sh
-python3 ~/.hermes/skills/web/firefox-extension-marionette-install/scripts/amo_sign.py \
+python3 tools/amo_sign.py \
   dist/chitan.xpi --channel=unlisted --out=dist/chitan-signed.xpi
 # 4. install permanently (omit "temporary"); lands in <profile>/extensions/
 #    as location: app-profile, then restart Firefox for it to become active
