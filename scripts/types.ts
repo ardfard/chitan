@@ -19,18 +19,6 @@ export interface Suggestion {
   explanation?: string[];
 }
 
-// Number of alternatives returned per "Suggest alternatives" click
-// (stored in browser.storage.local under the key `paraphrases`)
-export const MIN_PARAPHRASES = 1;
-export const MAX_PARAPHRASES = 5;
-export const DEFAULT_PARAPHRASES = 3;
-
-export function normalizeParaphraseCount(value: unknown): number {
-  const n = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(n)) return DEFAULT_PARAPHRASES;
-  return Math.min(MAX_PARAPHRASES, Math.max(MIN_PARAPHRASES, Math.round(n)));
-}
-
 export interface GetApiKeyMessage {
   type: 'getApiKey';
   model: ModelId;
@@ -42,9 +30,9 @@ export interface RequestSuggestionsMessage {
   model: ModelId;
 }
 
-// "Suggest alternatives" on a suggestion card. Rewrites `text` (the original
-// field text) into N alternatives that differ from `current` (the version shown
-// on the card). Returns SuggestionsResponse with up to N suggestions.
+// "Suggest alternative" on a suggestion card. Rewrites `text` (the original
+// field text) into one alternative that differs from `current` (the version
+// shown on the card). Returns SuggestionsResponse with one suggestion.
 export interface RequestAlternativesMessage {
   type: 'requestAlternatives';
   text: string;

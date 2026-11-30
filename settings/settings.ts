@@ -1,12 +1,5 @@
 import type { ApiKeys, ModelId } from '../scripts/types';
-import {
-  DEFAULT_PARAPHRASES,
-  errorMessage,
-  isModelId,
-  MAX_PARAPHRASES,
-  MIN_PARAPHRASES,
-  normalizeParaphraseCount
-} from '../scripts/types';
+import { errorMessage, isModelId } from '../scripts/types';
 
 // Global error handlers
 window.addEventListener('error', (event) => {
@@ -153,20 +146,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     const apiKeyInputs = document.querySelectorAll<HTMLInputElement>('.api-key-input');
     const showHideButtons = document.querySelectorAll<HTMLButtonElement>('.show-hide-btn');
-    const paraphraseButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('.segmented-option[data-paraphrases]')
-    );
     const saveButton = document.getElementById('save') as HTMLButtonElement | null;
     const statusToast = document.getElementById('status-toast');
     const statusToastText = document.getElementById('status-toast-text');
 
-    if (
-      !apiKeyInputs.length ||
-      !paraphraseButtons.length ||
-      !saveButton ||
-      !statusToast ||
-      !statusToastText
-    ) {
+    if (!apiKeyInputs.length || !saveButton || !statusToast || !statusToastText) {
       throw new Error('Failed to initialize UI elements');
     }
 
@@ -219,38 +203,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     });
 
-    // Load saved settings safely (defaults cleanly on fresh install)
-    const stored = (await browser.storage.local.get(['apiKeys', 'paraphrases']).catch((error: unknown) => {
-      throw new Error(`Failed to load settings: ${errorMessage(error)}`);
-    })) as { apiKeys?: unknown; paraphrases?: unknown };
+    // Load saved API keys safely (defaults cleanly on fresh install)
+    const stored = (await browser.storage.local.get('apiKeys').catch((error: unknown) => {
+      throw new Error(`Failed to load API keys: ${errorMessage(error)}`);
+    })) as { apiKeys?: unknown };
 
     const apiKeys = normalizeStoredApiKeys(stored?.apiKeys);
-    let selectedParaphrases = normalizeParaphraseCount(stored?.paraphrases ?? DEFAULT_PARAPHRASES);
-
-    const syncParaphrasesUI = (moveFocus: boolean): void => {
-      for (const button of paraphraseButtons) {
-        const value = Number(button.dataset.paraphrases);
-        const isSelected = value === selectedParaphrases;
-        button.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-        button.tabIndex = isSelected ? 0 : -1;
-        if (isSelected && moveFocus) {
-          button.focus();
-        }
-      }
-    };
-
-    const setParaphrases = (nextValue: number, moveFocus: boolean): void => {
-      const normalized = normalizeParaphraseCount(nextValue);
-      if (normalized !== selectedParaphrases) {
-        selectedParaphrases = normalized;
-        if (statusToast.dataset.state === 'success') {
-          clearToast();
-        }
-      }
-      syncParaphrasesUI(moveFocus);
-    };
-
-    syncParaphrasesUI(false);
 
     // Apply saved keys and sync UI badges
     for (const field of fields) {
@@ -294,48 +252,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       saveButton.disabled = true;
 
       try {
-        await browser.storage.local
-          .set({ apiKeys: newApiKeys, paraphrases: selectedParaphrases })
-          .catch((error: unknown) => {
-            throw new Error(`Failed to save settings: ${errorMessage(error)}`);
-          });
+        await browser.storage.local.set({ apiKeys: newApiKeys }).catch((error: unknown) => {
+          throw new Error(`Failed to save API keys: ${errorMessage(error)}`);
+        });
 
-        showToast('success', 'Settings saved locally', 3500);
+        showToast('success', 'API keys saved locally', 3500);
       } catch (error) {
-        console.error('Error saving settings:', error);
+        console.error('Error saving API keys:', error);
         showToast('error', errorMessage(error));
       } finally {
         isSaving = false;
         saveButton.disabled = false;
       }
     };
-
-    // Wire Paraphrases segmented radio control (click + keyboard navigation)
-    for (const button of paraphraseButtons) {
-      const optionValue = Number(button.dataset.paraphrases);
-
-      button.addEventListener('click', () => {
-        setParaphrases(optionValue, false);
-      });
-
-      button.addEventListener('keydown', (event) => {
-        let nextValue: number | null = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          nextValue = selectedParaphrases >= MAX_PARAPHRASES ? MIN_PARAPHRASES : selectedParaphrases + 1;
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          nextValue = selectedParaphrases <= MIN_PARAPHRASES ? MAX_PARAPHRASES : selectedParaphrases - 1;
-        } else if (event.key === 'Home') {
-          nextValue = MIN_PARAPHRASES;
-        } else if (event.key === 'End') {
-          nextValue = MAX_PARAPHRASES;
-        }
-
-        if (nextValue !== null) {
-          event.preventDefault();
-          setParaphrases(nextValue, true);
-        }
-      });
-    }
 
     // Wire live input, blur, and clear button events
     for (const field of fields) {

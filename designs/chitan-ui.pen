@@ -2639,708 +2639,488 @@
         },
         {
           "type": "frame",
-          "id": "N8hKd",
-          "name": "Writing Preferences Section",
+          "id": "p727i",
+          "name": "Provider Cards Stack",
           "width": "fill_container",
           "layout": "vertical",
-          "gap": 8,
+          "gap": 12,
           "children": [
             {
-              "type": "text",
-              "id": "vXpGR",
-              "name": "Writing Eyebrow",
-              "fill": "$ink-muted",
-              "content": "WRITING",
-              "fontFamily": "Inter",
-              "fontSize": 11,
-              "fontWeight": "600",
-              "letterSpacing": 0.8
-            },
-            {
               "type": "frame",
-              "id": "WxIhn",
-              "name": "Alternatives Card",
+              "id": "tcO1F",
+              "name": "OpenAI GPT Card",
               "width": "fill_container",
               "fill": "$bg-surface",
               "cornerRadius": 10,
               "stroke": "$border-hairline",
               "strokeWidth": 1,
-              "gap": 16,
+              "layout": "vertical",
+              "gap": 10,
               "padding": 16,
-              "justifyContent": "space_between",
-              "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "jZ3au",
-                  "name": "Alternatives Copy",
+                  "id": "OjZcX",
+                  "name": "OpenAI GPT Header",
                   "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 3,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "jsOPw",
-                      "name": "Alternatives Label",
-                      "fill": "$ink-primary",
-                      "content": "Alternatives",
-                      "fontFamily": "Inter",
-                      "fontSize": 14,
-                      "fontWeight": "600"
+                      "type": "frame",
+                      "id": "JQ9Tw",
+                      "name": "OpenAI GPT Title Group",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aNanc",
+                          "name": "OpenAI GPT Name",
+                          "fill": "$ink-primary",
+                          "content": "OpenAI GPT",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "kf0sO",
+                          "name": "OpenAI GPT Model",
+                          "fill": "$ink-muted",
+                          "content": "gpt-3.5-turbo / gpt-4o-mini",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
                     },
                     {
-                      "type": "text",
-                      "id": "q5cPex",
-                      "name": "Alternatives Helper",
-                      "fill": "$ink-secondary",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "How many alternatives to suggest per click (default: 3).",
-                      "lineHeight": 1.4,
-                      "fontFamily": "Inter",
-                      "fontSize": 12.5,
-                      "fontWeight": "normal"
+                      "id": "HRtyI",
+                      "type": "ref",
+                      "ref": "HIep1",
+                      "name": "OpenAI GPT Status Badge",
+                      "fill": "$accent-tint",
+                      "stroke": "$accent-border",
+                      "descendants": {
+                        "fHIhS": {
+                          "fill": "$accent"
+                        },
+                        "u31gRq": {
+                          "content": "Configured",
+                          "fill": "$accent"
+                        }
+                      }
                     }
                   ]
                 },
                 {
                   "type": "frame",
-                  "id": "nnQHg",
-                  "name": "Alternatives Segmented Control",
+                  "id": "G5sfD",
+                  "name": "OpenAI GPT Key Input",
+                  "width": "fill_container",
                   "fill": "$bg-canvas",
                   "cornerRadius": 8,
                   "stroke": "$border-hairline",
                   "strokeWidth": 1,
-                  "gap": 2,
-                  "padding": 3,
+                  "padding": [
+                    9,
+                    12
+                  ],
+                  "justifyContent": "space_between",
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "ixV5i",
-                      "name": "Alternative Option 1",
-                      "width": 34,
-                      "height": 30,
-                      "fill": "#00000000",
-                      "cornerRadius": 6,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "VVtaW",
-                          "name": "Option 1 Text",
-                          "fill": "$ink-secondary",
-                          "content": "1",
-                          "fontFamily": "Inter",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
+                      "type": "text",
+                      "id": "MIDyj",
+                      "name": "OpenAI GPT Input Value",
+                      "fill": "$ink-primary",
+                      "content": "sk-proj-••••••••••••••••••••4f9a",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "frame",
-                      "id": "G4mwJ",
-                      "name": "Alternative Option 2",
-                      "width": 34,
-                      "height": 30,
-                      "fill": "#00000000",
-                      "cornerRadius": 6,
-                      "justifyContent": "center",
+                      "id": "vHiXM",
+                      "name": "OpenAI GPT Input Actions",
+                      "gap": 10,
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "text",
-                          "id": "IUym5",
-                          "name": "Option 2 Text",
-                          "fill": "$ink-secondary",
-                          "content": "2",
-                          "fontFamily": "Inter",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "O2C9lr",
-                      "name": "Alternative Option 3",
-                      "width": 34,
-                      "height": 30,
-                      "fill": "$accent",
-                      "cornerRadius": 6,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
+                          "type": "icon",
+                          "id": "NpI5y",
+                          "name": "eye Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "eye",
+                          "library": "lucide",
+                          "fill": "$ink-muted"
+                        },
                         {
-                          "type": "text",
-                          "id": "z15QQ",
-                          "name": "Option 3 Text",
-                          "fill": "#FFFFFF",
-                          "content": "3",
-                          "fontFamily": "Inter",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "f2nj4q",
-                      "name": "Alternative Option 4",
-                      "width": 34,
-                      "height": 30,
-                      "fill": "#00000000",
-                      "cornerRadius": 6,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "fyHXv",
-                          "name": "Option 4 Text",
-                          "fill": "$ink-secondary",
-                          "content": "4",
-                          "fontFamily": "Inter",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "qVzjZ",
-                      "name": "Alternative Option 5",
-                      "width": 34,
-                      "height": 30,
-                      "fill": "#00000000",
-                      "cornerRadius": 6,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "bTe7q",
-                          "name": "Option 5 Text",
-                          "fill": "$ink-secondary",
-                          "content": "5",
-                          "fontFamily": "Inter",
-                          "fontSize": 13,
-                          "fontWeight": "500"
+                          "type": "icon",
+                          "id": "JbwaO",
+                          "name": "x Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "$ink-muted"
                         }
                       ]
                     }
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "frame",
-          "id": "e8DTyI",
-          "name": "API Keys Section",
-          "width": "fill_container",
-          "layout": "vertical",
-          "gap": 8,
-          "children": [
-            {
-              "type": "text",
-              "id": "Xhgaq",
-              "name": "API Keys Eyebrow",
-              "fill": "$ink-muted",
-              "content": "PROVIDER API KEYS",
-              "fontFamily": "Inter",
-              "fontSize": 11,
-              "fontWeight": "600",
-              "letterSpacing": 0.8
             },
             {
               "type": "frame",
-              "id": "p727i",
-              "name": "Provider Cards Stack",
+              "id": "XM8OW",
+              "name": "Anthropic Claude Card",
               "width": "fill_container",
+              "fill": "$bg-surface",
+              "cornerRadius": 10,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
               "layout": "vertical",
-              "gap": 12,
+              "gap": 10,
+              "padding": 16,
               "children": [
                 {
                   "type": "frame",
-                  "id": "tcO1F",
-                  "name": "OpenAI GPT Card",
+                  "id": "ZJby7",
+                  "name": "Anthropic Claude Header",
                   "width": "fill_container",
-                  "fill": "$bg-surface",
-                  "cornerRadius": 10,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "layout": "vertical",
-                  "gap": 10,
-                  "padding": 16,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "OjZcX",
-                      "name": "OpenAI GPT Header",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "JQ9Tw",
-                          "name": "OpenAI GPT Title Group",
-                          "gap": 8,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "aNanc",
-                              "name": "OpenAI GPT Name",
-                              "fill": "$ink-primary",
-                              "content": "OpenAI GPT",
-                              "fontFamily": "Inter",
-                              "fontSize": 14,
-                              "fontWeight": "600"
-                            },
-                            {
-                              "type": "text",
-                              "id": "kf0sO",
-                              "name": "OpenAI GPT Model",
-                              "fill": "$ink-muted",
-                              "content": "gpt-3.5-turbo / gpt-4o-mini",
-                              "fontFamily": "Inter",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "HRtyI",
-                          "type": "ref",
-                          "ref": "HIep1",
-                          "name": "OpenAI GPT Status Badge",
-                          "fill": "$accent-tint",
-                          "stroke": "$accent-border",
-                          "descendants": {
-                            "fHIhS": {
-                              "fill": "$accent"
-                            },
-                            "u31gRq": {
-                              "content": "Configured",
-                              "fill": "$accent"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "G5sfD",
-                      "name": "OpenAI GPT Key Input",
-                      "width": "fill_container",
-                      "fill": "$bg-canvas",
-                      "cornerRadius": 8,
-                      "stroke": "$border-hairline",
-                      "strokeWidth": 1,
-                      "padding": [
-                        9,
-                        12
-                      ],
-                      "justifyContent": "space_between",
+                      "id": "hCNAw",
+                      "name": "Anthropic Claude Title Group",
+                      "gap": 8,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "text",
-                          "id": "MIDyj",
-                          "name": "OpenAI GPT Input Value",
+                          "id": "qbpwE",
+                          "name": "Anthropic Claude Name",
                           "fill": "$ink-primary",
-                          "content": "sk-proj-••••••••••••••••••••4f9a",
-                          "fontFamily": "JetBrains Mono",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "vHiXM",
-                          "name": "OpenAI GPT Input Actions",
-                          "gap": 10,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "NpI5y",
-                              "name": "eye Icon",
-                              "width": 15,
-                              "height": 15,
-                              "icon": "eye",
-                              "library": "lucide",
-                              "fill": "$ink-muted"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "JbwaO",
-                              "name": "x Icon",
-                              "width": 15,
-                              "height": 15,
-                              "icon": "x",
-                              "library": "lucide",
-                              "fill": "$ink-muted"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "XM8OW",
-                  "name": "Anthropic Claude Card",
-                  "width": "fill_container",
-                  "fill": "$bg-surface",
-                  "cornerRadius": 10,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "layout": "vertical",
-                  "gap": 10,
-                  "padding": 16,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "ZJby7",
-                      "name": "Anthropic Claude Header",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "hCNAw",
-                          "name": "Anthropic Claude Title Group",
-                          "gap": 8,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "qbpwE",
-                              "name": "Anthropic Claude Name",
-                              "fill": "$ink-primary",
-                              "content": "Anthropic Claude",
-                              "fontFamily": "Inter",
-                              "fontSize": 14,
-                              "fontWeight": "600"
-                            },
-                            {
-                              "type": "text",
-                              "id": "Ta0Tt",
-                              "name": "Anthropic Claude Model",
-                              "fill": "$ink-muted",
-                              "content": "claude-3-5-sonnet",
-                              "fontFamily": "Inter",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "iGuDM",
-                          "type": "ref",
-                          "ref": "HIep1",
-                          "name": "Anthropic Claude Status Badge",
-                          "fill": "$bg-subtle",
-                          "stroke": "$border-hairline",
-                          "descendants": {
-                            "fHIhS": {
-                              "fill": "$ink-muted"
-                            },
-                            "u31gRq": {
-                              "content": "Not set",
-                              "fill": "$ink-muted"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "m0L0G",
-                      "name": "Anthropic Claude Key Input",
-                      "width": "fill_container",
-                      "fill": "$bg-canvas",
-                      "cornerRadius": 8,
-                      "stroke": "$border-hairline",
-                      "strokeWidth": 1,
-                      "padding": [
-                        9,
-                        12
-                      ],
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "TqKxb",
-                          "name": "Anthropic Claude Input Value",
-                          "fill": "$ink-muted",
-                          "content": "sk-ant-api03-...",
-                          "fontFamily": "JetBrains Mono",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "BTxsd",
-                          "name": "Anthropic Claude Input Actions",
-                          "gap": 10,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "I1AOp",
-                              "name": "eye Icon",
-                              "width": 15,
-                              "height": 15,
-                              "icon": "eye",
-                              "library": "lucide",
-                              "fill": "$ink-muted"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "kqiYs",
-                  "name": "DeepSeek Card",
-                  "width": "fill_container",
-                  "fill": "$bg-surface",
-                  "cornerRadius": 10,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "layout": "vertical",
-                  "gap": 10,
-                  "padding": 16,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "s35wzF",
-                      "name": "DeepSeek Header",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "khUyo",
-                          "name": "DeepSeek Title Group",
-                          "gap": 8,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "W1rPc",
-                              "name": "DeepSeek Name",
-                              "fill": "$ink-primary",
-                              "content": "DeepSeek",
-                              "fontFamily": "Inter",
-                              "fontSize": 14,
-                              "fontWeight": "600"
-                            },
-                            {
-                              "type": "text",
-                              "id": "u1Vz7U",
-                              "name": "DeepSeek Model",
-                              "fill": "$ink-muted",
-                              "content": "deepseek-chat",
-                              "fontFamily": "Inter",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "Zes1i",
-                          "type": "ref",
-                          "ref": "HIep1",
-                          "name": "DeepSeek Status Badge",
-                          "fill": "$bg-subtle",
-                          "stroke": "$border-hairline",
-                          "descendants": {
-                            "fHIhS": {
-                              "fill": "$ink-muted"
-                            },
-                            "u31gRq": {
-                              "content": "Not set",
-                              "fill": "$ink-muted"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "Civdq",
-                      "name": "DeepSeek Key Input",
-                      "width": "fill_container",
-                      "fill": "$bg-canvas",
-                      "cornerRadius": 8,
-                      "stroke": "$border-hairline",
-                      "strokeWidth": 1,
-                      "padding": [
-                        9,
-                        12
-                      ],
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "D4MTT",
-                          "name": "DeepSeek Input Value",
-                          "fill": "$ink-muted",
-                          "content": "sk-...",
-                          "fontFamily": "JetBrains Mono",
-                          "fontSize": 13,
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "rxdpi",
-                          "name": "DeepSeek Input Actions",
-                          "gap": 10,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "uh6O0",
-                              "name": "eye Icon",
-                              "width": 15,
-                              "height": 15,
-                              "icon": "eye",
-                              "library": "lucide",
-                              "fill": "$ink-muted"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "BzPvh",
-                  "name": "LLaMA Card",
-                  "width": "fill_container",
-                  "fill": "$bg-surface",
-                  "cornerRadius": 10,
-                  "stroke": "$border-hairline",
-                  "strokeWidth": 1,
-                  "layout": "vertical",
-                  "gap": 10,
-                  "padding": 16,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "rj4wS",
-                      "name": "LLaMA Header",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "WoACg",
-                          "name": "LLaMA Title Group",
-                          "gap": 8,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "uptZj",
-                              "name": "LLaMA Name",
-                              "fill": "$ink-primary",
-                              "content": "LLaMA",
-                              "fontFamily": "Inter",
-                              "fontSize": 14,
-                              "fontWeight": "600"
-                            },
-                            {
-                              "type": "text",
-                              "id": "eFvge",
-                              "name": "LLaMA Model",
-                              "fill": "$ink-muted",
-                              "content": "Endpoint integration planned",
-                              "fontFamily": "Inter",
-                              "fontSize": 12,
-                              "fontWeight": "normal"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "cF5I0",
-                          "type": "ref",
-                          "ref": "HIep1",
-                          "name": "LLaMA Status Badge",
-                          "fill": "#F5F2EB",
-                          "stroke": "#E2DDD0",
-                          "descendants": {
-                            "fHIhS": {
-                              "fill": "#A39A88"
-                            },
-                            "u31gRq": {
-                              "content": "Coming soon",
-                              "fill": "#6E685B"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "GzxwU",
-                      "name": "LLaMA Key Input",
-                      "opacity": 0.65,
-                      "width": "fill_container",
-                      "fill": "$bg-subtle",
-                      "cornerRadius": 8,
-                      "stroke": "$border-hairline",
-                      "strokeWidth": 1,
-                      "padding": [
-                        9,
-                        12
-                      ],
-                      "justifyContent": "space_between",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "x7Gxu",
-                          "name": "LLaMA Input Value",
-                          "fill": "$ink-muted",
-                          "content": "Not yet supported by background worker",
+                          "content": "Anthropic Claude",
                           "fontFamily": "Inter",
-                          "fontSize": 12.5,
-                          "fontWeight": "normal"
+                          "fontSize": 14,
+                          "fontWeight": "600"
                         },
                         {
-                          "type": "frame",
-                          "id": "N5BfJ",
-                          "name": "LLaMA Input Actions",
-                          "gap": 10,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "Qmumi",
-                              "name": "lock Icon",
-                              "width": 15,
-                              "height": 15,
-                              "icon": "lock",
-                              "library": "lucide",
-                              "fill": "$ink-muted"
-                            }
-                          ]
+                          "type": "text",
+                          "id": "Ta0Tt",
+                          "name": "Anthropic Claude Model",
+                          "fill": "$ink-muted",
+                          "content": "claude-3-5-sonnet",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "iGuDM",
+                      "type": "ref",
+                      "ref": "HIep1",
+                      "name": "Anthropic Claude Status Badge",
+                      "fill": "$bg-subtle",
+                      "stroke": "$border-hairline",
+                      "descendants": {
+                        "fHIhS": {
+                          "fill": "$ink-muted"
+                        },
+                        "u31gRq": {
+                          "content": "Not set",
+                          "fill": "$ink-muted"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m0L0G",
+                  "name": "Anthropic Claude Key Input",
+                  "width": "fill_container",
+                  "fill": "$bg-canvas",
+                  "cornerRadius": 8,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    9,
+                    12
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TqKxb",
+                      "name": "Anthropic Claude Input Value",
+                      "fill": "$ink-muted",
+                      "content": "sk-ant-api03-...",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BTxsd",
+                      "name": "Anthropic Claude Input Actions",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "I1AOp",
+                          "name": "eye Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "eye",
+                          "library": "lucide",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kqiYs",
+              "name": "DeepSeek Card",
+              "width": "fill_container",
+              "fill": "$bg-surface",
+              "cornerRadius": 10,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s35wzF",
+                  "name": "DeepSeek Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "khUyo",
+                      "name": "DeepSeek Title Group",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "W1rPc",
+                          "name": "DeepSeek Name",
+                          "fill": "$ink-primary",
+                          "content": "DeepSeek",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "u1Vz7U",
+                          "name": "DeepSeek Model",
+                          "fill": "$ink-muted",
+                          "content": "deepseek-chat",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Zes1i",
+                      "type": "ref",
+                      "ref": "HIep1",
+                      "name": "DeepSeek Status Badge",
+                      "fill": "$bg-subtle",
+                      "stroke": "$border-hairline",
+                      "descendants": {
+                        "fHIhS": {
+                          "fill": "$ink-muted"
+                        },
+                        "u31gRq": {
+                          "content": "Not set",
+                          "fill": "$ink-muted"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Civdq",
+                  "name": "DeepSeek Key Input",
+                  "width": "fill_container",
+                  "fill": "$bg-canvas",
+                  "cornerRadius": 8,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    9,
+                    12
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "D4MTT",
+                      "name": "DeepSeek Input Value",
+                      "fill": "$ink-muted",
+                      "content": "sk-...",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rxdpi",
+                      "name": "DeepSeek Input Actions",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uh6O0",
+                          "name": "eye Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "eye",
+                          "library": "lucide",
+                          "fill": "$ink-muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BzPvh",
+              "name": "LLaMA Card",
+              "width": "fill_container",
+              "fill": "$bg-surface",
+              "cornerRadius": 10,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 10,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rj4wS",
+                  "name": "LLaMA Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WoACg",
+                      "name": "LLaMA Title Group",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "uptZj",
+                          "name": "LLaMA Name",
+                          "fill": "$ink-primary",
+                          "content": "LLaMA",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "eFvge",
+                          "name": "LLaMA Model",
+                          "fill": "$ink-muted",
+                          "content": "Endpoint integration planned",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cF5I0",
+                      "type": "ref",
+                      "ref": "HIep1",
+                      "name": "LLaMA Status Badge",
+                      "fill": "#F5F2EB",
+                      "stroke": "#E2DDD0",
+                      "descendants": {
+                        "fHIhS": {
+                          "fill": "#A39A88"
+                        },
+                        "u31gRq": {
+                          "content": "Coming soon",
+                          "fill": "#6E685B"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GzxwU",
+                  "name": "LLaMA Key Input",
+                  "opacity": 0.65,
+                  "width": "fill_container",
+                  "fill": "$bg-subtle",
+                  "cornerRadius": 8,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    9,
+                    12
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x7Gxu",
+                      "name": "LLaMA Input Value",
+                      "fill": "$ink-muted",
+                      "content": "Not yet supported by background worker",
+                      "fontFamily": "Inter",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "N5BfJ",
+                      "name": "LLaMA Input Actions",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Qmumi",
+                          "name": "lock Icon",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$ink-muted"
                         }
                       ]
                     }
@@ -3396,7 +3176,7 @@
                       "id": "Y9mZM",
                       "name": "Saved Toast Text",
                       "fill": "$accent",
-                      "content": "Settings saved locally",
+                      "content": "API keys saved locally",
                       "fontFamily": "Inter",
                       "fontSize": 13,
                       "fontWeight": "500"
@@ -3410,7 +3190,7 @@
                   "name": "Save API Keys Button",
                   "descendants": {
                     "hZwRN": {
-                      "content": "Save Settings"
+                      "content": "Save API Keys"
                     }
                   }
                 }
@@ -3952,7 +3732,7 @@
                       "id": "zuBV7",
                       "name": "Tooltip Text",
                       "fill": "#FAF9F6",
-                      "content": "Suggest alternatives",
+                      "content": "Suggest alternative",
                       "fontFamily": "Inter",
                       "fontSize": 11.5,
                       "fontWeight": "500"
@@ -5522,7 +5302,7 @@
                           "id": "WLRxT",
                           "name": "Loading Label",
                           "fill": "#1F6F54",
-                          "content": "Suggesting alternatives...",
+                          "content": "Suggesting an alternative...",
                           "fontFamily": "Inter",
                           "fontSize": 12,
                           "fontWeight": "500"

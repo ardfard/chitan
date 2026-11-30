@@ -6,7 +6,7 @@ import type {
   SuggestionsResponse,
   SuggestionTypes
 } from './types';
-import { DEFAULT_PARAPHRASES, errorMessage, getStored, MODEL_LABELS, normalizeParaphraseCount } from './types';
+import { errorMessage, getStored, MODEL_LABELS } from './types';
 
 interface ApiConfig {
   url: string;
@@ -106,16 +106,6 @@ explanation is an array of concise bullet strings explaining the changes made.
 If the text already reads well with no needed changes, return { "results": [] }.`;
 }
 
-async function getParaphraseCount(): Promise<number> {
-  try {
-    const { paraphrases } = await getStored({ paraphrases: DEFAULT_PARAPHRASES });
-    return normalizeParaphraseCount(paraphrases);
-  } catch (error) {
-    console.error('Error getting paraphrase count:', error);
-    return DEFAULT_PARAPHRASES;
-  }
-}
-
 const RESULT_FORMAT = `Format your response as a valid JSON object with the following format:
 { "results": [
   {
@@ -127,12 +117,8 @@ const RESULT_FORMAT = `Format your response as a valid JSON object with the foll
 improvedText is one complete rewritten version of the ORIGINAL TEXT.
 explanation is an array of concise bullet strings describing how this version differs.`;
 
-function buildAlternativesPrompt(count: number): string {
-  const ask =
-    count === 1
-      ? 'Write one alternative version'
-      : `Write ${count} alternative versions`;
-  return `You are an expert writing assistant. The user has their ORIGINAL TEXT and a CURRENT SUGGESTION (an improved version of it). ${ask} of the ORIGINAL TEXT that improve it with clearly different wording from the CURRENT SUGGESTION${count === 1 ? '' : ' and from each other'}. Preserve the original meaning and language, and do not add new information.
+function buildAlternativePrompt(): string {
+  return `You are an expert writing assistant. The user has their ORIGINAL TEXT and a CURRENT SUGGESTION (an improved version of it). Write one alternative version of the ORIGINAL TEXT that improves it with clearly different wording from the CURRENT SUGGESTION. Preserve the original meaning and language, and do not add new information. Return exactly one result.
 
 ${RESULT_FORMAT}`;
 }
@@ -170,7 +156,6 @@ browser.runtime.onInstalled.addListener(async () => {
         model: 'gpt',
         enabled: true,
         suggestions: { ...DEFAULT_FOCUS_AREAS },
-        paraphrases: DEFAULT_PARAPHRASES,
         apiKeys: {
           gpt: '',
           claude: '',
@@ -343,15 +328,13 @@ browser.runtime.onMessage.addListener(async (rawMessage: unknown) => {
           buildSystemPrompt(await getFocusAreas())
         );
 
-      case 'requestAlternatives': {
-        const count = await getParaphraseCount();
+      case 'requestAlternatives':
         return await requestSuggestions(
           message.model,
           buildContextMessage(message.text, message.current),
-          buildAlternativesPrompt(count),
-          count
+          buildAlternativePrompt(),
+          1
         );
-      }
 
       case 'requestRewrite': {
         const instruction = message.instruction.trim();

@@ -11,7 +11,6 @@
   --ink-muted: #8C867A;
   --accent: #1F6F54;
   --accent-hover: #185943;
-  --accent-ink: #FFFFFF;
   --accent-tint: #EBF5F0;
   --accent-border: #B9DEC9;
   --status-warn: #B45309;
@@ -39,7 +38,6 @@
     --ink-muted: #757066;
     --accent: #34A87F;
     --accent-hover: #2A926D;
-    --accent-ink: #0E1714;
     --accent-tint: #162E25;
     --accent-border: #244F3E;
     --status-warn: #F59E0B;
@@ -155,118 +153,6 @@ body {
   font-size: 13px;
   line-height: 1.45;
   color: var(--ink-secondary);
-}
-
-/* Editorial Section Blocks */
-.settings-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.settings-section + .settings-section {
-  margin-top: 20px;
-}
-
-.section-eyebrow {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-/* Writing Preferences Card & Segmented Control */
-.preference-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 10px;
-  padding: 16px;
-  transition: border-color 0.16s ease;
-}
-
-.preference-card:hover {
-  border-color: var(--border-strong);
-}
-
-.preference-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.preference-name {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink-primary);
-}
-
-.preference-helper {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--ink-secondary);
-}
-
-.segmented-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.segmented-option {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  background-color: transparent;
-  color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.segmented-option:hover {
-  background-color: var(--bg-subtle);
-  color: var(--ink-primary);
-}
-
-.segmented-option[aria-checked='true'] {
-  background-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
-}
-
-.segmented-option[aria-checked='true']:hover {
-  background-color: var(--accent-hover);
-  color: var(--accent-ink);
-}
-
-.segmented-option:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
 }
 
 /* Provider Cards Stack */
@@ -647,20 +533,6 @@ body {
 @media (max-width: 480px) {
   .settings-shell {
     padding: 20px 16px;
-  }
-
-  .preference-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .segmented-control {
-    width: 100%;
-  }
-
-  .segmented-option {
-    flex: 1;
-    width: auto;
   }
 
   .actions {

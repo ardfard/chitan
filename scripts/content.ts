@@ -656,7 +656,7 @@ function createSuggestionCard(
   errorBox.append(errorCopyRow, errorActions);
   card.appendChild(errorBox);
 
-  // Action bar: Apply + Copy + Suggest alternatives + Custom instruction on left, Dismiss on right
+  // Action bar: Apply + Copy + Suggest alternative + Custom instruction on left, Dismiss on right
   const actions = document.createElement('div');
   actions.className = 'chitan-suggestion-actions';
 
@@ -681,12 +681,12 @@ function createSuggestionCard(
   copyLabel.textContent = 'Copy';
   copyBtn.append(createCopyIcon(13), copyLabel);
 
-  // Suggest alternatives icon button
+  // Suggest alternative icon button
   const altBtn = document.createElement('button');
   altBtn.type = 'button';
   altBtn.className = 'chitan-icon-action-btn chitan-alternatives-btn';
-  altBtn.setAttribute('aria-label', 'Suggest alternatives');
-  altBtn.setAttribute('data-tooltip', 'Suggest alternatives');
+  altBtn.setAttribute('aria-label', 'Suggest alternative');
+  altBtn.setAttribute('data-tooltip', 'Suggest alternative');
   altBtn.appendChild(createRefreshIcon(13));
 
   // Custom instruction icon button
@@ -864,7 +864,7 @@ function createSuggestionCard(
     const originalText = ui.originalText || getElementText(target);
 
     cardState.loading = true;
-    cardState.loadingLabel = 'Suggesting alternatives...';
+    cardState.loadingLabel = 'Suggesting an alternative...';
     cardState.error = undefined;
     cardState.lastFailedAction = undefined;
     cardState.syncUI?.();
@@ -882,22 +882,17 @@ function createSuggestionCard(
       return;
     }
 
-    const validAlts = result
-      .map(normalizeSuggestion)
-      .filter((s): s is Suggestion => s !== null);
+    const firstValid = result.map(normalizeSuggestion).find((s): s is Suggestion => s !== null);
 
-    if (validAlts.length === 0) {
-      cardState.error = 'No alternatives were returned.';
+    if (!firstValid) {
+      cardState.error = 'No alternative was returned.';
       cardState.lastFailedAction = { kind: 'alternatives' };
       cardState.syncUI?.();
       return;
     }
 
-    const firstNewIndex = cardState.versions.length;
-    for (const alt of validAlts) {
-      cardState.versions.push({ suggestion: alt, origin: 'Alternative' });
-    }
-    cardState.activeIndex = firstNewIndex;
+    cardState.versions.push({ suggestion: firstValid, origin: 'Alternative' });
+    cardState.activeIndex = cardState.versions.length - 1;
     cardState.error = undefined;
     cardState.lastFailedAction = undefined;
     cardState.syncUI?.();
@@ -1024,7 +1019,7 @@ function createSuggestionCard(
     }, 1500);
   });
 
-  // Suggest alternatives handler
+  // Suggest alternative handler
   altBtn.addEventListener('click', (event) => {
     event.stopPropagation();
     void runAlternatives();
@@ -1312,7 +1307,7 @@ async function getSuggestions(text: string): Promise<Suggestion[] | string> {
 async function getAlternatives(text: string, current: string): Promise<Suggestion[] | string> {
   return sendSuggestionRequest(
     { type: 'requestAlternatives', text, current, model: settings.model },
-    'Failed to get alternatives'
+    'Failed to get alternative'
   );
 }
 
