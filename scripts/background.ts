@@ -220,7 +220,8 @@ function getApiConfig(
         'Content-Type': 'application/json'
       },
       body: {
-        model: 'gpt-3.5-turbo',
+        model: 'gpt-5.4-mini',
+        response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: USER_PROMPT(text) }
@@ -232,11 +233,15 @@ function getApiConfig(
       headers: {
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01',
+        // Required: Firefox sends a moz-extension:// Origin, which the API treats as a browser call
+        'anthropic-dangerous-direct-browser-access': 'true',
         'Content-Type': 'application/json'
       },
       body: {
-        model: 'claude-2',
-        messages: [{ role: 'user', content: `${systemPrompt}\n\n${USER_PROMPT(text)}` }]
+        model: 'claude-sonnet-5-5',
+        max_tokens: 4096,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: USER_PROMPT(text) }]
       }
     },
     deepseek: {
